@@ -1,0 +1,33 @@
+/* TS13 — one physical track heading; keep electronic nameplate and all controls untouched. */
+#app #droneMachine.machine #mainLeftViewSlot #fourTrackView .rc180zControlBay > h3 {
+  font-family:'DMTrackOrbitronBlack'!important;
+  font-weight:900!important;
+  font-synthesis:none!important;
+  font-size:18px!important;
+  line-height:22px!important;
+  letter-spacing:-.35px!important;
+  padding:0 0 0 137px!important;
+  margin:0!important;
+  text-shadow:none!important;
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  color:var(--ch)!important;
+  white-space:nowrap!important;
+}
+/* No extra lettering from older decorative heading layers. */
+#app #droneMachine.machine #mainLeftViewSlot #fourTrackView .rc180zControlBay > h3::before,
+#app #droneMachine.machine #mainLeftViewSlot #fourTrackView .rc180zControlBay > h3::after {content:none!important;display:none!important;}
+/* TS14: use identical font metrics for BASS/TREB and LP/HP.
+   Both are the same kind of shell-printed under-knob legends. */
+#app #droneMachine.machine #mainLeftViewSlot #fourTrackView .rc180zControlBay .auxKnobRow .eqExtremes span,
+#app #droneMachine.machine #mainLeftViewSlot #fourTrackView .rc180zControlBay .auxKnobRow .filterExtremes span {
+  font-family:'OrbitronShell',sans-serif!important;
+  font-size:8px!important;
+  font-weight:400!important;
+  line-height:12px!important;
+  letter-spacing:0!important;
+}

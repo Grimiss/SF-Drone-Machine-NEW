@@ -1,0 +1,1 @@
+TS05 six-track-defect correction based on authoritative TS04. Presentation only. Changed index.html, visual/refinement.js, visual/ts03-track-controls.js; added visual/ts05-six-track-fixes.css and tests/unit/ts05-six-track-fixes.test.js.

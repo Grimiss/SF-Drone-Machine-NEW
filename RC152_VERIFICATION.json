@@ -1,0 +1,36 @@
+{
+  "rc": "RC152",
+  "checks": {
+    "title_rc152": true,
+    "one_tape_type_normal": true,
+    "one_tape_type_chrome": true,
+    "one_tape_type_metal": true,
+    "processing_width_unchanged": true,
+    "processing_height_297": true,
+    "global_top_378": true,
+    "global_height_486": true,
+    "fader_height_preserved": true,
+    "common_bottom": true,
+    "gap_between_panels": true,
+    "same_tape_condition_button_height": true,
+    "single_root_scaler": true
+  },
+  "all_pass": true,
+  "geometry": {
+    "tape_processing": {
+      "x": 941,
+      "y": 75,
+      "w": 319,
+      "h": 297,
+      "bottom": 372
+    },
+    "global_effects": {
+      "x": 941,
+      "y": 378,
+      "w": 319,
+      "h": 486,
+      "bottom": 864
+    },
+    "gap": 6
+  }
+}

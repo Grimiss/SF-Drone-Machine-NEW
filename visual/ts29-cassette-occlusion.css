@@ -1,0 +1,23 @@
+/* TS29 — isolated physical cassette assets and bay occlusion. Rack and lid unchanged. */
+#app #droneMachine.machine .ts23TapeRack .ts23RackClose{display:none!important}
+#app #droneMachine.machine.ts23RackOpen .bay-toggle{visibility:visible!important;pointer-events:auto!important}
+/* Cassette remains a complete reusable transparent image; bay fascia sits in front. */
+#app #droneMachine.machine .ts27BayCassette{
+ left:955px!important;top:105px!important;width:289px!important;height:175px!important;
+ object-fit:contain!important;border-radius:0!important;filter:none!important;z-index:49!important;
+}
+#app #droneMachine.machine .ts27BayCassetteHit{z-index:61!important}
+/* The recessed bay surround occludes the cassette's lower thickness and outer edges. */
+#app #droneMachine.machine .ts27BayCassette::selection{background:transparent}
+#app #droneMachine.machine .ts29BayLowerLip{
+ position:absolute;left:950px;top:274px;width:302px;height:9px;
+ background:linear-gradient(180deg,#141b17 0%,#090e0c 45%,#28302b 100%);
+ border-radius:0 0 8px 8px;box-shadow:inset 0 2px 3px #000c,0 1px 1px #65706655;
+ pointer-events:none;z-index:60;
+}
+#app #droneMachine.machine .ts29BayLeftLip,#app #droneMachine.machine .ts29BayRightLip{
+ position:absolute;top:107px;height:172px;width:5px;pointer-events:none;z-index:60;
+ background:linear-gradient(90deg,#151c17,#29382d,#090d0a);
+}
+#app #droneMachine.machine .ts29BayLeftLip{left:952px}
+#app #droneMachine.machine .ts29BayRightLip{left:1243px}

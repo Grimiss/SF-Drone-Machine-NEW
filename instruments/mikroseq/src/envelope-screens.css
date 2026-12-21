@@ -1,0 +1,14 @@
+/* Keep the ADSR chassis and controls fixed; use the right-hand header space
+   for taller screens. The section's own rounded printed boundary stays whole. */
+html.fit-screen.reference-geometry.control-refinement main :is(.filter-envelope,.amp-envelope)>h2 {
+ width:230px!important;
+ border-radius:var(--hardware-header-radius) 0 0 0!important;
+}
+html.fit-screen.reference-geometry.control-refinement main :is(.filter-envelope,.amp-envelope)>.inner>.envelope-scope {
+ position:absolute!important;grid-area:auto!important;
+ left:230px!important;right:2px!important;top:-15px!important;bottom:0!important;
+ width:calc(100% - 232px)!important;height:calc(100% + 15px)!important;min-height:0!important;
+}
+/* The former expanded screen imposed this grid-row minimum. Retain it so the
+   ADSR knobs do not recenter when the screen leaves the grid flow. */
+html.fit-screen.reference-geometry.control-refinement.keyboard-hidden main :is(.filter-envelope,.amp-envelope)>.inner { grid-template-rows:minmax(90px,1fr)!important; }

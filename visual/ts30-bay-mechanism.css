@@ -1,0 +1,13 @@
+/* TS30 — one SVG cassette mechanism, entirely visual. Accepted lid and rack untouched. */
+#app #droneMachine.machine #tapeSvg .ts30Mechanism,
+#app #droneMachine.machine #tapeSvg .ts30Mechanism * {visibility:visible!important;}
+#app #droneMachine.machine #tapeSvg .cassette-assembly {display:none!important;}
+#app #droneMachine.machine #tapeSvg .ts30Mechanism {filter:none;pointer-events:none;}
+#app #droneMachine.machine #tapeSvg .ts30CassetteHit {pointer-events:all;cursor:default;}
+#app #droneMachine.machine.ts23RackOpen #tapeSvg .ts30CassetteHit {cursor:pointer;}
+#app #droneMachine.machine .ts27BayCassette,
+#app #droneMachine.machine .ts27BayCassetteHit,
+#app #droneMachine.machine .ts29BayLowerLip,
+#app #droneMachine.machine .ts29BayLeftLip,
+#app #droneMachine.machine .ts29BayRightLip {display:none!important;}
+/* Preserve existing lid exactly as approved. */

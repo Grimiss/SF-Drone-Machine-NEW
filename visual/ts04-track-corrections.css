@@ -1,0 +1,109 @@
+/* TS04 — focused track-strip geometry/legend fixes. No audio or state changes. */
+/* Preserve the original single rotating pointer: do not layer a second red marker. */
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zControlBay .auxKnobRow .knob::after{
+ content:''!important;display:block!important;opacity:1!important;
+ position:absolute!important;left:50%!important;top:3px!important;
+ width:3px!important;height:12px!important;
+ background:var(--ch)!important;border:0!important;border-radius:2px!important;
+ transform-origin:50% 14px!important;
+ transform:translateX(-50%) rotate(var(--knob-angle,0deg))!important;
+ box-shadow:0 0 1px #000!important;z-index:4!important;
+}
+/* PAN: shorter track, symmetric L/R, centred title, calibrated centre line. */
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zInputPanRow>.panRow{
+ display:grid!important;grid-template-areas:'title title title' 'left slider right'!important;
+ grid-template-columns:9px minmax(0,1fr) 9px!important;
+ grid-template-rows:10px 13px!important;column-gap:5px!important;
+ width:calc(100% - 14px)!important;height:23px!important;
+ margin-left:1px!important;padding:0!important;align-items:center!important;
+}
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zInputPanRow .panRow .panTitle{
+ grid-area:title!important;position:static!important;inset:auto!important;
+ text-align:center!important;font-size:9px!important;line-height:10px!important;
+}
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zInputPanRow .panRow .panL,
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zInputPanRow .panRow .panR{
+ position:static!important;inset:auto!important;align-self:center!important;
+ text-align:center!important;line-height:13px!important;font-size:8px!important;
+}
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zInputPanRow .panRow .panL{grid-area:left!important}
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zInputPanRow .panRow .panR{grid-area:right!important}
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zInputPanRow .panRow input.pan{
+ grid-area:slider!important;align-self:center!important;min-width:0!important;width:100%!important;
+}
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zInputPanRow .panRow::after{
+ content:''!important;position:absolute!important;left:50%!important;top:13px!important;
+ width:2px!important;height:9px!important;background:#c9cfcb!important;
+ opacity:.85!important;z-index:0!important;pointer-events:none!important;
+}
+/* The native PAN thumb owns the only coloured pointer. */
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zInputPanRow .panRow input.pan::-webkit-slider-thumb{
+ background:linear-gradient(90deg,#111718 0%,#333c3d 37%,var(--ch) 43%,var(--ch) 57%,#343d3e 63%,#101617 100%)!important;
+}
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zInputPanRow .panRow input.pan::-moz-range-thumb{
+ background:linear-gradient(90deg,#111718,#333c3d 37%,var(--ch) 43%,var(--ch) 57%,#343d3e 63%,#101617)!important;
+}
+/* Undo the TS03 knob displacement and prevent clipping of lower legends/shadows. */
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zControlBay>.auxBox,
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zControlBay .auxKnobRow,
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zControlBay .auxKnobRow>.knobControl{
+ overflow:visible!important;
+}
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zControlBay .auxKnobRow>.knobControl::before{
+ position:relative!important;top:3px!important;height:12px!important;line-height:12px!important;
+ font-size:9px!important;z-index:2!important;
+}
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zControlBay .auxKnobRow .knob{
+ top:3px!important;overflow:visible!important;
+}
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zControlBay .auxKnobRow small{
+ position:relative!important;top:3px!important;display:flex!important;visibility:visible!important;
+ height:12px!important;min-height:12px!important;line-height:12px!important;
+ font-size:8px!important;white-space:nowrap!important;overflow:visible!important;
+}
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zControlBay .auxKnobRow .eqExtremes,
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zControlBay .auxKnobRow .filterExtremes{
+ justify-content:space-between!important;padding:0 3px!important;
+}
+/* Black, track-coloured LEVEL cap; constrain the centre travel to leave cap clearance. */
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zLevelBay .levelWrap input.level{
+ height:78px!important;min-height:78px!important;max-height:78px!important;
+ margin-top:9px!important;margin-bottom:9px!important;
+}
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zLevelBay input.level::-webkit-slider-thumb{
+ width:36px!important;height:16px!important;
+ background:linear-gradient(to bottom,transparent 44%,var(--ch) 45%,var(--ch) 56%,transparent 57%),linear-gradient(180deg,#313a3c,#151b1d 36%,#090e10 50%,#222b2d 78%,#0c1112)!important;
+ border:1px solid #5a6466!important;
+}
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zLevelBay input.level::-moz-range-thumb{
+ width:36px!important;height:16px!important;
+ background:linear-gradient(to bottom,transparent 44%,var(--ch) 45%,var(--ch) 56%,transparent 57%),linear-gradient(#313a3c,#101719 50%,#222b2d)!important;
+ border:1px solid #5a6466!important;
+}
+/* Eight discrete rectangular meter elements. The existing live fill remains authoritative. */
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zMeterBay>.channelLedMeter{
+ height:106px!important;background:repeating-linear-gradient(to top,#141b1b 0 11px,#050909 11px 13px)!important;
+ border:1px solid #4b5455!important;overflow:hidden!important;
+}
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zMeterBay>.channelLedMeter i{
+ background:linear-gradient(to top,#43ce65 0 62.5%,#e5ad39 62.5% 87.5%,#df4940 87.5% 100%)!important;
+}
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zMeterBay>.channelLedMeter::before{
+ background:repeating-linear-gradient(to top,transparent 0 11px,#080e0e 11px 13px)!important;
+ z-index:3!important;
+}
+/* Shell-printed track headings, not electronic track names. */
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zControlBay>h3{
+ font-family:'OrbitronShell',sans-serif!important;font-weight:900!important;
+ font-size:18px!important;line-height:21px!important;letter-spacing:-.55px!important;
+ color:var(--ch)!important;white-space:nowrap!important;
+}
+/* TAPE VIEW: slightly larger legends and tighter, right-aligned controls. */
+#app .machine .rc180rSharedScreen .miniLane .laneActions{right:2px!important;gap:2px!important}
+#app .machine .rc180rSharedScreen .miniLane .laneActions button{
+ font-size:9px!important;font-weight:800!important;padding:1px 3px!important;
+}
+#app .machine .rc180rSharedScreen .miniLane .rotationPresets{gap:2px!important}
+#app .machine .rc180rSharedScreen .miniLane .rotationPresets button{
+ font-size:9px!important;font-weight:800!important;min-width:27px!important;
+}

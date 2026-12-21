@@ -1,0 +1,1 @@
+TS27 — cassette bay/rack visual and interaction pass. Source TS26. No audio/DSP modifications. Visual review required.

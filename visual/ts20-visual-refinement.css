@@ -1,0 +1,25 @@
+/* TS20 — tightly scoped visual refinement. No audio, event, or state changes. */
+/* Screen icons: solid light-grey body; reel's window black is SVG-painted, spindle is transparent. */
+#app #droneMachine.machine .scope-gesture-icon.reel {background:none!important;-webkit-mask:none!important;mask:none!important;width:39px!important;height:39px!important;filter:none!important}
+#app #droneMachine.machine .scope-gesture-icon.cassette {filter:none!important;box-shadow:none!important}
+/* Raise only UFX-A-SCOPE's existing INF and SPEED controls. */
+#app #droneMachine.machine [data-scope-module="fxscope"] .efx-flight-inf,
+#app #droneMachine.machine [data-scope-module="fxscope"] .efx-flight-speed {bottom:8px!important}
+/* Physical fascia: swap the printed track heading and editable electronic nameplate. */
+#app #droneMachine.machine #mainLeftViewSlot #fourTrackView .rc180zControlBay>h3 {
+ padding-left:7px!important;padding-right:0!important;font-size:18px!important;
+ width:134px!important;box-sizing:border-box!important;overflow:visible!important;
+}
+#app #droneMachine.machine #mainLeftViewSlot #fourTrackView .track-name-display {
+ left:143px!important;top:4px!important;width:123px!important;
+}
+/* Extend the physical LEVEL channel and the adjacent 8-LED column as a matched pair.
+   The existing physical cap positioning remains driven by the original fader input. */
+#app #droneMachine.machine .rc180zLevelBay>.levelWrap::before {content:none!important;display:none!important}
+#app #droneMachine.machine .rc180zLevelBay .level-physical {top:7px!important;height:calc(100% - 14px)!important}
+#app #droneMachine.machine .rc180zMeterBay>.channelLedMeter {
+ height:calc(100% - 14px)!important;max-height:none!important;
+ margin:7px auto 0!important;box-sizing:border-box!important;
+}
+/* Lower the tape direction arrow to the bottom of the lane action-button line. */
+#app #droneMachine.machine .rc180rSharedScreen .rc180arDirectionArrow {top:9px!important}

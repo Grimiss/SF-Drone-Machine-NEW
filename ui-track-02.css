@@ -1,0 +1,105 @@
+#app .machine .v14MixerTitle{visibility:hidden;height:17px}
+#app .machine .control-cover .v14Mixer{inset:6px 10px}
+#app .machine .uiTrackLower{border-radius:7px!important;display:block!important;padding:0!important;overflow:visible!important}
+#app .machine .uiTrackLower h3{position:absolute;left:5px;top:5px;font:700 17px Orbitron,Arial,sans-serif!important;letter-spacing:0!important}
+#app .machine .uiTrackLower .v14Scribble{position:absolute;left:5px;top:30px;width:calc(100% - 10px)!important;height:20px!important;font:400 12px Arial!important;text-align:left;background:#21090a!important;color:#ff5757!important}
+#app .machine .uiTrackLower .v14SourceRow{position:absolute;left:5px;top:54px;width:calc(100% - 10px);height:23px;background:linear-gradient(#293031,#171c1d);border:1px solid #555;border-radius:6px;gap:2px;box-sizing:border-box;padding:2px;font:700 9px Arial}
+#app .machine .uiTrackLower .v14Source{flex:1;width:0;height:19px!important;border:0!important;font:700 10px Arial!important}
+#app .machine .uiTrackLower .v14SourceRow button:last-child{height:19px!important;font:700 9px Arial!important;background:linear-gradient(#444,#202020)!important}
+#app .machine .uiTrackLower .v14Test,#app .machine .uiTrackLower .v14PanLabel{display:none!important}
+#app .machine .uiTrackLower .v14Aux{position:absolute;left:4px;top:83px;width:calc(100% - 8px);display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;min-height:0}
+#app .machine .uiTrackLower .v14KnobControl{height:45px;gap:2px}
+#app .machine .uiTrackLower .v14KnobControl>span{font:700 9px Orbitron,Arial!important}
+#app .machine .uiTrackLower .v14Knob.knob{width:34px!important;height:34px!important;min-width:34px!important;border-color:#141414!important;box-shadow:0 0 0 1px #555!important}
+#app .machine .uiTrackLower .restored-knob-pointer{stroke:var(--ch)!important}
+#app .machine .uiTrackLower .uiTrackFX{position:absolute;left:5px;top:135px;width:calc(100% - 94px);height:88px;display:grid!important;grid-template-columns:1fr!important;grid-template-rows:repeat(4,minmax(0,1fr))!important;gap:3px;align-content:stretch}
+#app .machine .uiTrackLower .uiTrackFX>.sfInsertLaunch{grid-column:1!important;grid-row:1!important;height:100%!important;text-align:left;padding-left:6px!important;background:#303030!important;color:#eee!important;border:1px solid #414141!important;box-shadow:none!important;font:400 10px Arial!important}
+#app .machine .uiTrackLower .uiTrackFX>.sfInsertSlot{grid-column:1!important;background:#181818!important;border:1px solid #333!important;box-shadow:none!important;color:#eee!important;font:400 10px Arial!important;height:100%!important}
+#app .machine .uiTrackLower .uiTrackFX>.sfInsertSlot.motion{color:#69dc79!important}
+#app .machine .uiTrackLower .uiTrackFX>.sfInsertSlot.empty{color:#888!important}
+#app .machine .uiTrackLower .uiTrackFX>.sfInsertToggle{position:absolute!important;right:0;top:0;width:18px!important;height:20px!important;background:transparent!important;border:0!important;box-shadow:none!important;z-index:2;padding:0!important}
+.uiTrackLower .sfInsertToggle::after{content:'';display:block;width:5px;height:10px;margin:auto;border-radius:3px;background:#666}.uiTrackLower .sfInsertToggle[data-active=true]::after{background:var(--ch);box-shadow:0 0 4px var(--ch)}
+#app .machine .uiTrackLower .v14LevelTrack{position:absolute;right:51px;top:133px;width:28px;height:calc(100% - 139px);background:linear-gradient(90deg,#222 43%,#080808 46% 54%,#222 57%);border-color:#444}
+#app .machine .uiTrackLower .v14Level{width:85px!important}
+#app .machine .uiTrackLower .v14Level::-webkit-slider-thumb{background:linear-gradient(90deg,#252a2c 45%,var(--ch) 47% 53%,#252a2c 55%)!important;border-color:#555!important}
+#app .machine .uiTrackLower .v14LedMeter{display:flex!important;position:absolute;right:40px;top:133px;width:8px;height:calc(100% - 139px);gap:1px}
+#app .machine .uiTrackLower .v14SideButtons{position:absolute;right:4px;top:133px;width:33px;height:calc(100% - 139px);gap:3px;justify-content:stretch}
+#app .machine .uiTrackLower .v14SideButtons button{flex:1;height:auto!important;min-height:0!important;background:linear-gradient(#444,#222)!important;border:1px solid #171717!important;font:700 9px Arial!important;padding:0!important}
+#app .machine .cover-toggle.ts18CoverToggle,#app .machine:has(.control-cover.open) .cover-toggle.ts18CoverToggle{left:841px!important;top:642px!important}
+#app .machine .uiTrackLower .uiTrackFX>.sfInsertSlot{background:#181818!important;background-image:none!important;filter:none!important;text-shadow:none!important;border-radius:3px!important}
+#app .machine .uiTrackLower .restored-knob-art svg circle,#app .machine .uiTrackLower .restored-knob-art svg path:not(.restored-knob-pointer){filter:grayscale(1)}
+#app .machine .uiTrackLower .v14Knob.knob::after{display:none!important}
+/* Hardware parity: use locked upper fascia dimensions and finish, not legacy mixer styling. */
+#app #droneMachine.machine .uiTrackLower h3{font:900 17px/24px DMTrackOrbitronBlack!important;transform:scaleY(1.153846075);transform-origin:top left;text-shadow:none!important}
+#app #droneMachine.machine .uiTrackLower .v14Scribble{height:23px!important;top:32px!important;font:12px Readout!important;letter-spacing:.25px!important;padding:2px 7px!important;color:#ed665a!important;background:linear-gradient(160deg,#3c1c2088,transparent 45%),#1c080d!important;border:2px solid #080b09!important;border-top-color:#030604!important;border-bottom-color:#515151!important;border-radius:2px!important;box-shadow:inset 2px 3px 4px #000c,0 1px #6d6d6d33!important;text-shadow:0 0 4px #e4543d60!important}
+#app #droneMachine.machine .uiTrackLower .v14SourceRow{top:59px;height:29px;background:linear-gradient(#252b2c,#171c1d)!important;border:1px solid #60696b!important;border-radius:5px!important;box-shadow:inset 0 1px 1px #ffffff14,inset 0 -1px 2px #0009!important;font:600 10px Pass06Technical,sans-serif!important}
+#app #droneMachine.machine .uiTrackLower .v14Source{background:transparent!important;font:600 10px Pass06Technical,sans-serif!important;appearance:none!important;color:#c5c5c5!important}
+#app #droneMachine.machine .uiTrackLower .v14SourceRow button:last-child{width:48px!important;height:23px!important;font:600 9px Pass06Technical,sans-serif!important}
+#app #droneMachine.machine .uiTrackLower .v14Aux{top:92px}
+#app #droneMachine.machine .uiTrackLower .v14KnobControl{height:48px;gap:2px}
+#app #droneMachine.machine .uiTrackLower .v14KnobControl>span{font:700 9px/12px DMTrackOrbitronBlack,Orbitron,sans-serif!important}
+#app #droneMachine.machine .uiTrackLower .v14Knob.knob{width:34px!important;height:34px!important;min-width:34px!important;flex:none!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+#app #droneMachine.machine .uiTrackLower .restored-knob-art svg circle,#app #droneMachine.machine .uiTrackLower .restored-knob-art svg path:not(.restored-knob-pointer){filter:none!important}
+#app #droneMachine.machine .uiTrackLower .uiTrackFX{top:145px;width:calc(100% - 128px);height:96px;gap:2px!important;grid-template-rows:repeat(5,minmax(0,1fr))!important}
+#app #droneMachine.machine .uiTrackLower .uiTrackFX>.sfInsertLaunch,#app #droneMachine.machine .uiTrackLower .uiTrackFX>.sfInsertSlot{background:#181818!important;background-image:none!important;border:1px solid #333!important;border-radius:2px!important;box-shadow:none!important;font:400 10px Pass06Technical,sans-serif!important;color:#eee!important;text-shadow:none!important}
+#app #droneMachine.machine .uiTrackLower .uiTrackFX>.sfInsertLaunch{background:#303030!important;border-color:#414141!important;text-align:left!important;padding-left:6px!important}
+#app #droneMachine.machine .uiTrackLower .uiTrackFX>.sfInsertSlot.motion{color:#69dc79!important}
+#app #droneMachine.machine .uiTrackLower .uiTrackFX>.sfInsertSlot.empty{color:#888!important}
+#app #droneMachine.machine .uiTrackLower .uiTrackFX>.sfInsertToggle{background:transparent!important;border:0!important;box-shadow:none!important}
+#app #droneMachine.machine .uiTrackLower .v14LevelTrack{top:143px;right:77px;width:49px;height:calc(100% - 148px);background:none!important;border:0!important;box-shadow:none!important}
+#app #droneMachine.machine .uiTrackLower .v14Level{opacity:0!important;z-index:3;cursor:ns-resize!important}
+#app #droneMachine.machine .uiTrackLower .level-physical{top:0!important;height:100%!important}
+#app #droneMachine.machine .uiTrackLower .v14LedMeter{top:143px;right:60px;width:13px;height:calc(100% - 148px);gap:0!important;border:1px solid #4b5455!important;background:#141b1b!important;box-sizing:border-box}
+#app #droneMachine.machine .uiTrackLower .v14LedMeter span{border:0;border-bottom:1px solid #050909;border-radius:0;background:#141b1b}
+#app #droneMachine.machine .uiTrackLower .v14LedMeter span.lit{background:#55d66d}
+#app #droneMachine.machine .uiTrackLower .v14LedMeter .v14MeterAmber.lit{background:#e0b94c}
+#app #droneMachine.machine .uiTrackLower .v14LedMeter .v14MeterRed.lit{background:#e45850}
+#app #droneMachine.machine .uiTrackLower .v14SideButtons{top:143px;right:4px;width:53px;height:calc(100% - 148px);gap:3px}
+#app #droneMachine.machine .uiTrackLower .v14SideButtons button,#app #droneMachine.machine .uiTrackLower .v14SourceRow button:last-child{background:linear-gradient(#353535,#242424 35%,#191919)!important;box-shadow:inset 0 1px #ffffff12,0 2px 2px #0009!important;border:1px solid #191919!important;border-radius:2px!important;color:#c5c5c5!important;font-family:Pass06Technical,sans-serif!important;font-weight:600!important}
+#app #droneMachine.machine .uiTrackLower .v14SideButtons button{font-size:10px!important}
+#app #droneMachine.machine .uiTrackLower .v14SideButtons button.on{color:#70aaff!important;background:linear-gradient(#252525,#181818)!important}
+#app #droneMachine.machine .uiTrackLower .level-physical .physical-cap{background:linear-gradient(to bottom,transparent 45%,var(--ch) 46% 55%,transparent 56%),linear-gradient(180deg,#3b4242 0%,#1c2324 25%,#0b1012 48%,#242b2d 74%,#0b1112 100%)!important;border:1px solid #333c3e!important;box-shadow:inset 0 1px #6a747477,inset 0 -1px #060a0b,0 2px 3px #000b!important}
+#app #droneMachine.machine .uiTrackLower .v14LevelTrack{max-height:none!important;box-sizing:border-box!important}
+
+/* User-approved DEV-LAYOUT-02 geometry. Preserve hidden button space. */
+#app #droneMachine.machine .uiTrackLower .uiTrackFX {transform-origin:top left!important;transform:translate(0.074529579px,11.377384231px) scale(0.919502803,1.047811803)!important;}
+#app #droneMachine.machine .uiTrackLower .v14LevelTrack {transform-origin:top left!important;transform:translate(0.989633520px,0.376023769px) scale(1.000000000,1.000000000)!important;}
+#app #droneMachine.machine .uiTrackLower .v14LedMeter {transform-origin:top left!important;transform:translate(-3.120068303px,0.376023769px) scale(1.000000000,1.000000000)!important;}
+#app #droneMachine.machine .uiTrackLower .v14SideButtons button:disabled:not(.v14Inst) {visibility:hidden!important;pointer-events:none!important;}
+
+/* UI-TRACK-02 final fascia: shared plastic, printed legends and eight-segment meters. */
+#app #droneMachine.machine .control-cover.v14MixerCover{background:var(--grain),linear-gradient(118deg,#232323,#171717 74%)!important;background-blend-mode:soft-light,normal!important;box-shadow:inset 0 2px 2px #7774,0 6px 5px #000d!important}
+#app #droneMachine.machine .v14Mixer{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important}
+#app #droneMachine.machine .uiTrackLower{background:var(--grain),#232323!important;background-blend-mode:soft-light,normal!important;border-left:1px solid #555!important}
+#app #droneMachine.machine .uiTrackLower::before{content:'';position:absolute;left:0;top:3px;bottom:3px;width:3px;background:var(--ch);border-radius:0;pointer-events:none}
+#app #droneMachine.machine .external-tape-title.loop-track-title{left:24px!important;width:418px!important;text-align:left!important}
+#app #droneMachine.machine:has(#fourTrackView.hidden) .loop-track-title{display:none!important}
+#app #droneMachine.machine .v14MixerTitle.live-track-title{visibility:visible!important;position:relative!important;inset:auto!important;width:100%!important;height:17px!important;flex:none!important;display:block!important;text-align:left!important;padding:0 2px!important;border:0!important;background:none!important;box-shadow:none!important}
+#app #droneMachine.machine .uiTrackLower .v14LedMeter span{border-bottom:2px solid #050909!important}
+#app #droneMachine.machine .v14MixerTitle.live-track-title{color:#babfb2!important}
+/* Top identification stripe, aligned with the printed track heading. */
+#app #droneMachine.machine .uiTrackLower::before{left:5px;right:5px;top:0;bottom:auto;width:auto;height:3px;border-radius:0;pointer-events:none}
+#app #droneMachine.machine .uiTrackLower{border-top-color:#555!important}
+/* Track FX states: occupied bypassed = grey, audible = white, active motion = green. */
+#app #droneMachine.machine #mainLeftViewSlot #fourTrackView .uiTrackUpper .uiTrackFX>.sfInsertSlot.bypassed,#app #droneMachine.machine .uiTrackLower .uiTrackFX>.sfInsertSlot.bypassed{color:#888!important}
+#app #droneMachine.machine #mainLeftViewSlot #fourTrackView .uiTrackUpper .uiTrackFX>.sfInsertSlot:not(.bypassed):not(.empty):not(.motion),#app #droneMachine.machine .uiTrackLower .uiTrackFX>.sfInsertSlot:not(.bypassed):not(.empty):not(.motion){color:#fff!important}
+#app #droneMachine.machine #mainLeftViewSlot #fourTrackView .uiTrackUpper .uiTrackFX>.sfInsertSlot,#app #droneMachine.machine .uiTrackLower .uiTrackFX>.sfInsertSlot{font-size:9px!important;letter-spacing:0!important}
+
+/* RC186: isolated window chrome, outside the embedded instrument viewport. */
+.sfInstrumentPanel{position:fixed;inset:4% 3%;z-index:100000;background:#161a1b;border:1px solid #62686a;border-radius:7px;overflow:hidden;box-shadow:0 10px 40px #000b;display:flex;flex-direction:column;box-sizing:border-box}
+.sfInstrumentPanel[hidden]{display:none}
+.sfInstrumentPanel>.sfInstrumentTitlebar{position:relative;flex:0 0 32px;min-height:32px;width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 7px 0 12px;background:linear-gradient(#353a3c,#24282a);border-bottom:1px solid #555;color:#ddd;font:700 12px Arial,sans-serif;letter-spacing:.5px;cursor:move;touch-action:none;user-select:none;box-sizing:border-box}
+.sfInstrumentPanel>.sfInstrumentTitlebar>button{flex:0 0 25px;width:25px;height:24px;display:grid;place-items:center;padding:0;margin:0;background:#303537;border:1px solid #62686a;border-radius:3px;color:#eee;font:400 20px/1 Arial,sans-serif;cursor:pointer;box-sizing:border-box}
+.sfInstrumentPanel>.sfInstrumentTitlebar>button:hover{background:#704347;border-color:#a56a6e}
+.sfInstrumentPanel>iframe{display:block;flex:1 1 0;width:100%;border:0;min-height:0;position:relative;margin:0;background:#101414}
+#app #droneMachine.machine .uiTrackLower .v14SideButtons .v14Inst{visibility:visible!important;pointer-events:auto!important}
+/* RC188 legibility for native source/selection menus. */
+#app .machine .v14Source{color-scheme:dark}#app .machine .v14Source option,#app .machine .v14Source optgroup{background:#303638!important;color:#fff!important}
+
+/* RC194 fixed instrument fascia. The existing source-selector recess is reused. */
+#app #droneMachine.machine .uiTrackLower .sfInstrumentLaunchRow{gap:3px;padding:2px;align-items:center}
+#app #droneMachine.machine .uiTrackLower .sfInstrumentLaunchRow .sfInstrumentLaunch{flex:1;min-width:0;height:23px;display:flex;align-items:center;justify-content:flex-start;gap:5px;padding:0 4px;background:linear-gradient(#1b2223,#111515);color:var(--ch);border:0;border-radius:2px;font:700 10px/1 Pass06Technical,Arial,sans-serif;white-space:nowrap;overflow:hidden;text-align:left;cursor:pointer}
+#app #droneMachine.machine .uiTrackLower .sfInstrumentLaunchRow .sfInstrumentLaunch span{overflow:hidden;text-overflow:ellipsis}
+#app #droneMachine.machine .uiTrackLower .sfInstrumentLaunchRow .sfInstrumentLaunch:disabled{opacity:.82;cursor:default}
+#app #droneMachine.machine .uiTrackLower .sfInstrumentIcon{width:23px;height:23px;object-fit:contain;flex:0 0 23px}
+#app #droneMachine.machine .uiTrackLower .sfInstrumentLaunchRow .v14Midi{flex:0 0 42px;width:42px!important}

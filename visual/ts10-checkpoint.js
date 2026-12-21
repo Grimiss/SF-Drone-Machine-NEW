@@ -1,0 +1,1 @@
+(()=>{const apply=()=>{const el=document.querySelector('.build');if(el)el.textContent='DM-P06R-PC04-TS10 · SCOPE PHYSICS UAT'};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply()})();

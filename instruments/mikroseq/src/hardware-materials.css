@@ -1,0 +1,219 @@
+/* GRIMISS hardware materials. Paint only: no layout/control-size/travel changes.
+   Tokens/classes are reusable opt-ins. SEQ, keyboard and all popup editors are
+   deliberately outside the selectors below; original accent tokens stay intact. */
+:root {
+  --hardware-chassis: #101211;
+  --hardware-recess: #090b0a;
+  --hardware-raised: #171a18;
+  --hardware-edge: #292d2a;
+  --print-teal: #426d66;
+  --print-teal-border: #426d66;
+  --print-knockout: #101211;
+  --brand-white: #e5e7e3;
+  --hardware-section-radius: 6px;
+  --hardware-border-width: 1px;
+  --hardware-boundary-weight: 1.5px;
+  --hardware-header-radius: calc(var(--hardware-section-radius) - var(--hardware-border-width));
+  --hardware-ink-texture-strength: .22;
+  --hardware-edge-imperfection-strength: .10;
+  --hardware-chassis-texture-intensity: .23;
+  --hardware-knob-grain-strength: .065;
+  --hardware-letter-wear-strength: .62;
+  --hardware-letter-ink-flecks: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22192%22%20height%3D%2216%22%3E%3Cg%20fill%3D%22%23426d66%22%20opacity%3D%22.64%22%3E%3Ccircle%20cx%3D%227%22%20cy%3D%225%22%20r%3D%220.22%22%2F%3E%3Ccircle%20cx%3D%2219%22%20cy%3D%2211%22%20r%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%2231%22%20cy%3D%227%22%20r%3D%220.24%22%2F%3E%3Ccircle%20cx%3D%2246%22%20cy%3D%2213%22%20r%3D%220.18%22%2F%3E%3Ccircle%20cx%3D%2259%22%20cy%3D%225%22%20r%3D%220.22%22%2F%3E%3Ccircle%20cx%3D%2272%22%20cy%3D%2210%22%20r%3D%220.24%22%2F%3E%3Ccircle%20cx%3D%2286%22%20cy%3D%224%22%20r%3D%220.18%22%2F%3E%3Ccircle%20cx%3D%2298%22%20cy%3D%2212%22%20r%3D%220.25%22%2F%3E%3Ccircle%20cx%3D%22111%22%20cy%3D%227%22%20r%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%22126%22%20cy%3D%2211%22%20r%3D%220.22%22%2F%3E%3Ccircle%20cx%3D%22141%22%20cy%3D%225%22%20r%3D%220.18%22%2F%3E%3Ccircle%20cx%3D%22153%22%20cy%3D%2213%22%20r%3D%220.24%22%2F%3E%3Ccircle%20cx%3D%22167%22%20cy%3D%228%22%20r%3D%220.2%22%2F%3E%3Ccircle%20cx%3D%22181%22%20cy%3D%224%22%20r%3D%220.22%22%2F%3E%3Ccircle%20cx%3D%22188%22%20cy%3D%2212%22%20r%3D%220.18%22%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%22%23426d66%22%20stroke-width%3D%22.23%22%20opacity%3D%22.42%22%3E%3Cpath%20d%3D%22M26%205.4h1.1M65%209.2h.8M117%206.3h1.2M161%2010.5h.9%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --hardware-surface-age: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22192%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c4c9bc%22%20stroke-width%3D%22.35%22%20opacity%3D%22.06%22%3E%3Cpath%20d%3D%22M18%2043l4%20.3M73%20119l6-.4M149%2064l3%20.5M215%20158l5-.2M102%20177l3%20.1%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23000%22%20opacity%3D%22.10%22%3E%3Cellipse%20cx%3D%2241%22%20cy%3D%2283%22%20rx%3D%22.65%22%20ry%3D%22.3%22%2F%3E%3Cellipse%20cx%3D%22177%22%20cy%3D%22137%22%20rx%3D%22.5%22%20ry%3D%22.3%22%2F%3E%3Cellipse%20cx%3D%22229%22%20cy%3D%2231%22%20rx%3D%22.55%22%20ry%3D%22.25%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --hardware-control-highlight: #c2cfb926;
+  --hardware-control-shadow: #00000088;
+  --hardware-panel-shadow: #03070355;
+  --hardware-print-edge: color-mix(in srgb, var(--print-teal-border) calc((1 - var(--hardware-edge-imperfection-strength)) * 100%), var(--hardware-chassis));
+  --hardware-powder-grain: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%22160%22%3E%3Cfilter%20id%3D%22p%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.72%20.86%22%20numOctaves%3D%222%22%20seed%3D%2239%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3C%2Ffilter%3E%3Cpath%20filter%3D%22url%28%23p%29%22%20d%3D%22M0%200h160v160H0z%22%2F%3E%3C%2Fsvg%3E");
+  --hardware-grain: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%22160%22%20viewBox%3D%220%200%20160%20160%22%3E%3Cfilter%20id%3D%22g%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.84%22%20numOctaves%3D%222%22%20seed%3D%2227%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D%22linear%22%20slope%3D%22.055%22%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cpath%20fill%3D%22%23fff%22%20filter%3D%22url%28%23g%29%22%20d%3D%22M0%200h160v160H0z%22%2F%3E%3C%2Fsvg%3E");
+  --hardware-ink-grain: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22192%22%20height%3D%2248%22%3E%3Cfilter%20id%3D%22w%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.47%20.79%22%20numOctaves%3D%222%22%20seed%3D%2241%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%220%200%200%200%200%200%200%200%200%200%200%200%200%200%200%20.14%200%200%200%20.005%22%2F%3E%3C%2Ffilter%3E%3Cpath%20filter%3D%22url%28%23w%29%22%20d%3D%22M0%200h192v48H0z%22%2F%3E%3Cg%20stroke%3D%22%23050906%22%20fill%3D%22none%22%20stroke-width%3D%22.35%22%20opacity%3D%22.12%22%3E%3Cpath%20d%3D%22M11%20.3h2.2M63%20.2h1.5M127%20.4h2.6M172%20.3h1.2M38%2047.6h1.7M91%2047.8h2.4M149%2047.7h1.5%22%2F%3E%3Cpath%20d%3D%22M.3%209v1.3M191.6%2024v1.9M.2%2037v1.4%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+/* Shared finishes. These optional classes are not attached to SEQ16. */
+.hardware-metal {
+  background-color: var(--hardware-chassis);
+  background-image: var(--hardware-grain), radial-gradient(ellipse at 22% 0%, #ffffff02, transparent 67%);
+}
+.hardware-print {
+  color: var(--print-knockout);
+  background-color: var(--print-teal);
+  background-image: var(--hardware-ink-grain);
+  text-shadow: none;
+  box-shadow: none;
+}
+/* Preserve the original lower chassis behind the keyboard/SEQ housing. */
+html.fit-screen.reference-geometry main {
+  background-color: var(--hardware-chassis);
+  background-image: linear-gradient(transparent 0 479px, #101413 479px), var(--hardware-surface-age), var(--hardware-grain), radial-gradient(ellipse at 34% 7%, #191c19, transparent 72%);
+  box-shadow: inset 0 2px 0 #404640, inset 0 -9px 0 #030504, 0 14px 18px #0009;
+}
+html.fit-screen.reference-geometry main > .header {
+  background-color: var(--hardware-chassis);
+  background-image: var(--hardware-surface-age), var(--hardware-grain), linear-gradient(#ffffff02, transparent 50%, #00000010);
+  box-shadow: inset 0 1px 0 #30363066, 0 1px 2px #0008;
+  border-color: var(--hardware-edge);
+}
+/* Native border-box paint keeps the original one-pixel line and corner geometry.
+   Grain is clipped independently to the body and printed edge, so only the ink
+   coverage varies. No displaced edges, extra overlay boxes or pointer targets. */
+.hardware-printed-boundary,
+html.fit-screen.reference-geometry main .editor > .coordinate-panel {
+  background-color: var(--hardware-chassis);
+  background-image: var(--hardware-grain), radial-gradient(ellipse at 18% 0%, #1a1c19, var(--hardware-chassis) 78%), var(--hardware-ink-grain), linear-gradient(var(--hardware-print-edge), var(--hardware-print-edge));
+  background-clip: padding-box, padding-box, border-box, border-box;
+  background-origin: padding-box, padding-box, border-box, border-box;
+  border-color: transparent;
+  border-radius: var(--hardware-section-radius);
+  box-shadow: inset 0 0 0 calc(var(--hardware-boundary-weight) - var(--hardware-border-width)) var(--hardware-print-edge), inset 0 1px 2px var(--hardware-panel-shadow), inset 0 -1px 1px #00000033;
+}
+html.fit-screen.reference-geometry main .coordinate-panel > h2 {
+  color: var(--print-knockout);
+  background-color: var(--print-teal);
+  background-image: var(--hardware-ink-grain);
+  border-bottom-color: var(--print-teal-border);
+  border-radius: var(--hardware-header-radius) var(--hardware-header-radius) 0 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+html.fit-screen.reference-geometry main .coordinate-panel > .inner {
+  background: transparent;
+}
+/* Existing type, text, placement and dimensions stay authoritative. */
+html.fit-screen.reference-geometry main #ms08-product {
+  color: var(--brand-white);
+  text-shadow: none;
+}
+html.fit-screen.reference-geometry main #ms08-specs .small-tag {
+  color: var(--print-teal);
+  border-color: var(--print-teal-border);
+  background: transparent;
+  text-shadow: none;
+  box-shadow: none;
+}
+/* Neutral dark plastic. Active LEDs and existing selected-control colours remain. */
+html.fit-screen.reference-geometry main :is(.coordinate-panel, .header) button:not(.active):not([aria-pressed="true"]):not(.gesture-main-play) {
+  background: linear-gradient(#292d29, var(--hardware-raised) 58%, #101310);
+  border-color: #3d453f #272e29 #101510;
+  box-shadow: inset 0 1px 0 #a3afa315, 0 1px 1px #0008;
+}
+html.fit-screen.reference-geometry main .coordinate-panel select:not(.parameter-backing) {
+  background: var(--hardware-recess) !important;
+  border-color: #35433b;
+}
+html.fit-screen.reference-geometry main .coordinate-panel .physical-knob defs linearGradient[id$="-face"] stop:first-child { stop-color: #2d302d; }
+html.fit-screen.reference-geometry main .coordinate-panel .physical-knob defs linearGradient[id$="-face"] stop[offset=".22"] { stop-color: #202420; }
+html.fit-screen.reference-geometry main .coordinate-panel .physical-knob defs linearGradient[id$="-face"] stop:last-child { stop-color: #101310; }
+html.fit-screen.reference-geometry main .coordinate-panel .physical-knob defs linearGradient[id$="-edge"] stop:first-child { stop-color: #626b63; }
+html.fit-screen.reference-geometry main .coordinate-panel .physical-knob defs linearGradient[id$="-edge"] stop:last-child { stop-color: #363d36; }
+html.fit-screen.reference-geometry main .coordinate-panel .physical-slider {
+  background: linear-gradient(#444b44, #2a302a 48%, #1b211b);
+  border-color: #4c564d #242b25 #0b100b;
+  box-shadow: inset 0 1px 0 #bcc7b32a, 0 1px 2px #0009;
+}
+html.fit-screen.reference-geometry main .coordinate-panel .fader-well {
+  background: var(--hardware-recess);
+  border-color: #030503 #273128 #0b100b #030503;
+}
+/* Recessed glass only; no waveform, animation or gesture-state overrides. */
+html.fit-screen.reference-geometry main .coordinate-panel .scope {
+  border-color: #354038 #151d17 #28352c #1d281f;
+  box-shadow: inset 0 1px 3px #000a, 0 1px 0 #53615318;
+}
+
+/* Stage 1B: shared decorative grain, behind the existing positioned heading and
+   controls. No overflow changes: native menus and body-level editors keep their
+   original containment. Background and paint radii are the only shape change. */
+html.fit-screen.reference-geometry main .editor > .coordinate-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--hardware-surface-age), var(--hardware-powder-grain), radial-gradient(ellipse at 31% 19%, #ffffff0a, #00000014 76%);
+  opacity: var(--hardware-chassis-texture-intensity);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+html.fit-screen.reference-geometry main .coordinate-panel > h2::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--hardware-ink-grain);
+  opacity: var(--hardware-ink-texture-strength);
+  pointer-events: none;
+}
+/* Mounting recess and a very light plastic grain follow the existing SVG face.
+   The coloured outer arc lies outside this decorative face layer. */
+html.fit-screen.reference-geometry main .coordinate-panel .knob .dial {
+  background: radial-gradient(ellipse closest-side at 50% 47%, transparent 62%, #00000099 79%, transparent 99%);
+}
+html.fit-screen.reference-geometry main .coordinate-panel .knob .dial::after {
+  content: "";
+  position: absolute;
+  left: 18.28%;
+  top: 15.74%;
+  width: 63.44%;
+  height: 59.71%;
+  border-radius: 50%;
+  background-image: var(--hardware-powder-grain), radial-gradient(circle at 34% 23%, #ffffff18, transparent 58%, #0000001c);
+  opacity: var(--hardware-knob-grain-strength);
+  mix-blend-mode: soft-light;
+  box-shadow: 0 1px 1px var(--hardware-control-shadow);
+  pointer-events: none;
+}
+html.fit-screen.reference-geometry main :is(.coordinate-panel, .header) button:not(.active):not([aria-pressed="true"]):not(.gesture-main-play) {
+  background: linear-gradient(#30362e, #1b211a 53%, #151b14);
+  box-shadow: inset 0 1px 0 var(--hardware-control-highlight), inset 0 -1px 1px #00000055, 0 1px 1px var(--hardware-control-shadow);
+}
+html.fit-screen.reference-geometry main .coordinate-panel .physical-slider {
+  box-shadow: inset 0 1px 0 var(--hardware-control-highlight), 0 1px 2px var(--hardware-control-shadow);
+}
+html.fit-screen.reference-geometry main .coordinate-panel .fader-well {
+  box-shadow: inset 1px 1px 2px #000000ee, 0 1px 0 #73816b20;
+}
+
+/* Orbitron Black section legends retain the existing font size/boxes.
+   A small knockout edge reinforces the printed lettering at native 8px size. */
+html.fit-screen.reference-geometry main .coordinate-panel > h2 {
+  font-family: Orbitron, monospace !important;
+  font-weight: 900 !important;
+  font-variation-settings: "wght" 900;
+  -webkit-text-stroke: .20px var(--print-knockout);
+}
+html.fit-screen.reference-geometry main .coordinate-panel > h2 > button {
+  -webkit-text-stroke: 0;
+  font-variation-settings: normal;
+}
+/* Existing DELAY header controls: title left, master LED right. Preserve all
+   switch widths, knob positions, effect choices, sync and division controls. */
+html.fit-screen.reference-geometry main .delay-panel > h2 {
+  padding-left: 6px !important;
+}
+html.fit-screen.reference-geometry main .delay-panel > .inner > .on-switch {
+  left: auto !important;
+  right: 1px !important;
+  font-size: 0 !important;
+}
+html.fit-screen.reference-geometry main .delay-panel > .inner > .button-select {
+  left: 50px !important;
+}
+html.fit-screen.reference-geometry main .delay-panel .delay-sync {
+  left: 160px !important;
+}
+
+/* Static overprint pinpricks interrupt the knockout letter edges very slightly.
+   This is a decorative paint layer only: no text masks, displacement or hit area
+   changes. Keep native header buttons above the grain. */
+html.fit-screen.reference-geometry main .coordinate-panel > h2::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--hardware-letter-ink-flecks);
+  opacity: var(--hardware-letter-wear-strength);
+  pointer-events: none;
+  z-index: 1;
+}
+html.fit-screen.reference-geometry main .coordinate-panel > h2 > button {
+  z-index: 2;
+}

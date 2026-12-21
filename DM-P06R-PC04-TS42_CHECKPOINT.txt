@@ -1,0 +1,8 @@
+DM-P06R-PC04-TS42 — WINDOWS VISUAL UAT (NOT ACCEPTED)
+Revised lower-right mechanism positions from corrected user mockup.
+Capstan repositioned to corrected lower opening.
+Pinch roller assembly repositioned to corrected right-hand opening for all states.
+New separate pinch-post asset installed; wheel and post remain independent for animation.
+Cassette geometry, reels and labels unchanged.
+Moving magnetic tape still not implemented.
+VISUAL WINDOWS UAT REQUIRED BEFORE ACCEPTANCE.

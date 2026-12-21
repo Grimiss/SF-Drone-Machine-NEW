@@ -1,0 +1,33 @@
+DM-P06R-PC04 — CASSETTE AND CONTROL ALIGNMENT PC TEST
+
+Extract everything; open the folder in VS Code using your usual local server.
+The optional Windows launcher remains available but untested here.
+
+CHANGES FROM PC03
+Collapsed scope housing width/minimum/maximum all set to 241px, with 217px
+square screens and thin side bezels. The 7px gap to Sound Factory is restored;
+the 1672 x 941 master enclosure does not need enlargement.
+Cassette bay top aligned to the other upper panels at y=75. Removed the inherited
+153px SVG height cap; bay uses 206px for its drawing area above the counter.
+Cassette SVG uses uniform aspect-preserving scaling and a tighter viewBox.
+Red lid follows the bay's SVG coordinates via getScreenCTM, using inset points
+inside the actual recess. Machine border offsets are subtracted from placement.
+The same border-offset correction centres the effects/master fader cap artwork.
+FRS title/buttons/speed assigned explicit rows 1/2/3, eliminating an implicit
+fourth row. Buttons and speed control now form a compact group with bottom space.
+Effect knobs moved down 12px and centred under their matching faders.
+Speed Mod Override, Global Intensity and Global Speed Override share the pan
+slider's black cap and central white indicator. Bipolar speed controls have
+static midpoint marks. Original input/readout sibling order retained.
+
+VALIDATION
+848 tests passed; nine failures are the same unavailable historical fixtures
+as PC03. Entry-point script syntax and referenced local dependencies checked.
+All root application JavaScript byte-identical to PC03; audio/recording unchanged.
+Checkpoint title and visible label source identify DM-P06R-PC04.
+Panel-coordinate arithmetic checked for sidebar gap and vertical control fit.
+ZIP CRC checked and every archived file compared with the working source.
+Browser rendering, cassette appearance/animation, fader interaction, expanded
+scope controls and Windows launcher still require the user's PC test.
+No new screenshot: browser unavailable in this environment.
+This is a PC test checkpoint, not a production release.

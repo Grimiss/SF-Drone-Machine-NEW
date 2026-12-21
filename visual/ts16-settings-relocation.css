@@ -1,0 +1,12 @@
+/* TS16: strictly scoped relocations; original controls remain live DOM nodes. */
+.machine nav .ts16SidebarSave{font-size:10px!important;line-height:1.1!important;min-height:29px!important;padding:4px 2px!important;white-space:normal!important}
+.machineCharacterPanel{position:relative!important}
+.machineCharacterPanel>.ts16NoiseGate{position:absolute!important;left:8px!important;right:8px!important;bottom:7px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:5px!important;min-height:24px!important;margin:0!important;padding:2px 5px!important;font-size:9px!important;z-index:3!important;background:#202728!important;border:1px solid #586064!important}
+.machineCharacterPanel>.ts16NoiseGate button{min-height:19px!important;padding:2px 7px!important;font-size:9px!important}
+.toneRow.tapeProcessing{position:relative!important}
+.toneRow.tapeProcessing>.ts16SpliceLaunch{position:absolute!important;top:3px!important;right:5px!important;z-index:4!important;font-size:8px!important;padding:2px 5px!important;min-height:18px!important;max-width:115px!important}
+.ts16SpliceModal{position:fixed!important;inset:0!important;background:rgba(0,0,0,.78)!important;display:flex!important;align-items:center!important;justify-content:center!important;z-index:99999!important}
+.ts16SpliceModal.hidden{display:none!important}
+.ts16SpliceDialog{position:relative!important;width:min(530px,94vw)!important;max-height:92vh!important;padding:36px 12px 12px!important;background:#171b1c!important;border:2px solid #566063!important;box-shadow:0 18px 70px #000!important;overflow:auto!important;box-sizing:border-box!important}
+.ts16SpliceDialog>.expSpliceSection{position:relative!important;inset:auto!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;width:100%!important;height:355px!important;min-height:355px!important;max-height:none!important;display:block!important;transform:none!important;box-sizing:border-box!important;margin:0!important;visibility:visible!important;opacity:1!important}
+.ts16SpliceDialog>.ts16SpliceClose{position:absolute!important;right:12px!important;top:8px!important;z-index:2!important;font-size:10px!important;padding:5px 10px!important}

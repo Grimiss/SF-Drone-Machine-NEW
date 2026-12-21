@@ -1,0 +1,86 @@
+{
+  "TAPE": {
+    "x": 34,
+    "y": 634,
+    "width": 205,
+    "height": 290,
+    "bottom": 924
+  },
+  "MACHINE CHARACTER": {
+    "x": 244,
+    "y": 634,
+    "width": 160,
+    "height": 290,
+    "bottom": 924
+  },
+  "AUTOMATRON": {
+    "x": 409,
+    "y": 634,
+    "width": 325,
+    "height": 290,
+    "bottom": 924
+  },
+  "SCRUB": {
+    "x": 739,
+    "y": 634,
+    "width": 110,
+    "height": 290,
+    "bottom": 924
+  },
+  "GLOBAL EFFECTS": {
+    "x": 854,
+    "y": 634,
+    "width": 300,
+    "height": 290,
+    "bottom": 924
+  },
+  "MASTER": {
+    "x": 1159,
+    "y": 634,
+    "width": 101,
+    "height": 290,
+    "bottom": 924
+  },
+  "FILTOSCILL": {
+    "x": 1270,
+    "y": 75,
+    "width": 275,
+    "height": 278,
+    "bottom": 353
+  },
+  "DELOMETER": {
+    "x": 1270,
+    "y": 360,
+    "width": 275,
+    "height": 278,
+    "bottom": 638
+  },
+  "EFEXASCOPE": {
+    "x": 1270,
+    "y": 645,
+    "width": 275,
+    "height": 279,
+    "bottom": 924
+  },
+  "SOUND FACTORY": {
+    "x": 1552,
+    "y": 75,
+    "width": 96,
+    "height": 849,
+    "bottom": 924
+  },
+  "TRACKS": {
+    "x": 14,
+    "y": 75,
+    "width": 916,
+    "height": 552,
+    "bottom": 627
+  },
+  "TRACK-O-VIEW": {
+    "x": 439,
+    "y": 75,
+    "width": 491,
+    "height": 552,
+    "bottom": 627
+  }
+}

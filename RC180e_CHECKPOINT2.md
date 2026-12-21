@@ -1,0 +1,2 @@
+RC180e — Checkpoint 2
+Owner-based AUTO FX suspension for Games Mode and EFFEXASCOPE. WALL OF SOUND red/green/blue/yellow/cyan hits drive real Tremolo/Delay/Reverb/Phaser/Width via existing rack. Game events no longer route to Auto Mix. Games Mode forces AUTO FX ON and defaults AUTO MIX ON, restoring previous states on exit. Manual effect input protects its effect for eight seconds. Existing session keys and game IDs unchanged. Automated checks 213/213 passed; manual desktop/audio verification outstanding. No stacking or Adventure features.

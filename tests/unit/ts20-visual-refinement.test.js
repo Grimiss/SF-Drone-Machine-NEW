@@ -1,0 +1,11 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const css=read('visual/ts20-visual-refinement.css'),icons=read('visual/ts08-scope-icons.js'),main=read('fourtrack-wireframe.js'),ref=read('visual/refinement.js'),html=read('index.html');
+test('TS20 checkpoint version and stylesheet loaded last',()=>{assert.match(html,/DM-P06R-PC04-TS20/);assert.ok(html.indexOf('ts20-visual-refinement.css')>html.indexOf('ts19-ufx-restore.css'));assert.match(read('visual/ts20-checkpoint.js'),/TS20/)});
+test('TS20 reel is grey with black windows and a clear spindle hole',()=>{assert.match(icons,/const reelSvg=/);assert.match(icons,/fill="#c9cccd"/);assert.match(icons,/fill="#080a0b"/);assert.match(icons,/id="ts20-reel-centre"/);assert.match(icons,/fill="black"/);assert.match(css,/\.scope-gesture-icon\.reel \{background:none/)});
+test('TS20 cassette is grey and keeps original collision class',()=>{assert.match(icons,/const cassetteSvg=/);assert.match(icons,/fill="#c9cccd"/);assert.match(icons,/mount\('cassette'/)});
+test('TS20 UFO uses the original engine position and grows in grey',()=>{assert.match(main,/const p=engine\.xy/);assert.match(main,/g\.ellipse\(0,1,10,3\.4/);assert.match(main,/fillStyle='#c9cccd'/)});
+test('TS20 track fascia swaps printed headings and scribble strips without replacing inputs',()=>{assert.match(css,/padding-left:7px!important/);assert.match(css,/\.track-name-display \{/);assert.match(css,/left:143px!important;top:4px!important/);assert.match(ref,/input\.className='track-name-display'/)});
+test('TS20 level and meter are equally tall and LEVEL legend removed',()=>{assert.match(css,/levelWrap::before \{content:none/);assert.match(css,/level-physical \{top:7px!important;height:calc\(100% - 14px\)/);assert.match(css,/channelLedMeter \{[\s\S]*height:calc\(100% - 14px\)/)});
+test('TS20 arrow and cover label corrections are visual only',()=>{assert.match(css,/rc180arDirectionArrow \{top:9px/);assert.match(ref,/M135 119v-7h25v-10l22 17z/);assert.doesNotMatch(ref,/>TAPE LOOP<\/text>/)});
+test('TS20 UFX bezel controls are raised three pixels',()=>{assert.match(css,/efx-flight-inf,[\s\S]*efx-flight-speed \{bottom:8px/)});

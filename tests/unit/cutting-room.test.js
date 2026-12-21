@@ -1,0 +1,7 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const CuttingRoom=require('../../cutting-room.js');
+
+test('splits Working Loop segments with short crossfades',()=>{const model=CuttingRoom.create(10);assert.equal(CuttingRoom.split(model,4),true);assert.equal(model.segments.length,2);assert.equal(model.segments[0].duration,4);assert.equal(model.segments[1].start,4);assert.equal(model.segments[0].fadeOut,.02);assert.equal(model.segments[1].fadeIn,.02)});
+test('section edits and multi-step undo remain non-destructive',()=>{const model=CuttingRoom.create(8);CuttingRoom.select(model,model.segments[0].id);CuttingRoom.edit(model,{reverse:true,flange:true,phase:true,stretch:1.5,preservePitch:false});CuttingRoom.split(model,4);CuttingRoom.remove(model);assert.equal(model.segments.length,1);assert.equal(CuttingRoom.undo(model),true);assert.equal(model.segments.length,2);assert.equal(CuttingRoom.undo(model),true);assert.equal(model.segments.length,1);assert.equal(CuttingRoom.undo(model),true);assert.equal(model.segments[0].reverse,false)});
+test('scramble reorders sections and glue creates one edit layer',()=>{const model=CuttingRoom.create(9);CuttingRoom.split(model,3);CuttingRoom.split(model,6);const before=model.segments.map(x=>x.id);CuttingRoom.scramble(model,()=>0);assert.notDeepEqual(model.segments.map(x=>x.id),before);const glued=CuttingRoom.glue(model);assert.equal(model.segments.length,1);assert.equal(glued.start,0)});

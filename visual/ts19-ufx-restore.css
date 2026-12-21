@@ -1,0 +1,7 @@
+/* TS19 — restore the third compact scope to its actual grid slot.
+   The legacy 645px top offset is added to the third grid row's own offset,
+   placing UFX-A-SCOPE below the 941px machine. All expanded layouts are
+   deliberately excluded; only the closed 3-scope stack is corrected. */
+#app #droneMachine.machine .upper .scopeStack:not(.oscExpanded):not(.deloExpanded):not(.efxExpanded) > [data-scope-module="fxscope"] {
+  top:75px!important;
+}

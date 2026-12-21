@@ -1,0 +1,6 @@
+DM-P06R-PC04 TS46 — TAPE GEOMETRY/DIRECTION/THICKNESS — WINDOWS UAT, NOT ACCEPTED
+Reel and guide circular tangent contacts computed from fixed physical centre/radius constraints.
+Single physical tape width 13.5 for brown body and blue splice, previously 11/16.
+Travel direction inverted in the shared phase-to-path mapping, phase-zero remains anchored to PLAY/RECORD contact.
+No changes to cassette, heads, transport/audio DSP or lid/rack state.
+Windows visual verification and long-term splice drift UAT still required.

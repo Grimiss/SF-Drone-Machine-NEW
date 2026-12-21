@@ -1,0 +1,36 @@
+{
+  "version": "RC151",
+  "single_root_scaling": {
+    "machine_scalers": 1,
+    "machines": 1,
+    "all_major_regions_descend_from_machine": true
+  },
+  "tape_type": {
+    "total_buttons": 3,
+    "in_transport": 0,
+    "in_processing": 3,
+    "labels": [
+      "NORMAL",
+      "CHROME",
+      "METAL"
+    ]
+  },
+  "terminology": {
+    "track_o_view": "TRACK-O-VIEW",
+    "tape_loop": "4-TRACK TAPE LOOP",
+    "global_effects": "GLOBAL EFFECTS",
+    "scopes": [
+      "OSCILLIFILTER",
+      "DELOMETER",
+      "EFEXASCOPE"
+    ],
+    "sidebar": "SOUND FACTORY",
+    "header_subtitle": "4-TRACK TAPE LOOP MACHINE"
+  },
+  "track_geometry": {
+    "track_elements": 0,
+    "generated_at_runtime": true,
+    "shared_css_geometry_rule": ".track grid-template-rows + .name grid-row:9 + .levelWrap grid-row:8"
+  },
+  "unit_tests": "33/33 passed"
+}

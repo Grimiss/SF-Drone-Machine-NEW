@@ -1,0 +1,18 @@
+/* TS28 — focused bay/rack fit corrections. Lid angle intentionally unchanged. */
+/* Keep the complete cassette within the bay, including the right-hand screw/edge. */
+#app #droneMachine.machine .ts27BayCassette{
+ left:955px!important;top:105px!important;width:289px!important;height:175px!important;
+ object-fit:contain!important;filter:none!important;border-radius:2px!important;
+}
+#app #droneMachine.machine .ts27BayCassetteHit{
+ left:955px!important;top:105px!important;width:289px!important;height:175px!important;
+}
+/* Rack follows the cassette bay centre, not the full application. */
+#app #droneMachine.machine .ts23TapeRack{left:946px!important}
+/* One clear physical close action when the rack is open; EJECT returns when closed. */
+#app #droneMachine.machine.ts23RackOpen .bay-toggle{visibility:hidden!important;pointer-events:none!important}
+/* A subtle selected-slot illumination, without making the cassette a UI button. */
+#app #droneMachine.machine .ts23TapeRack .ts23RackSlots button.ts23Spine.selected{filter:drop-shadow(0 0 2px #b93b36)!important}
+#app #droneMachine.machine .ts23TapeRack .ts23RackSlots button.ts23Spine.selected::before{
+ box-shadow:0 0 3px 1px #a02a28,0 2px 5px #000b!important;
+}

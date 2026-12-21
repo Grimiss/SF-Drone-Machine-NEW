@@ -1,0 +1,79 @@
+/* Camera-lit materials and component artwork matched to the supplied photograph. */
+html.fit-screen.reference-geometry.photo-reconstruction body{background:#020303!important}
+html.fit-screen.reference-geometry.photo-reconstruction main{overflow:visible!important;background-color:#141618!important;background-image:__METAL__,radial-gradient(ellipse at 27% 2%,#44484c18,transparent 66%),linear-gradient(115deg,#1c1e20,#111315 58%,#090b0d)!important;outline:1px solid #444b42!important;border-radius:2px!important;box-shadow:0 12px 18px #000d,inset 0 1px 0 #79807177,inset 0 -6px 0 #040805,inset 0 -7px 0 #343b30!important}
+html.fit-screen.reference-geometry.photo-reconstruction main::before,html.fit-screen.reference-geometry.photo-reconstruction main::after{width:18px!important;border-radius:2px!important;background:linear-gradient(90deg,#040805 0 3px,#42493e 4px,#151b15 6px 14px,#060b07 16px)!important;box-shadow:inset 0 1px 0 #7a827055,inset -1px 0 1px #000!important}
+html.fit-screen.reference-geometry.photo-reconstruction main>.header{background:linear-gradient(105deg,#24272a,#141618 58%,#0b0d0f)!important;border-bottom:1px solid #030805!important;border-radius:0!important;box-shadow:0 2px 1px #0007,inset 0 1px 0 #78816e55!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .header .brand{left:1px!important;top:3px!important;width:454px!important;height:44px!important;padding:4px 5px!important;border:1px solid var(--teal)!important;border-radius:2px!important;box-shadow:inset 0 0 0 1px #46574488,0 1px 0 #050b07!important;color:var(--teal)!important;font-family:OpenSans,Orbitron,sans-serif!important;font-size:30px!important;font-weight:900!important;letter-spacing:0!important;line-height:29px!important;text-shadow:0 1px 0 #060e07!important;white-space:nowrap}
+html.fit-screen.reference-geometry.photo-reconstruction main .brand span:not(.cabinet-vents):not(.photo-brand-subtitle){font-size:28px!important;color:var(--teal)!important;margin-left:7px!important;letter-spacing:0!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .brand small{position:absolute;right:5px;bottom:1px;color:var(--teal)!important;font-size:4.8px!important;line-height:7px!important;margin:0!important;letter-spacing:0!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .photo-brand-subtitle{position:absolute;left:6px;bottom:1px;display:block;font:700 6.5px OpenSans,Arial!important;line-height:8px!important;letter-spacing:.5px!important;color:var(--teal)!important;margin:0!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .cabinet-vents{display:none!important}
+html.fit-screen.reference-geometry.photo-reconstruction main #status{left:493px!important;top:41px!important;max-width:164px!important;font-size:4.8px!important;color:var(--teal)!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.fit-screen.reference-geometry.photo-reconstruction main .coordinate-panel{background-color:var(--photo-face,#2f322d)!important;background-image:__METAL__,linear-gradient(130deg,#a0a4aa05,transparent 65%)!important;border:1px solid var(--teal)!important;border-radius:5px!important;box-shadow:inset 0 1px 0 #afba9b22,inset 1px 0 0 #434e3b,0 1px 1px #020703!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .coordinate-panel>h2{font-family:OpenSans,Arial,sans-serif!important;font-weight:700!important;color:var(--teal)!important;letter-spacing:-.1px!important;border-bottom:1px solid #5b6d5677!important;text-shadow:0 .4px 0 #0009!important;box-shadow:none!important;background:linear-gradient(#a3af8a06,transparent)!important}
+html.fit-screen.reference-geometry.photo-reconstruction main label,html.fit-screen.reference-geometry.photo-reconstruction main .knob>label,html.fit-screen.reference-geometry.photo-reconstruction main .osc-unit-label,html.fit-screen.reference-geometry.photo-reconstruction main .wheel-unit>label,html.fit-screen.reference-geometry.photo-reconstruction main .octave-unit>span{color:var(--teal)!important;font-weight:700!important;letter-spacing:0!important;text-shadow:0 .5px 0 #030a04!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .knob .physical-knob{filter:drop-shadow(1px 2px 1px #0008)!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .knob .physical-knob .arc{filter:none!important;opacity:.63;stroke-width:1.5!important;stroke-linecap:round}
+html.fit-screen.reference-geometry.photo-reconstruction main .knob .physical-knob .needle{stroke:#d3d8c8!important;stroke-width:1.5!important;filter:none!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .mixer .physical-slider{width:23px!important;height:7px!important;left:-9px!important;border:1px solid #202a1e!important;border-top-color:#7c8671!important;border-bottom:2px solid #080f08!important;border-radius:1px!important;background:linear-gradient(#646d5e,#3f493c 28%,#273324 65%,#101b10)!important;box-shadow:1px 3px 2px #0009,inset 0 1px 0 #a6ae9b55!important;filter:none!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .fader-illumination{background:#4c9b85!important;box-shadow:none!important;opacity:.85}
+html.fit-screen.reference-geometry.photo-reconstruction main button:not(.active):not(.enabled):not([aria-pressed=true]),html.fit-screen.reference-geometry.photo-reconstruction main .download-build{background:linear-gradient(#3f423d,#2b3028 35%,#171d16 80%,#0c120c)!important;border-color:#0d170b!important;border-top-color:#586052!important;box-shadow:0 2px 2px #0008,inset 0 1px 0 #a2ac9122!important;color:var(--teal)!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .osc-row .wave-buttons button.active{box-shadow:0 0 1px var(--osc-glow),inset 0 0 3px #ffffff09!important;background:linear-gradient(#4a5143,#253021)!important;border-width:1px!important;border-color:color-mix(in srgb,var(--osc-glow) 65%,#3b4a35)!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .osc-row .wave-buttons button.active svg{filter:drop-shadow(0 0 .5px currentColor)!important;opacity:.8}
+html.fit-screen.reference-geometry.photo-reconstruction main .osc-row .wave-buttons button.active svg path,html.fit-screen.reference-geometry.photo-reconstruction main .osc-row .wave-buttons button.active svg polyline{stroke-width:1.7!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .scope,html.fit-screen.reference-geometry.photo-reconstruction main .xy-pad{background:linear-gradient(125deg,#81947c11,transparent 48%),#07160e!important;border-color:#2d3829 #101b0e #030a04 #414d38!important;border-radius:0!important;outline:1px solid #131e10!important;box-shadow:0 1px 0 #75836a44,inset 0 3px 5px #0009!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .scope .trace{opacity:.74;filter:drop-shadow(0 0 .8px currentColor)!important;stroke-width:1.8!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .scope .grid,html.fit-screen.reference-geometry.photo-reconstruction main .xy-pad .grid{opacity:.38}
+html.fit-screen.reference-geometry.photo-reconstruction main .patch-readout{background:linear-gradient(#090f09,#111c11)!important;border-color:#030a04!important;box-shadow:inset 0 2px 3px #000!important}
+html.fit-screen.reference-geometry.photo-reconstruction main #currentPatchName,html.fit-screen.reference-geometry.photo-reconstruction main #hardwarePatchNumber{color:var(--teal)!important;text-shadow:none!important}
+html.fit-screen.reference-geometry.photo-reconstruction main #currentPatchCategory,html.fit-screen.reference-geometry.photo-reconstruction main .patch-readout>span{color:var(--teal)!important}
+html.fit-screen.reference-geometry.photo-reconstruction main>.performance-panel>.inner{background-color:#171e17!important;background-image:__METAL__,linear-gradient(100deg,#343b2d55,#111b1177)!important}
+html.fit-screen.reference-geometry.photo-reconstruction main>.performance-panel{background:#0d170f!important;box-shadow:inset 0 1px 0 #6b7a5e88,0 -1px 0 #010602!important}
+html.fit-screen.reference-geometry.photo-reconstruction main #keyboard{box-shadow:0 -3px 2px #000b,0 2px 0 #010502!important}
+html.fit-screen.reference-geometry.photo-reconstruction main #keyboard .white:not(.on){background-color:#bec4b2!important;border-bottom-color:#949c88!important;box-shadow:inset -1px 0 1px #33402b88,inset 0 -3px 0 #a7af9c,inset 0 -4px 0 #d0d5c4!important}
+html.fit-screen.reference-geometry.photo-reconstruction main #keyboard .white-key-rim path{stroke:#76816d;stroke-width:.7}
+html.fit-screen.reference-geometry.photo-reconstruction main #keyboard .black{background:linear-gradient(90deg,#040905,#41443d 9%,#20261d 19%,#111910 80%,#4d5145 93%,#040b05)!important;border-top-color:#45503d!important;border-bottom-color:#030a04!important;box-shadow:1px 2px 1px #0008,inset 1px 0 0 #69745c33!important}
+html.fit-screen.reference-geometry.photo-reconstruction main #keyboard .black:before{background:linear-gradient(105deg,#3c47352b,#162012 35%,#0b170c 80%)!important;box-shadow:inset 1px 1px 1px #a5b38b22!important;border-left-color:#4a573d!important}
+html.fit-screen.reference-geometry.photo-reconstruction main #keyboard .black:after{background:linear-gradient(#3c4b30,#0a170a)!important;border-top-color:#505c42!important;height:4px!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .wheel-slot{border-radius:2px!important;border-color:#69765d #0a160b #050c06 #68755e!important;background:#020905!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .wheel-drum{border-radius:2px!important;background:linear-gradient(90deg,#030a04,#333f2b 25%,#283b22 52%,#0e1e0f 86%,#010702)!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .wheel-rib{background:linear-gradient(#6e7a5f,#25381e)!important;box-shadow:0 1px 0 #071205!important;opacity:.55}
+html.fit-screen.reference-geometry.photo-reconstruction main .wheel-index-rib{background:#b0bba0!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .cabinet-fastener{opacity:.65;width:4px;height:4px;background:radial-gradient(circle at 30% 20%,#656e59,#141f10 54%,#020803 75%);box-shadow:0 1px 1px #000}
+html.fit-screen.reference-geometry.photo-reconstruction main .photo-leads{position:absolute;left:0;top:-41px;width:1280px;height:45px;overflow:visible;pointer-events:none;z-index:-1;filter:drop-shadow(1px 2px 1px #000);display:block}
+
+/* Exposure follows the photograph's single soft upper-left light across the face. */
+html.photo-reconstruction .voice{--photo-face:#2c2e29}html.photo-reconstruction .oscillators{--photo-face:#17191b}
+html.photo-reconstruction .mixer{--photo-face:#2e322b}html.photo-reconstruction .lfo-one{--photo-face:#273026}html.photo-reconstruction .lfo-two{--photo-face:#20291f}html.photo-reconstruction .xy-automation{--photo-face:#172117}
+html.photo-reconstruction .filter-envelope{--photo-face:#30332b}html.photo-reconstruction .filter-panel{--photo-face:#22291e}html.photo-reconstruction .eq-panel{--photo-face:#1b2519}
+html.photo-reconstruction .amp-envelope{--photo-face:#2c3128}html.photo-reconstruction .amp-panel{--photo-face:#252e20}html.photo-reconstruction .mod-panel{--photo-face:#1e2a1b}html.photo-reconstruction .routing{--photo-face:#182516}html.photo-reconstruction .arp-panel{--photo-face:#142112}
+html.photo-reconstruction .delay-panel,html.photo-reconstruction .reverb-panel{--photo-face:#202c1c}
+/* Requested printed heading system: real embedded Orbitron Black (wght900). */
+html.fit-screen.reference-geometry.photo-reconstruction h1,
+html.fit-screen.reference-geometry.photo-reconstruction h2,
+html.fit-screen.reference-geometry.photo-reconstruction h3{font-family:Orbitron,sans-serif!important;font-weight:900!important;font-variation-settings:"wght" 900!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .header .brand{font-family:Orbitron,sans-serif!important;font-size:24px!important;font-weight:900!important;line-height:26px!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .brand span:not(.cabinet-vents):not(.photo-brand-subtitle){font-family:Orbitron,sans-serif!important;font-size:22px!important;font-weight:900!important;font-variation-settings:"wght" 900!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .coordinate-panel{--photo-face:#17191b!important;border-color:var(--teal)!important;box-shadow:inset 0 0 0 1px var(--teal),0 1px 1px #020703!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .coordinate-panel>h2{font-family:Orbitron,sans-serif!important;font-weight:900!important;font-variation-settings:"wght" 900!important;color:#17191b!important;background:var(--teal)!important;border:0!important;border-radius:4px!important;text-shadow:none!important;letter-spacing:.2px!important;box-shadow:none!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .coordinate-panel>h2 button{background:#17191b!important;color:var(--teal)!important;border:1px solid #5d7054!important}
+html.fit-screen.reference-geometry.photo-reconstruction main>.performance-panel>.inner{background-color:#17191b!important;background-image:__METAL__,linear-gradient(130deg,#a0a4aa05,transparent 65%)!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .delay-panel .on-switch,
+html.fit-screen.reference-geometry.photo-reconstruction main .delay-panel .delay-sync label,
+html.fit-screen.reference-geometry.photo-reconstruction main .reverb-types>.on-switch{color:#17191b!important;text-shadow:none!important}
+/* Alpha knockout: no dark glyph paint. The textured panel is visible through the mask. */
+html.fit-screen.reference-geometry.photo-reconstruction main .coordinate-panel>h2.has-text-cutout{background:transparent!important;color:transparent!important}
+.section-cutout-plate{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0;overflow:visible}
+html.fit-screen.reference-geometry.photo-reconstruction main .coordinate-panel>h2.has-text-cutout button{z-index:1;color:var(--teal)!important}
+.heading-mask-definitions{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+/* Dark printed outlines and title plates; scope traces retain their brightness. */
+html.fit-screen.reference-geometry.photo-reconstruction{--hardware-outline:#24594f;--hardware-header:#28685b}
+html.fit-screen.reference-geometry.photo-reconstruction main{outline-color:var(--hardware-outline)!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .coordinate-panel{border-color:var(--hardware-outline)!important;box-shadow:inset 0 0 0 1px var(--hardware-outline),0 1px 1px #020703!important}
+html.fit-screen.reference-geometry.photo-reconstruction main>.header{border-color:var(--hardware-outline)!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .header .brand,
+html.fit-screen.reference-geometry.photo-reconstruction main .brand span:not(.cabinet-vents):not(.photo-brand-subtitle){color:var(--hardware-header)!important;border-color:var(--hardware-outline)!important;text-shadow:none!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .coordinate-panel>h2:not(.has-text-cutout){background:var(--hardware-header)!important}
+html.fit-screen.reference-geometry.photo-reconstruction main .section-cutout-plate>rect{fill:var(--hardware-header)!important}
+html.fit-screen.reference-geometry.photo-reconstruction main :is(button,select,input,.scope,.xy-pad,.patch-readout,.small-tag,.wheel-slot,.inner,.route,.route-row){border-color:var(--hardware-outline)!important}
+html.fit-screen.reference-geometry.photo-reconstruction main :is(.scope,.xy-pad){outline-color:var(--hardware-outline)!important}

@@ -1,0 +1,7 @@
+{
+  "version": "0.5.1",
+  "source": "GRIMISS_mAMB_Synth_v0_3_3_Filter_Fix.html",
+  "build": "dist/GRIMISS_mAMB_v0_7.html",
+  "sha256": "228d373a924dbd8ae50c55ef2a08c0e92683d5c29b7edee308d305447a62fe8c",
+  "standalone": true
+}

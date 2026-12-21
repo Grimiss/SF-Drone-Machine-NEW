@@ -1,0 +1,1 @@
+RC186: isolated title bar from global header CSS; flex layout reserves 32px for draggable window chrome, close X at right, iframe below. No instrument/audio/persistence changes. Node syntax and isolated Chromium layout checks at 1700x863, 1280x720 and 1920x1080 passed. Full Windows UAT pending.

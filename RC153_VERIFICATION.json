@@ -1,0 +1,38 @@
+{
+  "build": "RC153",
+  "scope": "Tape Panel Completion + Typography/Spacing Repair",
+  "root_cause": "A legacy global .tapeTypeInline { grid-row:5!important } rule from the old Transport placement still applied after relocation. Inside the clipped two-row TAPE TYPE subsection it placed the existing buttons in an implicit fifth grid row, so they existed and were functional in the DOM but rendered outside the visible panel.",
+  "render_check": {
+    "method": "Playwright Chromium using the exact RC153 HTML/CSS/JS inlined into a rendered page because direct local navigation is blocked by host policy.",
+    "viewport": "1920x1080",
+    "normal_chrome_metal_visible": [
+      true,
+      true,
+      true
+    ],
+    "initial_selected": "NORMAL",
+    "click_sequence_verified": [
+      "NORMAL",
+      "CHROME",
+      "METAL"
+    ],
+    "active_state_moved_with_each_click": true,
+    "tape_type_dom_button_count": 3,
+    "duplicate_tape_type_controls_elsewhere": false,
+    "character_label_font_px": 9,
+    "sat_comp_font_px": 9,
+    "global_effect_button_font_px": 9,
+    "global_override_label_font_px": 9,
+    "sat_comp_spacing_balanced_visual_check": true,
+    "controls_inside_panels_visual_check": true,
+    "screenshot": "RC153_RENDER_CHECK.png"
+  },
+  "unchanged": [
+    "RC150 single-root scaling architecture",
+    "master machine coordinate system",
+    "DSP",
+    "handlers",
+    "control values",
+    "unrelated panels"
+  ]
+}

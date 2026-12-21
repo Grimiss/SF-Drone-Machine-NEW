@@ -1,0 +1,4 @@
+DM-P06R-PC04-TS16 — Preferences / Noise Gate / Splice relocation UAT
+Base: TS15 Scope Gesture UAT
+Scope: move existing Save Preferences to sidebar, Noise Gate to Machine Character, Splice controls to a modal launched from TAPE. No DSP/state rewrite.
+Audit: X-FADE 1/2/3 currently only sets state.tracks[i].xfade and persists it; no active 4-track DSP consumption identified. SHARED 4-TRACK STATE and ACTIVE TAPE DSP are static markup LEDs, not live status signals.

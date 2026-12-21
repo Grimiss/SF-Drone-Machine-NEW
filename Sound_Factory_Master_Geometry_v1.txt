@@ -1,0 +1,31 @@
+SOUND FACTORY — MASTER GEOMETRY v1.0
+Reference canvas: 1672 × 941 px
+Aspect ratio: 1.7768:1 (approximately 16:9)
+
+LOCK RULES
+- The outer canvas and all major region boundaries below are fixed.
+- Removing a control does NOT resize neighbouring regions.
+- Empty space is permitted.
+- Controls must use fixed component dimensions; do not stretch to fill a panel.
+- Skinning may change artwork/materials only, not geometry or hit areas.
+- Any geometry change must be explicitly requested and versioned.
+
+MAJOR REGIONS
+01. HEADER: x=22, y=12, w=1626, h=57 px (1.32%, 1.28%, 97.25%, 6.06%)
+02. TAPE-O-SCOPE: x=34, y=75, w=503, h=209 px (2.03%, 7.97%, 30.08%, 22.21%)
+03. CHANNEL BANK: x=34, y=290, w=503, h=574 px (2.03%, 30.82%, 30.08%, 61.0%)
+04. CASSETTE / TAPE: x=550, y=75, w=380, h=235 px (32.89%, 7.97%, 22.73%, 24.97%)
+05. TRANSPORT / FRS / SPEED: x=550, y=315, w=380, h=201 px (32.89%, 33.48%, 22.73%, 21.36%)
+06. SCRUB + MASTER: x=550, y=524, w=380, h=340 px (32.89%, 55.69%, 22.73%, 36.13%)
+07. TAPE CHARACTER / CONDITION: x=941, y=75, w=319, h=237 px (56.28%, 7.97%, 19.08%, 25.19%)
+08. GLOBAL EFFECTS / POST FX: x=941, y=318, w=319, h=546 px (56.28%, 33.79%, 19.08%, 58.02%)
+09. OSCIFILTER: x=1270, y=75, w=275, h=267 px (75.96%, 7.97%, 16.45%, 28.37%)
+10. MODOSCOPE: x=1270, y=349, w=275, h=243 px (75.96%, 37.09%, 16.45%, 25.82%)
+11. FX-SCOPE: x=1270, y=600, w=275, h=264 px (75.96%, 63.76%, 16.45%, 28.06%)
+12. SF SIDEBAR: x=1552, y=75, w=96, h=789 px (92.82%, 7.97%, 5.74%, 83.85%)
+
+IMPLEMENTATION PRINCIPLE
+Treat these coordinates as the master proportional reference. At other window sizes,
+scale the complete interface uniformly from this reference rather than independently
+reflowing or stretching panels. Letterbox/pillarbox if necessary rather than changing
+the machine's internal proportions.

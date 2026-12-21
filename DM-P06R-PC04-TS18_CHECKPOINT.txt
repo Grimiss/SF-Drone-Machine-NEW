@@ -1,0 +1,10 @@
+DM-P06R-PC04-TS18 — LOWER COVER REFINEMENT UAT
+Source: TS17 authoritative UAT archive.
+Changes:
+- AUTOMATRON: remove bottom AUTO MIX send-monitor readout and AUTO FX bottom status; preserve upper red status screens; restore T1–T4 colour IDs, tighter grid; change FX eligibility to one horizontal row with abbreviated names; keep equal-height frames; move and enlarge original Internal Bounce control above both frames.
+- TAPE: rebalance TYPE, CONDITION and CHARACTER vertical spacing; raise SPLICE SETTINGS; gate CHARACTER GAIN DSP with CHARACTER ON/OFF; retain underlying selected gain value when OFF.
+- SAT/COMP: drive variable red LED intensity from actual analyser stress and compressor reduction; connect analyser through a zero-gain monitoring tap so it is actively rendered, without audible output changes.
+- MACHINE CHARACTER: AGE knob down 7px; SCRUB: heading down, cover toggle compact and text CLOSE COVER.
+- Protected recorder, source stretch and performance capture files unchanged.
+- Regression: 922 passed; 10 pre-existing failures: 9 missing historical fixtures and TS07 stale title assertion. No new failures.
+- Browser visual confirmation unavailable here; Windows/Edge UAT required.

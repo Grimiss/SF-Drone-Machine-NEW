@@ -1,0 +1,8 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'../..');const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const gestures=read('visual/ts08-scope-icons.js'),ui=read('fourtrack-wireframe.js'),css=read('visual/ts15-scope-gestures.css'),html=read('index.html');
+test('TS15 click-anywhere CRT gesture begins at clicked position',()=>{assert.match(gestures,/canvas\.addEventListener\('pointerdown'/);assert.match(gestures,/o\.x=q\.x;o\.y=q\.y/);assert.match(gestures,/o\.launched=false/);assert.match(gestures,/canvas\.addEventListener\('pointermove'/);assert.match(gestures,/canvas\.addEventListener\('pointerup',release/)});
+test('TS15 preserves native Delometer LED drag priority',()=>assert.match(gestures,/key==='cassette'&&e\.defaultPrevented/));
+test('TS15 cassette loses visual glow but collision geometry remains',()=>{assert.match(css,/scope-gesture-icon\.cassette \{filter:none!important/);assert.match(gestures,/collideDelometerDots\(dots\)/)});
+test('TS15 UFX-A-SCOPE bezel has linked INF and non-zero SPEED',()=>{assert.match(html,/UFX-A-SCOPE<\/b>/);assert.match(ui,/className='scope-icon-inf efx-flight-inf'/);assert.match(ui,/className='scope-icon-speed efx-flight-speed'/);assert.match(ui,/min=\"2\" max=\"200\"/);assert.match(ui,/engine\.setMode\(cfg\.timeMode==='INF'/);assert.match(ui,/manualFlightSpeed/);assert.match(css,/efx-flight-speed/)});
+test('TS15 original audio rack, record engine and scope flight DSP are not rewritten',()=>{assert.ok(read('efexascope-engine.js').includes('class EfexascopeEngine'));assert.ok(read('fourtrack-wireframe.js').includes('async function ensureGlobalRack()'))});

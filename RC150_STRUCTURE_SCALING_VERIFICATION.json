@@ -1,0 +1,238 @@
+{
+  "version": "RC150",
+  "root_chain": "#app > #machineScaler.machine-scaler > main.machine > section.upper > major regions",
+  "machine_scaler_count": 1,
+  "machine_count": 1,
+  "all_major_regions_inside_machine_and_scaler": true,
+  "ancestry": {
+    "header": {
+      "inside_machine": true,
+      "inside_scaler": true
+    },
+    "tape_o_scope": {
+      "inside_machine": true,
+      "inside_scaler": true
+    },
+    "channel_bank": {
+      "inside_machine": true,
+      "inside_scaler": true
+    },
+    "tape": {
+      "inside_machine": true,
+      "inside_scaler": true
+    },
+    "transport": {
+      "inside_machine": true,
+      "inside_scaler": true
+    },
+    "scrub_master": {
+      "inside_machine": true,
+      "inside_scaler": true
+    },
+    "character_condition": {
+      "inside_machine": true,
+      "inside_scaler": true
+    },
+    "global_effects": {
+      "inside_machine": true,
+      "inside_scaler": true
+    },
+    "oscifilter": {
+      "inside_machine": true,
+      "inside_scaler": true
+    },
+    "modoscope": {
+      "inside_machine": true,
+      "inside_scaler": true
+    },
+    "fx_scope": {
+      "inside_machine": true,
+      "inside_scaler": true
+    },
+    "sf_sidebar": {
+      "inside_machine": true,
+      "inside_scaler": true
+    }
+  },
+  "transform_checks": {
+    "single_scale_expression_occurrences": 1,
+    "machine_scaler_has_scale": true,
+    "machine_forced_untransformed": true,
+    "fit_function_targets_scaler": true
+  },
+  "duplicate_control_checks": {
+    "duplicate_ids": [],
+    "old_tape_scope_button_count": 0,
+    "legitimate_tos_toggle_count": 1,
+    "tape_type_button_count": 3,
+    "tape_type_labels": [
+      "NORMAL",
+      "CHROME",
+      "METAL"
+    ],
+    "tape_svg_id_count": 1
+  },
+  "viewports": [
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scale": 1.1477151965993624,
+      "machine_bounds": {
+        "x": 0.5100956429330381,
+        "y": 0.0,
+        "width": 1918.979808714134,
+        "height": 1080.0
+      },
+      "normalized_master_geometry_unchanged": true
+    },
+    {
+      "viewport": [
+        1600,
+        900
+      ],
+      "scale": 0.9564293304994687,
+      "machine_bounds": {
+        "x": 0.4250797024442363,
+        "y": 0.0,
+        "width": 1599.1498405951115,
+        "height": 900.0
+      },
+      "normalized_master_geometry_unchanged": true
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "scale": 0.8161530286928799,
+      "machine_bounds": {
+        "x": 0.6960680127524483,
+        "y": 0.0,
+        "width": 1364.607863974495,
+        "height": 768.0
+      },
+      "normalized_master_geometry_unchanged": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "scale": 0.7651434643995749,
+      "machine_bounds": {
+        "x": 0.34006376195532084,
+        "y": 0.0,
+        "width": 1279.3198724760894,
+        "height": 720.0
+      },
+      "normalized_master_geometry_unchanged": true
+    },
+    {
+      "viewport": [
+        900,
+        700
+      ],
+      "scale": 0.5382775119617225,
+      "machine_bounds": {
+        "x": 0.0,
+        "y": 96.74043062200957,
+        "width": 900.0,
+        "height": 506.51913875598086
+      },
+      "normalized_master_geometry_unchanged": true
+    },
+    {
+      "viewport": [
+        700,
+        500
+      ],
+      "scale": 0.41866028708133973,
+      "machine_bounds": {
+        "x": 0.0,
+        "y": 53.02033492822966,
+        "width": 700.0,
+        "height": 393.9593301435407
+      },
+      "normalized_master_geometry_unchanged": true
+    }
+  ],
+  "master_coordinates": {
+    "header": {
+      "x": 22,
+      "y": 12,
+      "width": 1626,
+      "height": 57
+    },
+    "tape_o_scope": {
+      "x": 34,
+      "y": 75,
+      "width": 503,
+      "height": 209
+    },
+    "channel_bank": {
+      "x": 34,
+      "y": 290,
+      "width": 503,
+      "height": 574
+    },
+    "tape": {
+      "x": 550,
+      "y": 75,
+      "width": 380,
+      "height": 235
+    },
+    "transport": {
+      "x": 550,
+      "y": 315,
+      "width": 380,
+      "height": 201
+    },
+    "scrub_master": {
+      "x": 550,
+      "y": 524,
+      "width": 380,
+      "height": 340
+    },
+    "character_condition": {
+      "x": 941,
+      "y": 75,
+      "width": 319,
+      "height": 237
+    },
+    "global_effects": {
+      "x": 941,
+      "y": 318,
+      "width": 319,
+      "height": 546
+    },
+    "oscifilter": {
+      "x": 1270,
+      "y": 75,
+      "width": 275,
+      "height": 267
+    },
+    "modoscope": {
+      "x": 1270,
+      "y": 349,
+      "width": 275,
+      "height": 243
+    },
+    "fx_scope": {
+      "x": 1270,
+      "y": 600,
+      "width": 275,
+      "height": 264
+    },
+    "sf_sidebar": {
+      "x": 1552,
+      "y": 75,
+      "width": 96,
+      "height": 789
+    }
+  },
+  "notes": [
+    "Rendered-browser screenshot capture could not be executed in this environment because Chromium blocks local and localhost navigation by administrator policy; viewport invariance was verified programmatically from the single scaling equation and exact Master Geometry coordinates."
+  ]
+}

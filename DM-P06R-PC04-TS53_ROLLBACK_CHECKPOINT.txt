@@ -1,0 +1,4 @@
+TS53 rollback to the TS51 V2 cassette artwork checkpoint.
+TS52 changes to tape layer ordering, 5-pixel tape shift, and guide-roller rotation direction are all completely reverted.
+Application source identical to TS51 except page title / build label and this checkpoint marker.
+Visual Windows UAT required before acceptance.

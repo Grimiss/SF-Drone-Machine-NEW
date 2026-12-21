@@ -1,0 +1,54 @@
+/* TS24: physical rack artwork, interactive overlays remain in TS23 JS. */
+#app .machine .ts23TapeRack{left:866px!important;top:255px!important;width:450px!important;height:674px!important;padding:0!important;overflow:visible!important;border:0!important;border-radius:13px!important;background:#080909 url('./ts24-ga-tape-rack.png') center/100% 100% no-repeat!important;box-shadow:0 15px 35px #000e,0 0 0 2px #101112!important;isolation:isolate}
+#app .machine .ts23RackHead{position:absolute!important;top:10px!important;left:20px!important;z-index:5!important;font-size:11px!important;letter-spacing:1.5px!important;text-align:left!important;color:#ddd!important;background:#080808d9!important;padding:3px 10px!important;border-radius:3px!important;height:auto!important}
+#app .machine .ts23RackClose{display:none!important}
+#app .machine .ts23RackSlots{position:absolute!important;inset:0!important;display:block!important;height:100%!important;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;overflow:visible!important}
+#app .machine .ts23Spine{position:absolute!important;left:5%!important;width:90%!important;height:7.6%!important;min-height:0!important;display:block!important;overflow:visible!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:0!important;opacity:1!important;filter:none!important;transform:none!important;transition:none!important;z-index:1!important;outline-offset:1px!important}
+#app .machine .ts23Spine:nth-child(1){top:7.9%!important}#app .machine .ts23Spine:nth-child(2){top:17.15%!important}#app .machine .ts23Spine:nth-child(3){top:26.4%!important}#app .machine .ts23Spine:nth-child(4){top:35.65%!important}#app .machine .ts23Spine:nth-child(5){top:44.9%!important}#app .machine .ts23Spine:nth-child(6){top:54.15%!important}#app .machine .ts23Spine:nth-child(7){top:63.4%!important}#app .machine .ts23Spine:nth-child(8){top:72.65%!important}#app .machine .ts23Spine:nth-child(9){top:81.9%!important}#app .machine .ts23Spine:nth-child(10){top:91.15%!important}
+#app .machine .ts23Spine>span{display:none!important}
+/* The selected spine is a clipped duplicate of the physical artwork, pulled forward. */
+#app .machine .ts23Spine.selected{border:0!important;filter:none!important;box-shadow:none!important;transform:none!important}
+#app .machine .ts23Spine.selected::before{content:'';position:absolute;inset:-5px -2px -5px 0;background-image:url('./ts24-ga-tape-rack.png');background-repeat:no-repeat;background-size:450px 674px;background-position:-22px calc(-1 * var(--spine-top) + 5px);transform:translateX(9px);border-radius:5px;box-shadow:0 4px 10px #000c;pointer-events:none}
+#app .machine .ts23Spine:nth-child(1){--spine-top:53px}#app .machine .ts23Spine:nth-child(2){--spine-top:116px}#app .machine .ts23Spine:nth-child(3){--spine-top:178px}#app .machine .ts23Spine:nth-child(4){--spine-top:240px}#app .machine .ts23Spine:nth-child(5){--spine-top:303px}#app .machine .ts23Spine:nth-child(6){--spine-top:365px}#app .machine .ts23Spine:nth-child(7){--spine-top:427px}#app .machine .ts23Spine:nth-child(8){--spine-top:490px}#app .machine .ts23Spine:nth-child(9){--spine-top:552px}#app .machine .ts23Spine:nth-child(10){--spine-top:614px}
+#app .machine .ts23Spine:focus-visible{outline:2px solid #ddd!important}
+/* TS25 correction: TS23's more-specific worn/degraded rules painted solid
+   software-button backgrounds over the rack artwork. Clear ALL hit-region
+   painting, including per-family variants; preserve their click targets. */
+#app .machine .ts23TapeRack .ts23RackSlots button.ts23Spine,
+#app .machine .ts23TapeRack .ts23RackSlots button.ts23Spine.worn,
+#app .machine .ts23TapeRack .ts23RackSlots button.ts23Spine.degraded,
+#app .machine .ts23TapeRack .ts23RackSlots button.ts23Spine.selected {
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  filter:none!important;
+  opacity:1!important;
+  color:transparent!important;
+}
+/* A real, visible rack-close control, not a hidden modal X. */
+#app .machine .ts23TapeRack .ts23RackClose {
+  display:block!important;
+  position:absolute!important;
+  top:10px!important;
+  right:20px!important;
+  z-index:20!important;
+  padding:4px 9px!important;
+  background:linear-gradient(#333,#101111)!important;
+  border:1px solid #505455!important;
+  border-radius:3px!important;
+  box-shadow:inset 0 1px #7774,0 2px 3px #000!important;
+  font:700 9px Orbitron,Arial,sans-serif!important;
+  letter-spacing:.3px!important;
+  color:#dedede!important;
+  cursor:pointer!important;
+  pointer-events:auto!important;
+}
+#app .machine .ts23TapeRack .ts23RackClose:focus-visible,
+#app .machine .ts23TapeRack .ts23RackSlots button.ts23Spine:focus-visible {
+  outline:2px solid #e3c58e!important;
+  outline-offset:1px!important;
+}

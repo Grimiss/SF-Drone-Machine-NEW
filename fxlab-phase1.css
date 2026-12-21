@@ -1,0 +1,111 @@
+/* GRIMISS FX LAB Phase 1 — compact physical test controls; final visual UI deferred. */
+#app #droneMachine .rc180zControlBay>.sfFxLabStrip{position:absolute!important;left:3px!important;right:3px!important;bottom:0!important;height:22px!important;display:flex!important;align-items:center!important;gap:3px!important;z-index:50!important;background:#0d1211ee!important;border:1px solid #343b35!important;border-radius:3px!important;padding:1px 3px!important;box-sizing:border-box!important;visibility:visible!important}
+#app #droneMachine .sfFxLabStrip .sfFxLabHeading{color:#caa66d!important;font-size:7px!important;font-weight:800!important;white-space:nowrap!important}
+#app #droneMachine .sfFxLabStrip button{padding:1px 3px!important;min-height:16px!important;height:16px!important;min-width:25px!important;font:700 8px Arial,sans-serif!important;background:#272d2b!important;color:#c7c3b7!important;border:1px solid #505a52!important;border-radius:2px!important;cursor:pointer!important}
+#app #droneMachine .sfFxLabStrip button.active{color:#e4bb70!important;background:#3b301c!important;border-color:#986a30!important}
+#app #droneMachine .sfFxLabStrip .sfFxLabMixLabel{display:flex!important;align-items:center!important;gap:2px!important;font-size:7px!important;color:#caa66d!important}
+#app #droneMachine .sfFxLabStrip .sfFxLabMix{appearance:none!important;-webkit-appearance:none!important;width:18px!important;height:18px!important;border:1px solid #6a7472!important;border-radius:50%!important;background:conic-gradient(from -135deg,#d7ad65 0 var(--mix-pct,50%),#2c312f var(--mix-pct,50%) 100%)!important;cursor:ew-resize!important;margin:0!important}
+#app #droneMachine .sfFxLabStrip .sfFxLabMix::-webkit-slider-thumb{appearance:none!important;width:5px!important;height:5px!important;border-radius:50%!important;background:#efe1c2!important}
+#app #droneMachine .sfFxLabStrip .sfFxLabPct{font-size:7px!important;color:#b7bab2!important;white-space:nowrap!important}
+.sfFxLabModal[hidden]{display:none!important}
+.sfFxLabModal{position:fixed!important;inset:0!important;z-index:900000!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#000c!important;color:#ddd8c9!important;font:12px Arial,sans-serif!important}
+.sfFxLabEditor{width:min(910px,94vw);max-height:90vh;overflow:auto;background:linear-gradient(160deg,#33332f,#151b18 45%,#111715);border:2px solid #5a4b36;border-radius:11px;box-shadow:0 22px 80px #000}
+.sfFxLabEditor>.sfFxEditorHead{display:flex;justify-content:space-between;align-items:center;padding:15px 22px;border-bottom:1px solid #655138}
+.sfFxLabEditor h2{font-size:17px;letter-spacing:2px;color:#e2bd7b;margin:0}
+.sfFxLabEditor p{margin:6px 0 0;color:#aaa}
+.sfFxLabEditor button{background:#353b36;color:#e5d4ab;border:1px solid #75684e;min-height:26px;padding:3px 10px;border-radius:4px;cursor:pointer}
+.sfFxLabEditor button.active{background:#75552c;color:#fff1cb}
+.sfFxLabEffectList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:15px}
+.sfFxModule{border:1px solid #485048;background:#171e1b;padding:12px;border-radius:6px;min-width:0}
+.sfFxModule>.sfFxModuleHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;color:#e1c089;font-size:11px;letter-spacing:.6px}
+.sfFxParams{display:grid;gap:7px}
+.sfFxParams label{display:grid;grid-template-columns:78px minmax(30px,1fr) 32px;align-items:center;gap:5px;font-size:9px}
+.sfFxParams input{width:100%;accent-color:#bd9658;cursor:pointer}
+.sfFxParams output{text-align:right;font-variant-numeric:tabular-nums;color:#d1d5bf}
+.sfFxLabEditor footer{padding:10px 20px;color:#938d7e;font-size:10px;border-top:1px solid #45453d;text-align:center}
+
+/* Phase 1 UAT correction: named module headings and controls must not inherit the
+   main machine's global `header` positioning rules. */
+.sfFxLabEditor .sfFxEditorHead{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;min-height:54px!important;display:flex!important;grid-template-columns:none!important;justify-content:space-between!important;align-items:center!important;padding:13px 20px!important;background:transparent!important;border:0!important;border-bottom:1px solid #655138!important;z-index:auto!important}
+.sfFxLabEditor .sfFxEditorHead h2{font:700 17px Arial,sans-serif!important;letter-spacing:1px!important;color:#e2bd7b!important}
+.sfFxLabEditor .sfFxEditorHead p{font-size:11px!important;color:#bdb4a4!important}
+.sfFxLabEditor .sfFxModuleHead{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;min-height:30px!important;display:flex!important;grid-template-columns:none!important;justify-content:space-between!important;gap:8px!important;align-items:center!important;margin:0 0 12px!important;padding:0 0 7px!important;background:none!important;border:0!important;border-bottom:1px solid #404940!important;z-index:auto!important}
+.sfFxLabEditor .sfFxModuleTitle{font:700 11px Arial,sans-serif!important;letter-spacing:.4px!important;color:#e5c08a!important}
+.sfFxLabEditor .sfFxModuleActions{display:flex!important;gap:5px!important;align-items:center!important}
+.sfFxLabEditor .sfFxModuleActions button{font:700 9px Arial,sans-serif!important;min-height:24px!important;padding:2px 6px!important}
+.sfFxLabEditor .sfFxModuleActions .sfFxAudition{color:#f1d9ab!important;border-color:#9e814c!important}
+.sfFxLabEditor .sfFxModuleEnabled{border-color:#b39353!important;background:#202722!important}
+.sfFxLabEditor .sfFxMasterBar{display:flex;gap:12px;align-items:center;padding:9px 17px;border-bottom:1px solid #52544b;background:#151c19;flex-wrap:wrap}
+.sfFxLabEditor .sfFxMasterBar label{display:flex;align-items:center;gap:10px;color:#e3bd7f;font-size:10px;font-weight:700}
+.sfFxLabEditor .sfFxMasterBar input{width:140px;accent-color:#c9a263}
+.sfFxLabEditor .sfFxMasterBar output{width:35px}
+.sfFxLabEditor .sfFxMasterBar span{color:#d7d2c0;font-size:10px}
+.sfFxLabEditor .sfFxParams label{grid-template-columns:78px minmax(30px,1fr) 32px}
+
+.sfFxLabEditor .sfFxShapeRow{grid-template-columns:78px 1fr!important}
+.sfFxLabEditor .sfFxShapeRow select{background:#26312d;color:#ead7ad;border:1px solid #84704d;border-radius:3px;min-height:24px;font-size:9px;max-width:100%}
+.sfFxLabEditor .sfFxBlendEnds{display:flex;justify-content:space-between;color:#d7b779;font-size:9px;margin:-5px 36px 3px 82px}
+
+/* Non-modal, draggable FX Lab: uncovered Drone Machine controls remain interactive.
+   No module, cassette or base machine layout is changed. */
+.sfFxLabModal{background:transparent!important;pointer-events:none!important}
+.sfFxLabModal .sfFxLabEditor{pointer-events:auto!important}
+.sfFxLabModal .sfFxEditorHead{cursor:grab!important;touch-action:none!important;user-select:none!important}
+.sfFxLabModal .sfFxEditorHead:active{cursor:grabbing!important}
+.sfFxLabModal .sfFxEditorHead button{cursor:pointer!important}
+
+/* FX Lab v1.2: narrow meter/fader rails around the unchanged six-module grid. */
+.sfFxLabEditor{width:min(1170px,98vw)!important}
+.sfFxLabBody{display:grid;grid-template-columns:65px minmax(0,1fr) 142px;align-items:stretch;gap:2px}
+.sfFxLabBody>.sfFxLabEffectList{min-width:0}
+.sfFxMeterLeft,.sfFxMeterRight{background:#121916;border-color:#504934;display:flex;align-items:center;justify-content:center;gap:9px;padding:8px 5px}
+.sfFxMeterLeft{border-right:1px solid #504934}
+.sfFxMeterRight{border-left:1px solid #504934}
+.sfFxMeterSection{display:flex;flex-direction:column;align-items:center;gap:9px}
+.sfFxMeterSection>strong,.sfFxLevelSection>strong{font:700 9px Arial,sans-serif;letter-spacing:1px;color:#d6b577}
+.sfFxMeterPair{display:flex;gap:6px}
+.sfFxMeterChannel{display:flex;flex-direction:column;align-items:center;gap:5px}
+.sfFxMeterChannel small{font:700 9px Arial,sans-serif;color:#aab6ac}
+.sfFxLeds{height:168px;display:flex;flex-direction:column-reverse;justify-content:space-between;gap:2px}
+.sfFxLed{width:9px;height:10px;border-radius:1px;background:#263129;box-shadow:inset 0 0 0 1px #4a4b3b;opacity:.65}
+.sfFxLedGreen.lit,.sfFxLedGreen.held{background:#49ae65;box-shadow:0 0 4px #46c96b}
+.sfFxLedAmber.lit,.sfFxLedAmber.held{background:#e5a347;box-shadow:0 0 5px #e5a347}
+.sfFxLedRed.lit,.sfFxLedRed.held{background:#df5548;box-shadow:0 0 6px #e94b3b}
+.sfFxClipped .sfFxLedRed:last-child{outline:1px solid #fb7560}
+.sfFxLevelSection{display:flex;align-items:center;flex-direction:column;gap:9px}
+.sfFxOutputLevel{writing-mode:vertical-lr;direction:rtl;appearance:auto;height:168px!important;width:24px!important;accent-color:#ca9b52;cursor:pointer}
+.sfFxOutputLevelValue{color:#e6c989;font:700 10px Arial,sans-serif;white-space:nowrap;min-width:40px;text-align:center}
+.sfFxLevelSection small{font:8px Arial,sans-serif;color:#aea892;text-align:center}
+.sfFxModuleHead[draggable=true]{cursor:grab}
+.sfFxModuleHead[draggable=true]:active{cursor:grabbing}
+.sfFxDropTarget{outline:2px solid #d6aa61;outline-offset:1px}
+@media(max-width:860px){.sfFxLabBody{grid-template-columns:50px minmax(0,1fr) 100px}.sfFxMeterRight{gap:3px}.sfFxLabEffectList{gap:6px;padding:6px}}
+
+/* v1.2 metering correction: fill the height of the approved 2x3 module grid.
+   No dimensions or placement inside .sfFxLabEffectList are modified. */
+.sfFxLabBody{align-items:stretch!important}
+.sfFxMeterLeft,.sfFxMeterRight{align-items:stretch!important;justify-content:center!important}
+.sfFxMeterSection,.sfFxLevelSection{align-self:stretch!important;justify-content:space-between!important;padding-top:5px;padding-bottom:4px;box-sizing:border-box}
+.sfFxMeterPair{flex:1!important;min-height:0!important;align-items:stretch!important}
+.sfFxMeterChannel{height:100%!important;min-height:0!important}
+.sfFxLeds{height:350px!important;min-height:0!important;gap:2px!important}
+.sfFxLed{height:auto!important;min-height:4px!important;flex:1 1 0!important}
+.sfFxOutputLevel{height:350px!important;min-height:0!important;max-height:none!important}
+.sfFxLevelMarks{max-width:56px;line-height:1.35}
+
+/* v1.3a: one combined-channel peak display on each side; processing stays stereo. */
+.sfFxMeterPair{justify-content:center!important}
+.sfFxMeterChannel{width:13px!important}
+.sfFxMeterChannel .sfFxLeds{width:12px!important}
+.sfFxLevelMarks{display:none!important}
+
+/* v1.3b integrated controls: maintain three FX columns, allow modest wider editor only. */
+.sfFxLabEditor{width:min(1240px,98vw)!important;}
+
+/* v1.4 shared parallel effect send matrix; fixed 2x3 grid preserved. */
+.sfV14TrackMatrix{display:flex;align-items:center;gap:3px;flex-wrap:wrap;margin-top:8px;padding-top:7px;border-top:1px solid #4b5146}
+.sfV14TrackMatrix>small{width:100%;font:700 8px Arial,sans-serif;letter-spacing:1px;color:#bca77e}
+.sfFxLabEditor .sfV14TrackMatrix .sfV14RouteLed{width:20px!important;min-width:20px!important;height:18px!important;min-height:18px!important;padding:0!important;font-size:9px!important;background:#171c18!important;color:#7d7f77!important}
+.sfFxLabEditor .sfV14TrackMatrix .sfV14RouteLed.on{background:#45573c!important;border-color:#b9cc73!important;color:#f4eab5!important;box-shadow:0 0 5px #b9cc7377}
+.sfV14Return{display:flex;align-items:center;gap:5px;width:100%;font:700 8px Arial,sans-serif;color:#bca77e}
+.sfV14Return input{flex:1;min-width:40px}.sfV14Return output{font:9px monospace;color:#e8d19a;min-width:30px;text-align:right}

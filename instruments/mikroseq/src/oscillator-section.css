@@ -1,0 +1,135 @@
+/* OSC 1/2 only. Existing controls are reparented, retaining their IDs and events. */
+html.fit-screen.reference-geometry.control-refinement main .osc-row {
+  grid-template-rows: 10px 38px minmax(0, 1fr) !important;
+}
+html.fit-screen.reference-geometry.control-refinement main .osc-row > .osc-controls {
+  grid-row: 2 !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 66px !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  gap: 2px !important;
+  align-items: center !important;
+  min-height: 0;
+}
+html.fit-screen.reference-geometry.control-refinement main .osc-controls > .wave-buttons {
+  grid-row: 1 !important;
+  grid-column: 1 !important;
+  display: grid !important;
+  grid-template-columns: repeat(7, 18px) !important;
+  grid-auto-rows: 14px !important;
+  width: max-content !important;
+  gap: 1px !important;
+  margin: 0 !important;
+}
+html.fit-screen.reference-geometry.control-refinement main .osc-controls > .wave-buttons button {
+  width: 18px !important;
+  height: 14px !important;
+  min-height: 14px !important;
+  padding: 0 !important;
+}
+html.fit-screen.reference-geometry.control-refinement main .osc-controls > .wave-buttons svg {
+  width: 15px !important;
+  height: 12px !important;
+}
+html.fit-screen.reference-geometry.control-refinement main .osc-controls > .small-selects {
+  grid-row: 1;
+  grid-column: 1;
+  justify-self: start;
+  margin: 0 0 0 64px !important;
+  width: 68px !important;
+}
+html.fit-screen.reference-geometry.control-refinement main .osc-controls .small-selects .button-select {
+  width: 68px !important;
+  gap: 2px !important;
+}
+html.fit-screen.reference-geometry.control-refinement main .osc-controls .small-selects .button-select > label {
+  width: 13px !important;
+  flex: 0 0 13px !important;
+}
+html.fit-screen.reference-geometry.control-refinement main .osc-controls .small-selects .hardware-choice {
+  flex: 1 !important;
+  gap: 2px !important;
+}
+html.fit-screen.reference-geometry.control-refinement main .osc-controls .small-selects .hardware-choice button {
+  min-width: 0 !important;
+  padding: 0 1px !important;
+}
+html.fit-screen.reference-geometry.control-refinement main .osc-controls > .osc-knob-cell {
+  grid-row: 1;
+  grid-column: 2;
+  gap: 6px !important;
+  margin: 0 !important;
+  width: 66px;
+  justify-content: space-between !important;
+}
+html.fit-screen.reference-geometry.control-refinement main .osc-row > .osc-preview-cell {
+  grid-row: 3 !important;
+}
+html.fit-screen.reference-geometry.control-refinement main .osc-row .scope {
+  border-width: 5px !important;
+  border-radius: 6px !important;
+  border-color: #475047 #1b241c #303c30 #242f25;
+  box-shadow: inset 0 1px 3px #000b, 0 1px 0 #63715b22;
+}
+html.fit-screen.reference-geometry.control-refinement main .osc-preview-cell .gesture-chrome :is(.gesture-open, .gesture-main-play) {
+  top: 6px !important;
+}
+html.fit-screen.reference-geometry.control-refinement main .osc-preview-cell .gesture-open {
+  left: 11px !important;
+}
+html.fit-screen.reference-geometry.control-refinement main .osc-preview-cell .gesture-main-play {
+  right: 11px !important;
+}
+html.fit-screen.reference-geometry.control-refinement main .osc-preview-cell .gesture-rail {
+  top: 24px !important;
+  bottom: 7px !important;
+}
+html.fit-screen.reference-geometry.control-refinement main .osc-preview-cell .gesture-soften { left: 6px !important; }
+html.fit-screen.reference-geometry.control-refinement main .osc-preview-cell .gesture-speed { right: 6px !important; }
+html.fit-screen.reference-geometry.control-refinement main .osc-row + .osc-row .osc-controls > .wave-buttons {
+  grid-template-columns: repeat(3, 18px) !important;
+}
+
+/* Hybrid compact oscillator bank, single gesture monitor. */
+html.fit-screen.reference-geometry.control-refinement main .oscillators>.inner{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:minmax(0,1fr) minmax(0,.65fr)!important;gap:3px!important;padding:2px!important;}
+html.fit-screen.reference-geometry.control-refinement main .oscillators .osc-row{grid-template-rows:10px minmax(0,1fr) 22px!important;gap:1px!important;height:100%!important;}
+html.fit-screen.reference-geometry.control-refinement main .osc-row:after{display:none!important;}
+html.fit-screen.reference-geometry.control-refinement main .osc-row>.osc-controls{display:flex!important;flex-direction:column;justify-content:center;gap:1px!important;}
+html.fit-screen.reference-geometry.control-refinement main .osc-controls>.wave-buttons{display:flex!important;flex-wrap:wrap;width:100%!important;justify-content:center;gap:1px!important;}
+html.fit-screen.reference-geometry.control-refinement main .osc-controls>.wave-buttons button{width:13px!important;height:11px!important;min-height:11px!important;}
+html.fit-screen.reference-geometry.control-refinement main .osc-controls>.wave-buttons svg{width:11px!important;height:9px!important;}
+html.fit-screen.reference-geometry.control-refinement main .osc-controls>.small-selects{margin:0!important;width:100%!important;display:flex!important;gap:2px!important;}
+html.fit-screen.reference-geometry.control-refinement main .osc-controls .small-selects .button-select{width:50%!important;}
+html.fit-screen.reference-geometry.control-refinement main .osc-controls>.osc-knob-cell{width:100%!important;justify-content:center!important;gap:4px!important;}
+html.fit-screen.reference-geometry.control-refinement main .osc-controls .knob .dial,html.fit-screen.reference-geometry.control-refinement main .hybrid-knobs .knob .dial{width:20px!important;height:21px!important;}
+html.fit-screen.reference-geometry.control-refinement main .osc-controls .knob>label,html.fit-screen.reference-geometry.control-refinement main .hybrid-knobs .knob>label{font-size:4.7px!important;line-height:6px!important;margin:0!important;}
+html.fit-screen.reference-geometry.control-refinement main .osc-row .scope{border-width:2px!important;}
+.hybrid-osc3{display:grid;grid-template-rows:10px 12px minmax(0,1fr) 22px;gap:1px;min-width:0;min-height:0;position:relative;}
+.hybrid-title{display:flex;align-items:center;justify-content:space-between;font:600 6px OpenSans,Arial;color:#b8d7ce;white-space:nowrap;}
+.hybrid-title label{display:flex;align-items:center;font-size:5px;gap:1px;}.hybrid-title input{width:8px;height:8px;margin:0;}
+html.fit-screen main .hybrid-osc3 select{height:12px!important;min-height:12px!important;font-size:6px!important;padding:0 2px!important;color:#c9e6d9!important;background:#15241e!important;}
+.hybrid-knobs{display:flex;align-items:center;justify-content:center;gap:2px;min-height:0;}.hybrid-knobs .val{display:none!important;}
+html.fit-screen main .hybrid-osc3 .scope{width:100%!important;height:100%!important;min-height:0!important;border:2px solid #43584e!important;background:#092119;}
+.hybrid-gesture{grid-column:1/-1;grid-row:2;display:grid;grid-template-rows:12px minmax(0,1fr);gap:1px;min-height:0;}
+.hybrid-gesture-bar{display:flex;align-items:center;gap:3px;color:#a6cfc0;font:600 6px OpenSans,Arial;}.hybrid-gesture-bar strong{margin-right:auto;}
+html.fit-screen main .hybrid-gesture-bar button{min-height:11px!important;height:11px!important;padding:0 3px!important;font-size:5.5px!important;line-height:9px!important;color:#9cdbcb!important;}
+.hybrid-gesture-bar button.running{box-shadow:inset 0 -2px #81e4b7!important;}.hybrid-gesture-bar button[aria-pressed=true]{border-color:#83e8c8!important;}
+#hybridGestureScope{width:100%;height:100%;min-height:0;background:#092119;border:2px solid #43584e;border-radius:4px;}
+html.fit-screen.reference-geometry.control-refinement main .mixer .faders{display:flex!important;justify-content:space-evenly!important;gap:0!important;}
+html.fit-screen.reference-geometry.control-refinement main .mixer .fader{width:24px!important;min-width:0!important;}
+html.fit-screen.reference-geometry.control-refinement main .mixer .fader-well{left:9px!important;}
+html.fit-screen.reference-geometry.control-refinement main .mixer .fader input{width:24px!important;}
+
+#hybridModView{display:none;position:absolute;z-index:20;right:110px;top:3px;min-height:12px!important;height:12px!important;padding:0 6px!important;font:600 6px Orbitron,Arial!important;}
+.seq-show #hybridModView{display:block;}
+#hybridModLane[hidden]{display:none!important;}
+.seq-face.mod-view>.seq-left,.seq-face.mod-view>.seq-centre,.seq-face.mod-view>.seq-settings{visibility:hidden!important;pointer-events:none!important;}
+#hybridModLane{position:absolute;inset:18px 4px 4px;display:grid;grid-template-rows:22px minmax(0,1fr);gap:4px;padding:5px;background:linear-gradient(#1b2c25,#0e1814);border:1px solid #47705e;border-radius:4px;color:#c0d8c9;z-index:8;}
+.hybrid-mod-tools{display:flex;align-items:center;gap:8px;white-space:nowrap;min-width:0;font:600 6.5px OpenSans,Arial;}
+.hybrid-mod-tools label{display:flex;gap:3px;align-items:center;white-space:nowrap;}.hybrid-mod-tools input[type=checkbox]{width:9px;height:9px;margin:0;accent-color:#69cdb1;}
+html.fit-screen main .hybrid-mod-tools :is(select,button){min-height:15px!important;height:15px!important;font-size:6px!important;padding:0 3px!important;background:#15241e!important;color:#c4e0d1!important;}
+.hybrid-mod-tools input[type=range]{width:48px;accent-color:#69cdb1;}.hybrid-mod-tools output{margin-left:auto;color:#80dfbc;}
+.hybrid-mod-steps{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;min-height:0;}
+.hybrid-mod-steps label{display:flex;flex-direction:column;align-items:center;min-height:0;gap:3px;border:1px solid #314c40;border-radius:2px;background:#0b1c15;padding:2px;font:600 6px Orbitron,Arial;color:#a6c5b7;}
+.hybrid-mod-steps input[type=range]{writing-mode:vertical-lr;direction:rtl;width:12px;min-height:0;height:100%;flex:1;margin:0;accent-color:#6bc4a8;appearance:auto!important;cursor:ns-resize;}
+.hybrid-mod-steps label.playing{border-color:#8ff0cf;background:#1f4636;color:#b9ffe5;}

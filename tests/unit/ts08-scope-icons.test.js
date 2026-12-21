@@ -1,0 +1,8 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');
+const root=path.resolve(__dirname,'../..');const read=f=>fs.readFileSync(path.join(root,f),'utf8');
+test('TS08: three open scope states use same 241px closed column',()=>{const css=read('visual/ts08-scopes.css');for(const state of ['oscExpanded','deloExpanded','efxExpanded'])assert.ok(css.includes('.scopeStack.'+state));assert.match(css,/width:241px!important;min-width:241px!important;max-width:241px!important/)});
+test('TS08: original user reel image is packaged as transparent mask',()=>assert.ok(fs.statSync(path.join(root,'visual/scope-reel-mask.png')).size>100));
+test('TS08: reel throws and impacts authoritative filter gestures',()=>{const s=read('visual/ts08-scope-icons.js');assert.match(s,/pointerdown/);assert.match(s,/pointerup/);assert.match(s,/__scopeStrike/);assert.match(s,/o\.vx=-Math\.abs\(o\.vx\)/)});
+test('TS08: cassette obstacle changes original LED velocities rather than drawing fake dots',()=>{const s=read('visual/ts08-scope-icons.js'),main=read('fourtrack-wireframe.js');assert.match(s,/collideDelometerDots\(dots\)/);assert.match(main,/collideDelometerDots\?\.\(rt\.dots\)/)});
+test('TS08: FX saucer uses original authoritative engine.xy and no yellow dot',()=>{const main=read('fourtrack-wireframe.js');assert.match(main,/const p=engine\.xy;/);assert.match(main,/g\.ellipse\(0,1,(?:8,2\.7|10,3\.4)/);assert.ok(!main.includes("g.fillStyle='#fff3a1'"))});
+test('TS08: visual backgrounds and centred square grids',()=>{const s=read('fourtrack-wireframe.js');assert.match(s,/fillStyle='#19090f'/);assert.match(s,/fillStyle='#07160e'/);assert.match(s,/\(r\.width%24\)\/2/)});

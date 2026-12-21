@@ -1,0 +1,48 @@
+/* TS06 — focused correction: genuine bundled Orbitron Black track legends and
+   PAN centre tick above (not inside) the slider slot. No control/state changes. */
+/* A distinct family name bypasses inherited Technical and synthetic weight
+   substitution. This references the existing bundled Black face only. */
+@font-face {
+  font-family: 'DMTrackOrbitronBlack';
+  src: url('./orbitron/Orbitron-Black.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+}
+/* The historical refinement hides h3 and applies Technical to all descendants.
+   Override only the four physical fascia h3 leaves; do not touch digital names. */
+#app #droneMachine.machine #mainLeftViewSlot #fourTrackView .rc180zControlBay > h3 {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  font-family: 'DMTrackOrbitronBlack' !important;
+  font-weight: 900 !important;
+  font-synthesis: none !important;
+  font-size: 20px !important;
+  line-height: 22px !important;
+  letter-spacing: -0.7px !important;
+  color: var(--ch) !important;
+  white-space: nowrap !important;
+}
+/* The TS05 gradient painted a white centre tick INTO the native track.
+   Restore the dark continuous slot, then position the physical marker above. */
+#app #droneMachine.machine #mainLeftViewSlot #fourTrackView .rc180zInputPanRow .panRow input.pan::-webkit-slider-runnable-track {
+  background: #1b1f20 !important;
+}
+#app #droneMachine.machine #mainLeftViewSlot #fourTrackView .rc180zInputPanRow .panRow input.pan::-moz-range-track {
+  background: #1b1f20 !important;
+}
+#app #droneMachine.machine #mainLeftViewSlot #fourTrackView .rc180zInputPanRow > .panRow::after {
+  content: '' !important;
+  display: block !important;
+  position: absolute !important;
+  left: 50% !important;
+  top: 10px !important;
+  width: 2px !important;
+  height: 5px !important;
+  transform: translateX(-50%) !important;
+  background: #c4ccc9 !important;
+  opacity: 1 !important;
+  z-index: 3 !important;
+  pointer-events: none !important;
+}

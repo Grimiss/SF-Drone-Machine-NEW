@@ -1,0 +1,3 @@
+DM-P06R-PC04-TS49 — LOWER TAPE GEOMETRY — WINDOWS UAT NOT ACCEPTED
+Base TS48. More accurate broad-face ERASE/PLAY head contact based on existing head geometry; continuous tangent guide path and one authoritative phase retained. Existing width 17 and splice length 85 retained. No cassette/transport/audio geometry changed.
+IMPORTANT LIMITATION: approved capstan/pinch geometry overlaps by approximately 17 native coordinates, so a real gap for tape does not exist; full nip contact remains UNRESOLVED. Do not approve this checkpoint as physically correct yet.

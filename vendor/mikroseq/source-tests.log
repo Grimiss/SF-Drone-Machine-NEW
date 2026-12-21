@@ -1,0 +1,298 @@
+PASS dry bypass is exact stereo passthrough at 44.1/48/96 kHz
+PASS enabled sections at zero mix preserve the dry signal
+PASS master, pan and EQ are actual post-effects controls
+PASS three MOD FX architectures create stereo wet output and respond to depth/rate/feedback
+PASS half-wet static phaser exhibits frequency-dependent all-pass cancellation
+PASS delay timing, tempo divisions and stereo/LR relationships at three sample rates
+PASS stereo delay isolates channels and cross delay alternates feedback echoes
+PASS delay Width controls wet stereo separation
+PASS delay bypass preserves stored echoes while time/mode edits remain bounded
+PASS spring and hall have distinct dispersed stereo impulse responses
+PASS spring Dwell changes waveform shape and compresses excitation, not only volume
+PASS reverb Tone provides measurable frequency-dependent damping
+PASS hall Decay and internal Mod alter late tail and predictably extend decay
+PASS reverb bypass retains tail and algorithm switching settles to one active network
+PASS high-feedback effects stress remains finite and bounded at 44.1/48/96 kHz
+PASS PANIC fades to silence and recovers without stale long-delay buffers
+{
+  "passed": 16,
+  "source": "embedded mamb-effects",
+  "measurements": {
+    "phaserResponse": [
+      {
+        "hz": 70,
+        "magnitude": 0.24906241207892194
+      },
+      {
+        "hz": 75.30851289795251,
+        "magnitude": 0.3710531412633525
+      },
+      {
+        "hz": 81.01960164144401,
+        "magnitude": 0.49354549403475423
+      },
+      {
+        "hz": 87.1637959314523,
+        "magnitude": 0.6130462914433802
+      },
+      {
+        "hz": 93.7739407162611,
+        "magnitude": 0.7253002857372777
+      },
+      {
+        "hz": 100.88537177031976,
+        "magnitude": 0.8253647595684435
+      },
+      {
+        "hz": 108.53610458828372,
+        "magnitude": 0.9077816312248058
+      },
+      {
+        "hz": 116.76703760400412,
+        "magnitude": 0.9668636708419976
+      },
+      {
+        "hz": 125.62217082081213,
+        "magnitude": 0.9970991586334202
+      },
+      {
+        "hz": 135.1488410218275,
+        "magnitude": 0.9936601892636654
+      },
+      {
+        "hz": 145.39797481765186,
+        "magnitude": 0.9529753662402141
+      },
+      {
+        "hz": 156.4243608841616,
+        "magnitude": 0.873301849960082
+      },
+      {
+        "hz": 168.286942845698,
+        "magnitude": 0.7552110252027031
+      },
+      {
+        "hz": 181.0491343693178,
+        "magnitude": 0.6018940391972486
+      },
+      {
+        "hz": 194.7791581544987,
+        "magnitude": 0.41920461641958967
+      },
+      {
+        "hz": 209.5504106304343,
+        "magnitude": 0.21538938481565517
+      },
+      {
+        "hz": 225.4418543104758,
+        "magnitude": 0.0005067046311943173
+      },
+      {
+        "hz": 242.5384399011257,
+        "magnitude": 0.21440665847780999
+      },
+      {
+        "hz": 260.9315604220458,
+        "magnitude": 0.4183103043813698
+      },
+      {
+        "hz": 280.71953976466443,
+        "magnitude": 0.60113554758545
+      },
+      {
+        "hz": 302.00815830106467,
+        "magnitude": 0.7546203489058401
+      },
+      {
+        "hz": 324.9112183528945,
+        "magnitude": 0.8728927682458091
+      },
+      {
+        "hz": 349.55115254312034,
+        "magnitude": 0.9527431293744933
+      },
+      {
+        "hz": 376.059678282682,
+        "magnitude": 0.9935834469902813
+      },
+      {
+        "hz": 404.5785018907319,
+        "magnitude": 0.9971435387859606
+      },
+      {
+        "hz": 435.26007611246416,
+        "magnitude": 0.9669862500344248
+      },
+      {
+        "hz": 468.26841508399,
+        "magnitude": 0.9079355551924854
+      },
+      {
+        "hz": 503.77997110080634,
+        "magnitude": 0.8255034156391173
+      },
+      {
+        "hz": 541.9845778767889,
+        "magnitude": 0.7253806293371636
+      },
+      {
+        "hz": 583.0864653360786,
+        "magnitude": 0.6130311567170381
+      },
+      {
+        "hz": 627.3053513626232,
+        "magnitude": 0.49340490555101646
+      },
+      {
+        "hz": 674.8776163435249,
+        "magnitude": 0.3707647431876583
+      },
+      {
+        "hz": 726.0575667849398,
+        "magnitude": 0.24861123106882926
+      },
+      {
+        "hz": 781.1187947554241,
+        "magnitude": 0.12968266406430456
+      },
+      {
+        "hz": 840.3556404238851,
+        "magnitude": 0.01600718798645998
+      },
+      {
+        "hz": 904.0847655104188,
+        "magnitude": 0.09101371674866299
+      },
+      {
+        "hz": 972.6468460611962,
+        "magnitude": 0.19050722868105852
+      },
+      {
+        "hz": 1046.4083935964636,
+        "magnitude": 0.2820287182045738
+      },
+      {
+        "hz": 1125.763714366929,
+        "magnitude": 0.3654670871612606
+      },
+      {
+        "hz": 1211.1370171921262,
+        "magnitude": 0.44096047363711594
+      },
+      {
+        "hz": 1302.984681148585,
+        "magnitude": 0.5088245241349085
+      },
+      {
+        "hz": 1401.7976952301824,
+        "magnitude": 0.5694935540203452
+      },
+      {
+        "hz": 1508.1042830223184,
+        "magnitude": 0.6234739031500451
+      },
+      {
+        "hz": 1622.4727264206244,
+        "magnitude": 0.6713080406985857
+      },
+      {
+        "hz": 1745.5144034889108,
+        "magnitude": 0.713547929802644
+      },
+      {
+        "hz": 1877.887056695808,
+        "magnitude": 0.7507359092580654
+      },
+      {
+        "hz": 2020.2983090010616,
+        "magnitude": 0.783391607162833
+      },
+      {
+        "hz": 2173.509446587402,
+        "magnitude": 0.8120035681104946
+      },
+      {
+        "hz": 2338.3394884592713,
+        "magnitude": 0.8370244118234336
+      },
+      {
+        "hz": 2515.6695646632393,
+        "magnitude": 0.8588686440045917
+      },
+      {
+        "hz": 2706.447626534687,
+        "magnitude": 0.8779123114126361
+      },
+      {
+        "hz": 2911.6935141502927,
+        "magnitude": 0.8944939529046626
+      },
+      {
+        "hz": 3132.504408075314,
+        "magnitude": 0.9089164509049539
+      },
+      {
+        "hz": 3370.060694549042,
+        "magnitude": 0.921449351934506
+      },
+      {
+        "hz": 3625.632275461847,
+        "magnitude": 0.9323314825925484
+      },
+      {
+        "hz": 3900.5853568550215,
+        "magnitude": 0.9417736644836109
+      },
+      {
+        "hz": 4196.389752232586,
+        "magnitude": 0.9499614247405685
+      },
+      {
+        "hz": 4514.626739726336,
+        "magnitude": 0.9570576008745032
+      },
+      {
+        "hz": 4856.997515116029,
+        "magnitude": 0.9632047612179986
+      },
+      {
+        "hz": 5225.332285891985,
+        "magnitude": 0.9685275137507023
+      },
+      {
+        "hz": 5621.600054974059,
+        "magnitude": 0.9731345791929766
+      },
+      {
+        "hz": 6047.91914638778,
+        "magnitude": 0.9771206399037892
+      },
+      {
+        "hz": 6506.568529164542,
+        "magnitude": 0.9805681126991351
+      },
+      {
+        "hz": 7000,
+        "magnitude": 0.9835485728245553
+      }
+    ],
+    "impulseResponses": [
+      {
+        "type": "spring",
+        "firstResponseSeconds": 0.029,
+        "nonzeroFirst300ms": 13007,
+        "stereoCorrelation": 0.8396198874612074,
+        "monoToLeftRms": 0.9740141348746578,
+        "rt60EstimateSeconds": 1.7252602299687325
+      },
+      {
+        "type": "hall",
+        "firstResponseSeconds": 0.031104166666666665,
+        "nonzeroFirst300ms": 11423,
+        "stereoCorrelation": -0.007175045137821109,
+        "monoToLeftRms": 0.6997418483696966,
+        "rt60EstimateSeconds": 1.6622173774991644
+      }
+    ]
+  }
+}

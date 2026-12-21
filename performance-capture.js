@@ -1,0 +1,10 @@
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;root.PerformanceCapture=api})(typeof globalThis!=='undefined'?globalThis:this,function(){
+ 'use strict';
+ function create(){return {active:false,module:null,startedAt:0,tail:true}}
+ function start(model,module,{now=Date.now(),tail=true}={}){if(model.active)throw new Error('Performance Capture is already active');model.active=true;model.module=module;model.startedAt=now;model.tail=tail!==false;return model}
+ function finish(model){const result={module:model.module,startedAt:model.startedAt,tail:model.tail};model.active=false;model.module=null;model.startedAt=0;return result}
+ function encodeWav(channelChunks,sampleRate){
+  const channels=channelChunks.length;if(!channels||channels>2)throw new RangeError('WAV capture requires one or two channels');const length=channelChunks[0].reduce((n,x)=>n+x.length,0);if(channelChunks.some(list=>list.reduce((n,x)=>n+x.length,0)!==length))throw new RangeError('WAV channels must have equal lengths');const bytes=44+length*channels*2,buffer=new ArrayBuffer(bytes),view=new DataView(buffer),write=(offset,text)=>{for(let i=0;i<text.length;i++)view.setUint8(offset+i,text.charCodeAt(i))};write(0,'RIFF');view.setUint32(4,bytes-8,true);write(8,'WAVE');write(12,'fmt ');view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,channels,true);view.setUint32(24,sampleRate,true);view.setUint32(28,sampleRate*channels*2,true);view.setUint16(32,channels*2,true);view.setUint16(34,16,true);write(36,'data');view.setUint32(40,length*channels*2,true);const merged=channelChunks.map(parts=>{const out=new Float32Array(length);let at=0;for(const part of parts){out.set(part,at);at+=part.length}return out});let offset=44;for(let i=0;i<length;i++)for(let c=0;c<channels;c++){const sample=Math.max(-1,Math.min(1,merged[c][i]||0));view.setInt16(offset,sample<0?sample*32768:sample*32767,true);offset+=2}return buffer
+ }
+ return {create,start,finish,encodeWav};
+});

@@ -1,0 +1,33 @@
+/* TS35 new user-supplied cassette assembly. Old SVG remains hidden read-only transport telemetry. */
+#app #droneMachine.machine #tapeSvg > :not(.ts35NewCassette):not(defs) {visibility:hidden !important;pointer-events:none !important;}
+#app #droneMachine.machine #tapeSvg .ts35NewCassette,
+#app #droneMachine.machine #tapeSvg .ts35NewCassette * {visibility:visible !important;}
+#app #droneMachine.machine #tapeSvg .ts35NewCassette {pointer-events:none !important;filter:none !important;}
+#app #droneMachine.machine #tapeSvg .ts35CassetteHit {pointer-events:all !important;}
+#app #droneMachine.machine.ts23RackOpen #tapeSvg .ts35CassetteHit {cursor:pointer;}
+#app #droneMachine.machine .ts27BayCassette,
+#app #droneMachine.machine .ts27BayCassetteHit,
+#app #droneMachine.machine .ts29BayLowerLip,
+#app #droneMachine.machine .ts29BayLeftLip,
+#app #droneMachine.machine .ts29BayRightLip {display:none !important;}
+
+/* TS42: revised transport hardware with corrected lower-right capstan/pinch positions. */
+#app #droneMachine.machine #tapeSvg .ts42Play,
+#app #droneMachine.machine #tapeSvg .ts42Erase,
+#app #droneMachine.machine #tapeSvg .ts42PinchWheel,
+#app #droneMachine.machine #tapeSvg .ts42PinchPost {transition:transform 180ms cubic-bezier(.2,.68,.32,1)}
+
+/* TS43 — the deep bay recess is neutral true black, not olive charcoal. */
+#app #droneMachine.machine .tape>#tapeSvg{background:#000000!important;}
+
+/* TS45: physical tape below cassette reels and translucent shell. */
+#app #droneMachine.machine #tapeSvg .ts45TapeBody,
+#app #droneMachine.machine #tapeSvg .ts45TapeEdge,
+#app #droneMachine.machine #tapeSvg .ts45TapeGrain {transition:d 180ms ease-out;}
+#app #droneMachine.machine #tapeSvg .ts45PhysicalTape {pointer-events:none;}
+
+#app #droneMachine.machine #tapeSvg .ts51GuideRollers { pointer-events:none !important; }
+#app #droneMachine.machine #tapeSvg .ts51GuideRollerImage { image-rendering:auto; }
+
+/* TS54 mandatory Windows geometry audit; remove ONLY after sign-off. */
+#app #droneMachine.machine #tapeSvg .ts54GeometryOverlay{pointer-events:none!important;visibility:visible!important;opacity:1!important}

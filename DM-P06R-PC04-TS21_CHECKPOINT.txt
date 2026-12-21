@@ -1,0 +1,9 @@
+DM-P06R-PC04-TS21 — SUPPLIED SCOPE ICON ARTWORK UAT
+Baseline: TS20 Visual Refinement.
+FILTOSCILL: supplied Reel Icon.png in existing draggable reel overlay.
+DELOMETER: supplied Cassette Icon.png in existing draggable/collision cassette overlay.
+UFX-A-SCOPE: supplied UFO Icon.png drawn at existing flight position (34 x 12.3 CSS px).
+No changes to audio, DSP, scope flight/collision physics, or machine layout.
+Unit regression: 937 passed; 10 failed, exactly the 10 pre-existing TS20 baseline failures (nine unavailable historical fixtures and one outdated TS07 title assertion). New failures: 0.
+Chromium screenshot attempt timed out in this environment; Windows/Edge visual and gesture UAT required.
+Source files changed: fourtrack-wireframe.js (UFO drawing only), index.html (asset/style/script wiring). Added: Assets/scope-icons/{reel,cassette,ufo}.png, visual/ts21-scope-artwork.{js,css}, visual/ts21-checkpoint.js, tests/unit/ts21-scope-artwork.test.js, this checkpoint file.

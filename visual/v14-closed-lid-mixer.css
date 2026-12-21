@@ -1,0 +1,32 @@
+/* v1.4 matched eight-channel controls — 922 × 290 CLOSED lid only. */
+#app .machine .control-cover.v14MixerCover>.cover-id,#app .machine .control-cover.v14MixerCover>.cover-title,#app .machine .control-cover.v14MixerCover>.cover-philosophy,#app .machine .control-cover.v14MixerCover>.cover-ga,#app .machine .control-cover.v14MixerCover>.cover-product,#app .machine .control-cover.v14MixerCover>.cover-ribs{display:none!important}
+#app .machine .control-cover .v14Mixer{position:absolute;inset:6px 10px;display:flex;flex-direction:column;gap:2px;box-sizing:border-box;color:#cfd4c8;font:8px 'Open Sans',Arial,sans-serif;z-index:2}
+#app .machine .v14MixerTitle{height:17px;flex:none;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #576259;color:#d6be8b;letter-spacing:1px;padding:0 6px}
+#app .machine .v14MixerTitle strong{font:700 10px Orbitron,Arial,sans-serif}
+#app .machine .v14MixerRows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:1;min-height:0;gap:4px}
+#app .machine .v14Channel{--ch:#b39b74;display:flex;flex-direction:column;gap:2px;align-items:center;min-width:0;min-height:0;padding:3px 6px 4px;box-sizing:border-box;background:linear-gradient(95deg,#25292a,#3b4142 50%,#1a2020);border:1px solid #626c69;border-top:2px solid var(--ch);border-radius:2px;box-shadow:inset 2px 0 5px #0008,0 1px 3px #0008}
+#app .machine .v14Channel h3{margin:0!important;flex:none;font:700 11px Orbitron,Arial,sans-serif!important;color:var(--ch)!important;text-shadow:0 1px 1px #000,0 0 5px color-mix(in srgb,var(--ch) 30%,transparent);letter-spacing:.5px}
+#app .machine .v14Scribble{box-sizing:border-box;flex:none;width:92%;height:15px!important;min-height:15px!important;text-align:center;font:700 8px 'Open Sans',Arial,sans-serif!important;letter-spacing:.3px;background:linear-gradient(#c8bb90,#a99969)!important;color:#2b302c!important;border:1px solid #534c38!important;border-radius:1px!important;box-shadow:inset 0 1px 3px #0007!important;padding:0 3px!important}
+#app .machine .v14SourceRow{display:flex;width:100%;flex:none;justify-content:center;align-items:center;gap:3px;height:19px;color:#cbd0c2;font:700 7px Orbitron,Arial,sans-serif}
+#app .machine .v14Source{width:84px;min-width:0;height:18px!important;padding:0 2px!important;border:1px solid #707b77!important;border-radius:2px!important;background:#1e2423!important;color:#e2e2d7!important;font:700 8px Arial,sans-serif!important}
+#app .machine .v14Channel button{box-sizing:border-box;font:700 8px Orbitron,Arial,sans-serif!important;color:#cdd2c6!important;background:#252c2c!important;border:1px solid #727b78!important;border-radius:2px!important;min-height:15px!important;height:15px!important;padding:0 4px!important;cursor:pointer}
+#app .machine .v14Channel button.on{color:#f5e3a5!important;background:#554b2e!important;border-color:#c39d56!important;box-shadow:0 0 4px #d4b56788}
+#app .machine .v14Channel button:disabled{opacity:.5;cursor:default}
+#app .machine .v14Aux{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:2px;flex:none;min-height:60px;align-items:start}
+#app .machine .v14KnobControl{display:flex;align-items:center;flex-direction:column;gap:1px;min-width:0;color:#d0d4cf;font:700 7px Orbitron,Arial,sans-serif}
+#app .machine .v14KnobControl>span{white-space:nowrap;font-size:7px;line-height:10px}
+#app .machine .v14Knob.knob{width:31px!important;height:31px!important;min-width:31px!important;box-sizing:border-box;background:radial-gradient(circle at 42% 38%,#555 0 18%,#2b2d2f 48%,#111 100%)!important;border:2px solid #111!important;box-shadow:0 0 0 1px #7b7f80!important;cursor:ns-resize;touch-action:none}
+#app .machine .v14Knob.knob::after{top:3px!important;height:10px!important;transform-origin:50% 12px!important;border-color:var(--ch)!important}
+#app .machine .v14KnobControl .v14FxEdit{height:14px!important;min-height:14px!important;font-size:7px!important;color:#e8c37a!important;padding:0 5px!important}
+#app .machine .v14PanLabel{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;flex:none;height:20px;font:700 8px Orbitron,Arial,sans-serif;color:#cfd2cb}
+#app .machine .v14Pan{width:110px!important;max-width:70%!important;height:11px!important;accent-color:var(--ch)}
+#app .machine .v14FaderRow{display:flex;align-items:stretch;justify-content:center;gap:8px;flex:1;min-height:60px;width:100%;padding:0 0 2px}
+#app .machine .v14SideButtons{display:flex;flex-direction:column;justify-content:center;gap:8px}
+#app .machine .v14LevelTrack{height:100%;max-height:100%;width:32px;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#3a4142 43%,#090d0e 46% 54%,#3a4142 57%);border:1px solid #70797a;border-radius:2px;box-shadow:inset 0 0 6px #000b}
+#app .machine .v14Level{appearance:none!important;-webkit-appearance:none!important;position:absolute!important;width:77px!important;height:16px!important;transform:rotate(-90deg)!important;background:transparent!important;cursor:pointer}
+#app .machine .v14Level::-webkit-slider-thumb{appearance:none!important;width:13px!important;height:25px!important;background:linear-gradient(#adb7b8,#373f40 38%,#0b0e0f 48%,#373f40 60%,#acb7b8)!important;border:1px solid #9da8a7!important;border-radius:2px!important;box-shadow:0 1px 3px #0008}
+#app .machine .v14LedMeter{display:flex;flex-direction:column-reverse;gap:2px;width:10px;justify-content:stretch;min-height:0}
+#app .machine .v14LedMeter span{display:block;flex:1;background:#0b1713;border:1px solid #29372d;border-radius:1px;min-height:0}
+#app .machine .v14LedMeter .v14MeterGreen.lit{background:#62b970;box-shadow:0 0 3px #6fce7c}
+#app .machine .v14LedMeter .v14MeterAmber.lit{background:#daa951;box-shadow:0 0 3px #e7ba62}
+#app .machine .v14LedMeter .v14MeterRed.lit{background:#d65a50;box-shadow:0 0 3px #e47a67}

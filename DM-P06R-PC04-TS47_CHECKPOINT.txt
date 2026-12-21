@@ -1,0 +1,7 @@
+DM-P06R-PC04-TS47 — PARTIAL WINDOWS UAT / NOT ACCEPTED
+Tape width raised modestly 13.5 -> 15 cassette-local units.
+Blue splice now spans 51 cassette-local path units, centered on authoritative phase.
+Play/Record and Erase head contact changed to shallow contact region rather than central apex.
+The upper reel and lower-guide circle tangent route is unchanged.
+BLOCKER: existing engaged capstan centre (1383,1108), radius ~40, and engaged pinch centre (1457,1196), radius 92, overlap by approximately 17 units. The requested physical nip cannot be faithfully constructed without changing locked mechanism geometry. No fake nip path has been added. Needs design approval before final acceptance.
+No moving audio or other transport architecture changed.

@@ -1,0 +1,20 @@
+/* TS02 — scoped relocations; original state, geometry and control handlers preserved. */
+.transportMetroBody .transportRecordGroup{border-top:1px solid #556064;margin-top:14px;padding-top:12px}
+.transportMetroBody .transportRecordGroup h3{font:700 13px Arial,sans-serif;letter-spacing:.4px;margin:0 0 10px;color:#e4e8e8}
+.transportMetroBody .transportRecordControls{position:relative!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:10px!important;display:flex!important;flex-direction:column!important;gap:10px!important;overflow:visible!important;box-sizing:border-box!important;pointer-events:auto!important;transform:none!important}
+.transportMetroBody .transportRecordControls .expControlBlock{padding:8px!important;gap:7px!important}
+.transportMetroBody .transportRecordControls .expTwo,.transportMetroBody .transportRecordControls .expThree{display:grid!important;gap:6px!important}
+.transportMetroBody .transportRecordControls .expTwo{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.transportMetroBody .transportRecordControls .expThree{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.transportMetroBody .transportRecordControls button{font:700 10px Arial,sans-serif!important;min-height:34px!important}
+.transportMetroBody .transportRecordControls .expRangeLabel{font-size:10px!important}
+.scrubSettingsDialog .transportMetroWindow{width:min(660px,calc(100vw - 32px))}
+.scrubSettingsDialog .scrubSettingsControls{position:relative!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:10px!important;display:flex!important;flex-direction:column!important;gap:12px!important;overflow:visible!important;box-sizing:border-box!important;pointer-events:auto!important;transform:none!important}
+.scrubSettingsDialog .expScrubLayout{display:grid!important;grid-template-columns:1fr 1.2fr 1fr!important;grid-template-rows:auto!important;gap:8px!important;align-items:stretch!important}
+.scrubSettingsDialog .expControlBlock,.scrubSettingsDialog .scrubMix{min-height:0!important;padding:8px!important}
+.scrubSettingsDialog .expControlBlock>span,.scrubSettingsDialog .expRangeLabel{font-size:10px!important}
+.scrubSettingsDialog button{font:700 10px Arial,sans-serif!important;min-height:36px!important}
+.scrubSettingsDialog .expPartialNote{font-size:10px!important;line-height:1.5!important;margin-top:0!important;padding-top:8px!important}
+.upper>.scrubPanel .scrubControls{gap:11px!important;padding-top:23px!important}
+.upper>.scrubPanel #scrubSettingsButton{display:block!important;position:relative!important;flex:0 0 auto!important;align-self:center!important;width:calc(100% - 12px)!important;min-height:27px!important;max-height:30px!important;margin:0!important;padding:3px!important;font:700 9px Arial,sans-serif!important;cursor:pointer}
+.upper>.scrubPanel #brInternalBounce.scrubBounceBelow{display:block!important;position:absolute!important;left:7px!important;right:7px!important;bottom:10px!important;width:calc(100% - 14px)!important;min-height:36px!important;margin:0!important;padding:4px!important;font:10px Arial,sans-serif!important}

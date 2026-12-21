@@ -1,0 +1,9 @@
+/* TS12: the moving icon's clipping and coordinate viewport are the visible CRT.
+   Do not resize the scope, canvas, or expanded settings sections. */
+#app #droneMachine.machine .scope-gesture-crt-window {
+ position:absolute;overflow:hidden;z-index:6;pointer-events:none;box-sizing:border-box;
+ padding:0;margin:0;border:0;transform:none;
+}
+#app #droneMachine.machine .scope-gesture-crt-window > .scope-gesture-icon {
+ pointer-events:auto;position:absolute;
+}

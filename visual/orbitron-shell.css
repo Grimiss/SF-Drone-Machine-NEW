@@ -1,0 +1,110 @@
+/* DRONE MACHINE — strict shell-screen-printing typography pass.
+   Scope: ONLY physically printed shell legends and approved header identity.
+   Keep all control, button, readout, cassette and electronic display fonts as-is. */
+@font-face{font-family:"OrbitronShell";src:url("orbitron/Orbitron-Regular.ttf") format("truetype");font-weight:400;font-display:block}
+@font-face{font-family:"OrbitronShell";src:url("orbitron/Orbitron-Medium.ttf") format("truetype");font-weight:500;font-display:block}
+@font-face{font-family:"OrbitronShell";src:url("orbitron/Orbitron-SemiBold.ttf") format("truetype");font-weight:600;font-display:block}
+@font-face{font-family:"OrbitronShell";src:url("orbitron/Orbitron-Bold.ttf") format("truetype");font-weight:700;font-display:block}
+@font-face{font-family:"OrbitronShell";src:url("orbitron/Orbitron-ExtraBold.ttf") format("truetype");font-weight:800;font-display:block}
+@font-face{font-family:"OrbitronShell";src:url("orbitron/Orbitron-Black.ttf") format("truetype");font-weight:900;font-display:block}
+/* The shell-printed labels below are leaf nodes or CSS-generated legends.
+   Do NOT target parent panels or containers, which contain electronic UI. */
+#app .machine .rc180zControlBay .auxKnobRow>.knobControl::before,
+#app .machine .rc180zControlBay .auxKnobRow small,
+#app .machine .rc180zControlBay .eqExtremes span,
+#app .machine .rc180zControlBay .filterExtremes span,
+#app .machine .rc180zInputPanRow .panTitle,
+#app .machine .rc180zInputPanRow .panL,
+#app .machine .rc180zInputPanRow .panR,
+#app .machine .rc180zLevelBay>.levelWrap::before,
+#app .machine .sectionHead>b,
+#app .machine .scopeHead>b,
+#app .machine .panelTitle:not(.tosBuiltHead .panelTitle),
+#app .machine .hardwarePanelTitle,
+#app .machine .automatronHead,
+#app .machine .frsTitle,
+#app .machine nav .sf,
+#app .machine nav .navGroupTitle,
+#app .machine .cover-title,
+#app .machine .cover-philosophy,
+#app .machine .cover-ga,
+#app .machine .cover-product,
+#app .machine .cover-id,
+#app .machine .external-tape-title{
+ font-family:"OrbitronShell",sans-serif!important;
+ font-weight:500!important;
+}
+/* Printed headings have a stronger hierarchy without changing their boxes. */
+#app .machine .sectionHead>b,
+#app .machine .scopeHead>b,
+#app .machine .panelTitle:not(.tosBuiltHead .panelTitle),
+#app .machine .hardwarePanelTitle,
+#app .machine .automatronHead,
+#app .machine nav .sf{
+ font-weight:700!important;
+}
+#app .machine .rc180zControlBay .auxKnobRow small,
+#app .machine .rc180zControlBay .eqExtremes span,
+#app .machine .rc180zControlBay .filterExtremes span,
+#app .machine .rc180zInputPanRow .panL,
+#app .machine .rc180zInputPanRow .panR,
+#app .machine .cover-philosophy,
+#app .machine .cover-id{
+ font-weight:400!important;
+}
+/* Header only: the existing brand box is retained, with no changes to the
+   header, transport, mode or loop-length control geometry. */
+#app .machine header .brand.shell-header-identity{
+ display:flex!important;align-items:center!important;gap:0!important;
+ white-space:nowrap!important;min-width:0!important;
+}
+#app .machine header .brand .shell-product-name{
+ display:block!important;flex:none!important;
+ font-family:"OrbitronShell",sans-serif!important;
+ font-weight:900!important;
+ font-size:26px!important;line-height:30px!important;
+ transform:none!important;width:auto!important;
+ letter-spacing:-.9px!important;
+ color:#d0d1c7!important;
+}
+#app .machine header .brand .shell-rgby{
+ display:flex!important;flex:none!important;flex-direction:column!important;
+ gap:2px!important;width:22px!important;height:23px!important;
+ margin:0 0 0 7px!important;padding:1px 0!important;
+ align-items:stretch!important;justify-content:center!important;
+}
+#app .machine header .brand .shell-rgby i{
+ display:block!important;flex:none!important;width:22px!important;height:4px!important;
+ border-radius:999px!important;
+}
+#app .machine header .brand .shell-rgby i:nth-child(1){background:#c75d60!important}
+#app .machine header .brand .shell-rgby i:nth-child(2){background:#559e78!important}
+#app .machine header .brand .shell-rgby i:nth-child(3){background:#5b8bb8!important}
+#app .machine header .brand .shell-rgby i:nth-child(4){background:#c7ab48!important}
+#app .machine header .brand .shell-model{
+ display:block!important;flex:none!important;margin:0 0 0 7px!important;
+ font-family:"OrbitronShell",sans-serif!important;font-weight:800!important;
+ font-size:11px!important;line-height:18px!important;letter-spacing:-.3px!important;
+ color:#ce5456!important;
+}
+#app .machine header .brand .shell-descriptor{
+ display:block!important;flex:none!important;margin:0 0 0 12px!important;
+ font-family:"OrbitronShell",sans-serif!important;font-weight:600!important;
+ font-size:9px!important;line-height:16px!important;letter-spacing:-.25px!important;
+ color:#d0d1c7!important;
+}
+/* Small fixed legends engraved below hardware controls (never buttons). */
+#app .machine .characterKnobs .knobControl>small,
+#app .machine .machineCharacterControls .knobControl>small,
+#app .machine .fxKnobControl>small,
+#app .machine .master .knobControl>small,
+#app .machine .indicatorRow>span,
+#app .machine .scrubControls .knobControl>small{
+ font-family:"OrbitronShell",sans-serif!important;
+ font-weight:400!important;
+}
+/* Printed headings must not acquire an extra line and displace controls. */
+#app .machine .machineCharacterPanel>.hardwarePanelTitle{
+ white-space:nowrap!important;
+ font-size:10px!important;
+}

@@ -1,0 +1,11 @@
+DM-P06R-PC04-TS01 — TRANSPORT METRONOME SETTINGS WINDOW — WINDOWS/EDGE UAT
+Source baseline: DM-P06R-PC04 Orbitron Shell Typography Visual UAT.
+Scope: Move the existing METRONOME / COUNT-IN controls from Expansion Module to a modal opened by Transport SETTINGS.
+No duplicate controls or state. Existing controller IDs/handlers are retained; DOM section is moved at startup.
+Transport COUNT-IN and METRONOME toggle buttons remain in place.
+Changes: index.html (two local visual asset references), visual/transport-metronome-settings.js,
+visual/transport-metronome-settings.css, tests/unit/transport-settings-relocation.test.js, this checkpoint note.
+Visible runtime checkpoint label: DM-P06R-PC04-TS01 · TRANSPORT SETTINGS UAT.
+Unit tests: 851 passed, 9 pre-existing historical fixture/baseline failures; no new failures.
+Browser preview: dialog opens, Tempo 113 accepted, 2 bars and 3/4 select, volume 67%, closes via Escape, reopens with retained state. No JS errors in test preview.
+The preview uses inline scripts and a temporary browser localStorage shim because direct local-file and localhost navigation are blocked in this environment. Windows/Edge audio UAT remains necessary.

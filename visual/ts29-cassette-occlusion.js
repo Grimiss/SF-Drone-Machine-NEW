@@ -1,0 +1,1 @@
+(()=>{const m=document.querySelector('#droneMachine');if(!m)return;for(const cls of ['ts29BayLowerLip','ts29BayLeftLip','ts29BayRightLip']){const x=document.createElement('div');x.className=cls;x.setAttribute('aria-hidden','true');m.append(x)}})();

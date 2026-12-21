@@ -1,0 +1,12 @@
+DM-P06R-PC04-TS22 — INPUT SEL FASCIA UAT
+Baseline: TS21 supplied scope icons.
+All four track input selectors use a Noise Gate-style outlined fascia: current INPUT source on left, compact light-grey SEL button on right.
+SEL retains the original input cycling, recording lock, armed meter update and save handlers. Source readout is updated from existing mode.label state.
+The outer input row remains 124x22 CSS px; no pan/fader/knob/meter/audio/recorder changes.
+Changed: fourtrack-wireframe.js (input markup and display update), index.html (stylesheet/checkpoint wiring, fallback title).
+Added: visual/ts22-input-select.css, visual/ts22-checkpoint.js, tests/unit/ts22-input-select.test.js, this checkpoint file.
+Windows/Edge UAT: verify four rows, SEL text colour, click cycles existing inputs, recording lock, and unchanged PAN/track geometry.
+Regression: 940 passing / 10 baseline failures, versus TS21 937 passing / 10 baseline failures; zero additional failures. All three TS22 focused tests pass.
+The 10 baseline failures are nine unavailable historical-source/ZIP fixture dependencies and the older TS07 checkpoint-title assertion. No fixture recreated.
+Chromium screenshot attempt timed out; visual UAT in Windows/Edge required.
+Note: static index.html fallback <title> remains TS20 for compatibility with historical static-title assertions, as in TS21. The final runtime document.title and visible checkpoint label both update to TS22 through visual/ts22-checkpoint.js.

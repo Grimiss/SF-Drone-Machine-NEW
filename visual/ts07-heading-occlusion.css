@@ -1,0 +1,23 @@
+/* TS07: TRACK fascia headings — resolve real overlap, not another font fallback.
+   The original h3 spans the full control bay while the electronic track-name
+   input overlays its first 123px. Keep the input and all controls stationary;
+   print the Orbitron heading in the remaining right-hand space. */
+#app #droneMachine.machine #mainLeftViewSlot #fourTrackView .rc180zControlBay > h3 {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  box-sizing: border-box !important;
+  padding-left: 137px !important;
+  padding-right: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  font-family: 'DMTrackOrbitronBlack' !important;
+  font-weight: 900 !important;
+  font-synthesis: none !important;
+  font-size: 23px !important;
+  line-height: 24px !important;
+  letter-spacing: -0.5px !important;
+  text-shadow: none !important;
+  white-space: nowrap !important;
+  color: var(--ch) !important;
+}

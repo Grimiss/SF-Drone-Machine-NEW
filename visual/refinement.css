@@ -1,0 +1,282 @@
+@font-face{font-family:Technical;src:url(Technical.ttf)}@font-face{font-family:Readout;src:url(Readout.ttf)}
+:root{--print:#c5c5c5;--mould:#171a19;--grain:url('grain.svg')}
+#app .machine{background:var(--grain),linear-gradient(120deg,#252826,#141715 70%)!important;border:3px solid #0d100f!important;border-radius:24px!important;box-shadow:inset 0 2px 2px #72727255,inset 0 0 0 8px #202421,inset 0 0 0 10px #090c0b!important;color:var(--print)!important;font-family:Technical,sans-serif!important}
+#app .machine *, #app .machine *::before,#app .machine *::after{font-family:Technical,sans-serif!important}
+#app .machine header{background:transparent!important;border:0!important;border-bottom:1px solid #55555540!important;box-shadow:none!important}
+.brand b{font-size:31px!important;letter-spacing:.5px!important;display:none}.brand{gap:18px!important}.brand span{font-size:11px!important;letter-spacing:.6px!important}.product-wordmark{width:282px;height:38px;overflow:visible;flex:none}.build{font-size:8px!important;letter-spacing:1px!important;color:#848484!important}
+#app .machine button{color:#c7c7c7!important;background:linear-gradient(#393939,#232a25 33%,#181e1a)!important;border:1px solid #080c09!important;border-top-color:#6b6b6b54!important;box-shadow:inset 0 1px #b9b9b912,0 2px 2px #0009!important;border-radius:2px!important;letter-spacing:.25px!important;font-weight:400!important;text-shadow:none!important}
+#app .machine button.active{background:linear-gradient(#263a30,#16261e)!important;color:#dbdbdb!important;border-color:#4d7255!important;box-shadow:inset 0 0 4px #0009!important}
+#app .machine #fourTrackBtn.active,#app .machine .frsBtn.active{background:linear-gradient(#224553,#17313a)!important;border-color:#71a2b5!important}
+#app .machine button[data-mode].active,#app .machine .loopLen.active{background:linear-gradient(#4c3620,#302416)!important;border-color:#a7783d!important;color:#e4c394!important}
+#app .machine .panel,#app .machine .rackPanel,#app .machine .hardwarePanel,#app .machine .toneRow,#app .machine .scopePanel,#app .machine nav,#app .machine .transport{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+#app .machine .tracks{background:transparent!important;border:0!important;box-shadow:none!important}
+#app .machine .tracks>.track.rc180rControlStrip{background:transparent!important;border:0!important;border-bottom:2px solid #090d0a!important;border-radius:0!important;box-shadow:0 1px #67676722!important;position:relative!important}
+#app .machine .tracks>.track.rc180rControlStrip::before{content:'';position:absolute;left:0;top:3px;bottom:7px;width:3px;border-radius:1px;background:var(--ch);opacity:.86}
+#app .machine .rc180zControlBay,#app .machine .rc180zLevelBay,#app .machine .rc180zMeterBay,#app .machine .rc180zButtonBay{background:transparent!important;border:0!important;box-shadow:none!important}
+#app .machine .rc180zControlBay>h3{visibility:hidden!important;border:0!important;background:none!important}
+#app .machine .rc180zControlBay>.name{opacity:0!important}
+.track-name-display{position:absolute;left:7px;top:2px;width:123px;height:23px;box-sizing:border-box;padding:2px 7px;color:#e76757;background:linear-gradient(165deg,#30141788,transparent 38%),#1a080d;border:2px solid #080b09;border-top-color:#030604;border-bottom-color:#515151;border-radius:2px;box-shadow:inset 2px 3px 4px #000c,0 1px #6d6d6d33;z-index:20;font:12px Readout!important;letter-spacing:.4px;text-shadow:0 0 4px #e4543d60;outline-offset:1px}
+#app .machine .track-name-display{font-family:Readout!important}
+#app .machine .rc180zControlBay .auxBox,#app .machine .rc180zControlBay .auxKnobRow{border:0!important;background:none!important;box-shadow:none!important}
+#app .machine .rc180zControlBay .auxKnobRow>.knobControl::before{font-size:8px!important;font-weight:400!important;letter-spacing:.55px!important;line-height:10px!important;color:#c9c9c9!important}
+#app .machine .rc180zControlBay .auxKnobRow small{font-size:7px!important;font-weight:400!important;letter-spacing:.1px!important;color:#b3b3b3!important}
+#app .machine .rc180zControlBay .eqExtremes span{font:7px Technical!important}
+#app .machine .rc180zInputPanRow .inputSelect{border:1px solid #090d0a!important;font-size:8px!important;letter-spacing:.35px!important}
+#app .machine .rc180zLevelBay>.levelWrap::before{font-size:9px!important;letter-spacing:.7px!important;color:#c5c5c5!important}
+#app .machine .rc180zButtonBay .trackToggle{font-size:10px!important;font-weight:600!important;letter-spacing:.8px!important;background:linear-gradient(#323232,#222a23)!important;box-shadow:0 0 0 2px #0d0d0d,0 2px 2px #000b,inset 0 1px #79797933!important}
+#app .machine .knob{background:radial-gradient(ellipse at 35% 22%,#4f4f4f,#29322a 43%,#181f19 76%,#0c120d 78%,#3b3b3b 82%,#121212 88%)!important;border:1px solid #0a0a0a!important;box-shadow:0 3px 3px #000a,0 0 0 2px #67676725!important}
+#app .machine .knob::before{box-shadow:none!important}#app .machine .knob::after{background:#cacaca!important;box-shadow:none!important}
+#app .machine input[type=range]{accent-color:#a6a6a6!important}
+#app .machine input[type=range]::-webkit-slider-runnable-track{background:#090f0c!important;border:1px solid #494949!important;border-radius:2px!important}
+#app .machine input[type=range]::-webkit-slider-thumb{-webkit-appearance:none!important;background:linear-gradient(90deg,#69756a,#dbdbdb 25%,#a2a2a2 55%,#646464)!important;border:1px solid #676767!important;border-radius:2px!important;box-shadow:0 2px 2px #0009!important}
+#app .machine .fxFader,#app .machine .masterVolumeFader,#app .machine input.level{-webkit-appearance:none!important;appearance:none!important;background:none!important}
+#app .machine .fxFader::-webkit-slider-runnable-track,#app .machine .masterVolumeFader::-webkit-slider-runnable-track,#app .machine input.level::-webkit-slider-runnable-track{width:5px!important;height:100%!important;background:#070d09!important;border:1px solid #464646!important}
+#app .machine .fxFader::-webkit-slider-thumb,#app .machine .masterVolumeFader::-webkit-slider-thumb,#app .machine input.level::-webkit-slider-thumb{width:29px!important;height:15px!important;border:1px solid #555555!important;background:linear-gradient(#d6d6d6,#868686 38%,#b5b5b5 48%,#dddddd 65%,#757575)!important;border-radius:2px!important;box-shadow:0 3px 2px #000c!important}
+#app .machine .rc180rSharedScreen{background:linear-gradient(115deg,#301117,#19080d 70%)!important;border:5px solid #111111!important;border-top-color:#0c0c0c!important;border-bottom-color:#444444!important;border-radius:12px!important;box-shadow:0 0 0 3px #0a0a0a,0 -2px 0 4px #5d5d5d3b,inset 0 4px 7px #000e!important}
+#app .machine .rc180rScreenLanes,#app .machine .miniLane{background:transparent!important;border:0!important;box-shadow:none!important}
+#app .machine .miniLane{border-bottom:1px solid #9a655a37!important}#app .machine .miniLane button{font-size:7px!important}
+#app .machine .rc180rScreenTitle{color:#c6c6c6!important;font-size:9px!important;letter-spacing:1.5px!important}#app .machine .miniLaneHead{letter-spacing:.5px!important}
+#app .machine .scopePanel{border-radius:10px!important;background:linear-gradient(90deg,#12121244,transparent)!important;box-shadow:inset 0 1px #7474741a,0 2px 1px #080d09!important}
+#app .machine .scopeHead{background:none!important;border:0!important;padding-left:7px!important}#app .machine .scopeHead b{font-size:12px!important;font-weight:500!important;letter-spacing:.8px!important}
+#app .machine canvas.scope{border:4px solid #0a100b!important;border-bottom-color:#444444!important;border-radius:8px!important;box-shadow:0 0 0 2px #1e1e1e,inset 0 4px 8px #000!important}
+#app .machine .scopeVisual small,#app .machine .deloCrtWrap small{font-size:7px!important;letter-spacing:.35px!important;color:#9b9b9b!important}
+#app .machine .panelTitle,#app .machine .hardwarePanelTitle,#app .machine .automatronHead,#app .machine .sectionHead>b,#app .machine .frsTitle{font-size:12px!important;letter-spacing:.9px!important;font-weight:500!important;color:#c4c4c4!important;background:none!important;border:0!important}
+#app .machine .counter{background:#090f0b!important;border:4px solid #0b110c!important;border-bottom-color:#474747!important;border-radius:9px!important;box-shadow:0 -1px #59595944,inset 0 3px 4px #000!important;color:#64c28c!important}#app .machine .counter *{font-family:Readout!important;color:#64c28c!important}
+#app .machine .keys button{font-size:0!important}#app .machine .keys button::after{font:22px Technical!important;content:var(--symbol);color:#c6c6c6}#app .machine #play{--symbol:'▶'}#app .machine #pause{--symbol:'Ⅱ'}#app .machine #stop{--symbol:'■'}#app .machine #record{--symbol:'●'}#app .machine #rew{--symbol:'◀◀'}#app .machine #ff{--symbol:'▶▶'}#app .machine #record::after{color:#db5a4e}#app .machine #play::after{color:#73bb8d}
+#app .machine nav .navGroupTitle{background:none!important;border:0!important;font-size:10px!important;letter-spacing:.8px!important}#app .machine nav .sf{font-size:12px!important;font-weight:500!important;letter-spacing:.8px!important}
+#app .machine .tape>#tapeSvg{background:#070c08!important;border:6px solid #080e09!important;border-top-width:10px!important;border-bottom-color:#414141!important;border-radius:13px!important;box-shadow:inset 0 7px 12px #000,0 -2px #62626244!important;box-sizing:border-box!important}
+#tapeSvg>:not(defs):not(.cassette-assembly){visibility:hidden!important}
+.cassette-assembly *{visibility:visible!important}.cassette-assembly{filter:drop-shadow(0 -3px 2px #000)}
+.cassette-cover{position:absolute;z-index:60;pointer-events:none;transform-origin:50% 0;transition:transform .55s ease}.cassette-cover svg{width:100%;height:100%;display:block}.bay-open .cassette-cover{transform:perspective(600px) rotateX(82deg)}
+.bay-toggle{position:absolute;z-index:65;width:71px;height:16px!important;min-height:16px!important;font-size:7px!important;padding:0!important}#app .machine .mechanismLegend{font-size:7px!important}
+.control-cover{position:absolute;left:14px;top:634px;width:922px;height:290px;z-index:90;border:3px solid #0c120d;border-top-color:#565656;border-bottom-color:#080c09;border-radius:7px;background:var(--grain),linear-gradient(120deg,#262626,#161616 80%);box-shadow:inset 0 0 0 8px #1f1f1f,inset 0 0 0 9px #58585820,0 6px 5px #000d;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.4,0,.2,1);backface-visibility:hidden;box-sizing:border-box;color:#b9b9b9}
+.control-cover.open{transform:perspective(1000px) rotateX(-104deg);pointer-events:none}.cover-toggle{position:absolute;left:805px;top:619px;width:124px;height:17px!important;min-height:17px!important;font-size:7px!important;z-index:95;padding:0!important}
+.cover-title{position:absolute;top:89px;width:100%;text-align:center;font-size:18px;letter-spacing:1.6px}.cover-philosophy{position:absolute;top:124px;width:100%;text-align:center;font-size:9px;letter-spacing:1.2px;color:#8e8e8e}.cover-ga{position:absolute;bottom:24px;left:28px;font-size:10px;letter-spacing:.7px}.cover-ga b{font-size:23px;letter-spacing:-2px;margin-right:10px}.cover-product{position:absolute;bottom:24px;right:29px;font-size:15px;letter-spacing:.7px;display:flex;align-items:center;gap:14px}.rgby-mark{width:22px;height:17px;background:linear-gradient(#c55a51 0 18%,transparent 18% 27%,#5eae73 27% 45%,transparent 45% 54%,#5389b4 54% 72%,transparent 72% 81%,#b9a852 81%)}.cover-id{position:absolute;left:28px;top:24px;font-size:8px;letter-spacing:1.4px;color:#888888}.cover-ribs{position:absolute;top:107px;width:85px;height:44px;background:repeating-linear-gradient(#080e09 0 2px,#48484855 2px 3px,transparent 3px 7px);opacity:.7}.cover-ribs.left{left:45px}.cover-ribs.right{right:45px}.cover-hinge{position:absolute;width:44px;height:8px;top:919px;z-index:92;border-radius:3px;background:linear-gradient(#595959,#1d1d1d 45%,#0c130d 60%,#3a3a3a);border:1px solid #080d09}.cover-hinge::after{content:'';position:absolute;left:9px;right:9px;height:100%;border-left:1px solid #070c08;border-right:1px solid #070c08}
+#app .machine:has(#fourTrackView.hidden) :is(.control-cover,.cover-toggle,.cover-hinge,.cassette-cover,.bay-toggle){display:none!important}
+/* Fixed channel registration: restore the original absolute strip anchors. */
+#app .machine .tracks>.track.rc180rControlStrip{position:absolute!important}
+#app .machine .rotationCells button.rotationCell{border-radius:50%!important;background:#0a100d!important;border:1px solid var(--rotation-colour)!important;box-shadow:inset 0 0 0 2px #101811!important;padding:0!important}
+#app .machine .tosSpliceMarker{width:1px!important;background:var(--rotation-colour)!important;box-shadow:none!important;opacity:.65!important}
+#app .machine .tosPlayhead{width:1px!important;background:#c1b4a1!important;box-shadow:none!important;opacity:.65!important}
+#app .machine .rc180arDirectionArrow{display:none!important}
+#app .machine .rc180rScreenTitle{position:absolute!important;left:0!important;top:-17px!important;width:100%!important;text-align:center!important;font-size:9px!important;letter-spacing:1.8px!important}
+#app .machine .rc180rSharedScreen{overflow:visible!important}
+#app .machine .rc180zLevelBay input.level::-webkit-slider-thumb{background:linear-gradient(transparent 43%,var(--ch) 44% 55%,transparent 56%),linear-gradient(#e3e4df,#a2aaa6 38%,#76817a 50%,#ced2ca 70%,#818b83)!important}
+#app .machine .panRow{position:relative!important}
+#app .machine .pan-centre-tick{position:absolute;top:1px;height:4px;width:1px;background:#c6c9bf;pointer-events:none}
+#app .machine .fxFader,#app .machine .masterVolumeFader{width:30px!important}
+#app .machine input[type=range]:not(.fxFader):not(.masterVolumeFader):not(.level){appearance:none!important;-webkit-appearance:none!important;background:transparent!important}
+#app .machine input[type=range]:not(.fxFader):not(.masterVolumeFader):not(.level)::-webkit-slider-runnable-track{height:4px!important}
+#app .machine input[type=range]:not(.fxFader):not(.masterVolumeFader):not(.level)::-webkit-slider-thumb{width:10px!important;height:15px!important;margin-top:-6px!important}
+#app .machine .tape .panelTitle{font-size:13px!important}
+#app .machine .external-tape-title{position:absolute;left:443px;top:69px;width:488px;text-align:center;font-size:9px;line-height:11px;letter-spacing:1.7px;color:#babfb2;pointer-events:none;z-index:35}
+#app .machine .rc180rScreenTitle{display:none!important}
+#app .machine .cassette-head-carriage,#app .machine .cassette-roller{transition:transform .22s ease}
+#app .machine .track-name-display:focus{outline:1px solid #a98065}
+#app .machine .globalEffects>.sectionHead{padding-bottom:2px!important}
+/* Restore Pass 06 presentation outside the retained cassette assembly. */
+@font-face{font-family:PassSixPrint;src:url(PassSixPrint.otf)}
+@font-face{font-family:PassSixBrand;src:url(PassSixBrand.ttf);font-weight:700}
+#app .machine{border-width:6px!important;background:var(--grain),linear-gradient(115deg,#252625,#191b1a 68%,#141615)!important;box-shadow:inset 0 2px 2px #89908455,inset 0 0 0 6px #242724,inset 0 0 0 8px #0d100e!important}
+#app .machine *,#app .machine *::before,#app .machine *::after{font-family:PassSixPrint,sans-serif!important}
+#app .machine header .brand>b{display:block!important;font-family:PassSixBrand,sans-serif!important;font-size:32px!important;letter-spacing:-.5px!important;line-height:36px!important;color:#d0d1c7!important;white-space:nowrap}
+#app .machine .product-wordmark{display:none!important}
+#app .machine .brand{gap:0!important}
+#app .machine .brand>span{font-size:11px!important;letter-spacing:0!important;margin-left:18px!important}
+#app .machine .track-name-display{font-family:Readout!important;font-size:12px!important;top:2px;width:123px;height:23px;color:#ed665a!important;background:linear-gradient(160deg,#3c1c2088,transparent 45%),#1c080d;letter-spacing:.25px}
+#app .machine .tracks>.track.rc180rControlStrip{box-shadow:0 1px #69706626,inset 0 -2px 2px #0005!important;border-bottom:2px solid #0a0e0b!important}
+#app .machine .rc180zControlBay .auxKnobRow>.knobControl::before{font-size:9px!important;letter-spacing:0!important;font-weight:600!important}
+#app .machine .rc180zControlBay .auxKnobRow small{font-size:7px!important;font-weight:600!important;letter-spacing:0!important}
+#app .machine .rc180zControlBay .eqExtremes span{font-family:PassSixPrint!important;font-size:7px!important;font-weight:600!important}
+#app .machine .rc180zInputPanRow .inputSelect{font-size:8px!important;letter-spacing:0!important}
+#app .machine .rc180zButtonBay .trackToggle{letter-spacing:.7px!important;font-weight:600!important;font-size:10px!important;background:linear-gradient(#353b34,#252c26 33%,#1d241f)!important;box-shadow:0 0 0 2px #0b100c,0 2px 2px #000b,inset 0 1px #98a28b26!important}
+#app .machine .knob{background:radial-gradient(ellipse at 36% 25%,#4b534c 0%,#303931 37%,#242b26 65%,#131a15 73%,#343d34 77%,#111912 83%,#263024 90%)!important;border:1px solid #111a12!important;box-shadow:0 3px 3px #000b,0 0 0 2px #53604c35,inset 0 1px 1px #8e9b7e22!important}
+#app .machine .knob::after{background:#c3ccb6!important}
+#app .machine .panelTitle,#app .machine .hardwarePanelTitle,#app .machine .automatronHead,#app .machine .sectionHead>b,#app .machine .frsTitle{font-size:13px!important;letter-spacing:.7px!important;font-weight:600!important}
+#app .machine .scopeHead b{font-size:13px!important;font-weight:600!important;letter-spacing:.4px!important}
+#app .machine .scopePanel{background:transparent!important;box-shadow:none!important}
+#app .machine canvas.scope{border:4px solid #0a0e0b!important;border-bottom-color:#222a21!important;box-shadow:0 0 0 2px #292e26,0 -2px 2px 3px #59614c30!important;border-radius:9px!important}
+#app .machine .rc180rSharedScreen{border:5px solid #0d120e!important;border-bottom-color:#252c24!important;box-shadow:0 0 0 3px #0a0e0b,0 -2px 2px 4px #666d574a,inset 0 4px 7px #000e!important;background:linear-gradient(115deg,#2c0e15,#1b080e 70%)!important}
+#app .machine .miniLane>b{font-weight:600!important;letter-spacing:.4px!important;font-size:10px!important}
+#app .machine .rotationPatternLabel{font-weight:600!important;font-size:9px!important;letter-spacing:.4px!important}
+#app .machine .external-tape-title{font-weight:600!important;letter-spacing:1.7px!important;top:71px!important}
+#app .machine .control-cover{background:var(--grain),linear-gradient(120deg,#242822,#161b16 85%);border-top-color:#59624f;box-shadow:inset 0 0 0 8px #20271e,inset 0 0 0 9px #77816322,0 6px 5px #000d;color:#c4cbb8}
+#app .machine .cover-title{font-size:18px;letter-spacing:1.5px;font-weight:400}
+#app .machine .cover-philosophy{font-size:9px;letter-spacing:1.1px;color:#8e9b81}
+#app .machine .cover-ga b{font-family:PassSixBrand!important;font-size:23px;letter-spacing:-2px}
+#app .machine .cover-ga{font-size:10px}.cover-product{font-size:15px}
+#app .machine .counter *{font-family:PassSixPrint!important;font-weight:600!important}
+#app .machine .scopeVisual small,#app .machine .deloCrtWrap small{font-size:7px!important;letter-spacing:0!important}
+#app .machine nav .sf{font-size:12px!important;font-weight:600!important;letter-spacing:.4px!important}
+#app .machine nav button{font-size:9px!important}
+#app .machine .build{font-size:8px!important}
+#app .machine .knob{background:radial-gradient(ellipse at 36% 25%,#414743 0%,#2d3430 37%,#242b27 65%,#131a15 73%,#343d35 77%,#111912 83%,#263027 90%)!important}
+#app .machine .control-cover{background:var(--grain),linear-gradient(120deg,#202320,#121613 85%);border-top-color:#444d3e;box-shadow:inset 0 0 0 8px #191e19,inset 0 0 0 9px #66715b1a,0 6px 5px #000d}
+#app .machine .tracks>.track.rc180rControlStrip{box-shadow:0 1px #69706626,inset 0 -2px 2px #0005,inset 0 2px 3px #66715a16!important}
+/* Pass 06 reconstruction: match original type widths and physical materials. */
+@font-face{font-family:Pass06Technical;src:url(Pass06Technical.ttf)}
+#app .machine *,#app .machine *::before,#app .machine *::after{font-family:Pass06Technical,sans-serif!important}
+#app .machine .track-name-display{font-family:Readout!important}
+#app .machine{--grain:url('plastic-grain.svg');background:var(--grain),linear-gradient(118deg,#1c1f1d,#111512 74%)!important;background-blend-mode:soft-light,normal!important;border-radius:22px!important;box-shadow:inset 0 2px 2px #9caa8455,inset 0 0 0 6px #20271f,inset 0 0 0 8px #080e09!important}
+#app .machine header .brand{position:absolute!important;left:54px!important;top:15px!important;width:505px!important;height:42px!important;display:block!important}
+#app .machine header .brand>b{font-family:PassSixBrand!important;font-size:32px!important;letter-spacing:-.6px!important;transform:scaleX(.91);transform-origin:left top;width:300px!important}
+#app .machine header .brand>span{position:absolute!important;left:286px!important;top:15px!important;margin:0!important;width:200px!important;white-space:nowrap;font-size:10px!important;letter-spacing:0!important}
+#app .machine .rc180zControlBay .auxKnobRow>.knobControl::before{font-family:Pass06Technical!important;font-weight:600!important;font-size:8px!important}
+#app .machine .rc180zControlBay .auxKnobRow small,#app .machine .rc180zControlBay .eqExtremes span{font-family:Pass06Technical!important;font-size:6px!important;font-weight:600!important}
+#app .machine .rc180zButtonBay .trackToggle{font-size:10px!important;letter-spacing:.5px!important}
+#app .machine .knob{background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+#app .machine .knob::before,#app .machine .knob::after{display:none!important}
+.restored-knob-art{position:absolute;inset:-2px;pointer-events:none}.restored-knob-art svg{display:block;width:100%;height:100%;overflow:visible}.restored-knob-pointer{transform-origin:24px 23px;transform:rotate(var(--knob-angle,0deg))}
+#app .machine .level-physical{position:absolute;width:36px;height:calc(100% - 22px);top:21px;left:50%;transform:translateX(-50%);pointer-events:none;background:linear-gradient(90deg,transparent 42%,#030705 43% 57%,transparent 58%);border:1px solid #303c30;border-radius:4px;box-shadow:inset 0 2px 4px #000c}
+#app .machine .level-physical::before{content:'';position:absolute;left:-9px;top:5px;bottom:5px;width:6px;background:repeating-linear-gradient(transparent 0 8px,#a6b5a044 8px 9px,transparent 9px 10px)}
+#app .machine .level-physical .physical-cap{position:absolute;left:-5px;width:45px;height:20px;border:1px solid #525e53;border-radius:2px;transform:translateY(-50%);background:linear-gradient(transparent 44%,var(--ch,#8b9c85) 45% 54%,transparent 55%),linear-gradient(#e5e8df 0%,#b4beb1 17%,#768476 44%,#c0c9bd 72%,#7d8a7c 100%);box-shadow:inset 0 1px #ffffffaa,inset 0 -1px #293529,0 3px 3px #000d}
+#app .machine .rc180zLevelBay{position:relative!important}
+#app .machine .rc180zLevelBay input.level{opacity:0!important;position:relative!important;z-index:3!important}
+#app .machine .fxFader::-webkit-slider-thumb,#app .machine .masterVolumeFader::-webkit-slider-thumb{background:linear-gradient(transparent 43%,#657460 44% 54%,transparent 55%),linear-gradient(#e3e8dd,#9da999 28%,#687964 50%,#c0ccba 72%,#788971)!important;height:18px!important;width:29px!important;box-shadow:inset 0 1px #fff8,inset 0 -1px #24341e,0 3px 3px #000c!important}
+#app .machine .scopeHead b{font-size:12px!important;letter-spacing:.1px!important;font-weight:600!important}
+#app .machine .scopePanel{background:var(--grain),#151b15!important;background-blend-mode:soft-light!important;border-radius:11px!important;box-shadow:inset 0 2px 3px #6d7a5844,inset 0 -3px 4px #030804,0 0 0 2px #090f0a!important}
+#app .machine canvas.scope{border:4px solid #050a06!important;border-bottom-color:#1e2a1e!important;box-shadow:0 -2px 4px 2px #030803!important}
+#app .machine .scopePanel .scopeHead{padding-left:5px!important}
+#app .machine .counter{padding:8px!important;border-radius:9px!important}
+#app .machine .counter *{font-family:Pass06Technical!important;font-weight:500!important;font-size:12px!important}
+#app .machine .counter b{font-size:11px!important}
+#app .machine .control-cover{background:var(--grain),linear-gradient(118deg,#212820,#111810 85%)!important;background-blend-mode:soft-light,normal!important;border:3px solid #0b130b!important;border-top-color:#4a5941!important;box-shadow:inset 0 0 0 8px #1a2318,inset 0 0 0 9px #6e805222,0 6px 5px #000d!important}
+#app .machine .cover-title{font-size:18px!important;font-family:Pass06Technical!important;letter-spacing:1.7px!important;font-weight:400!important}
+#app .machine .cover-philosophy{font-size:9px!important;letter-spacing:1.1px!important}
+#app .machine .cover-product{font-size:15px!important;letter-spacing:.5px!important}
+#app .machine .cover-ga{font-size:10px!important;letter-spacing:.5px!important}
+#app .machine .cover-ga b{font-family:Pass06Technical!important;font-size:23px!important;font-weight:600!important;font-style:italic}
+#app .machine .cover-id{font-size:8px!important;letter-spacing:1px!important}
+#app .machine .external-tape-title{font-size:8px!important;letter-spacing:1.3px!important}
+#app .machine header{position:static!important}
+#app .machine header .brand{left:54px!important;top:12px!important}
+#app .machine header .headerLoop{position:absolute!important;left:578px!important;top:22px!important;margin:0!important}
+#app .machine header .build{position:absolute!important;right:50px!important;top:27px!important;text-align:right!important}
+#app .machine{background:var(--grain),linear-gradient(118deg,#202321,#151916 74%)!important}
+#app .machine .control-cover{background:var(--grain),linear-gradient(118deg,#202421,#141815 85%)!important;box-shadow:inset 0 0 0 8px #1b211b,inset 0 0 0 9px #6e805222,0 6px 5px #000d!important}
+#app .machine .scopePanel{background:var(--grain),#181c19!important}
+#app .machine .counter{padding:3px 5px!important;align-items:center!important;min-height:29px!important}
+#app .machine .counter *{line-height:16px!important}
+#app .machine .tracks>.track.rc180rControlStrip{width:418px!important}
+#app .machine .restored-knob-art{inset:-3px}
+#app .machine .counter{height:37px!important;min-height:37px!important;transform:translateY(-9px)!important}
+#app .machine .counter *{font-size:14px!important;color:#6bd29b!important}
+#app .machine .counter b{font-size:12px!important}
+
+/* PC02: requested corrections, retaining the existing control bindings. */
+#app .machine .headerLoop{z-index:110!important;pointer-events:auto!important}
+#app .machine{background:var(--grain),linear-gradient(118deg,#232323,#171717 74%)!important;border-color:#101010!important;box-shadow:inset 0 2px 2px #aaaaaa55,inset 0 0 0 6px #252525,inset 0 0 0 8px #0c0c0c!important}
+#app .machine .control-cover{background:var(--grain),linear-gradient(118deg,#252525,#171717 85%)!important;border-color:#111!important;border-top-color:#505050!important;box-shadow:inset 0 0 0 8px #202020,inset 0 0 0 9px #77777722,0 6px 5px #000d!important}
+#app .machine .pan-centre-tick,#app .machine .panRow::after{display:none!important}
+#app .machine input.pan::-webkit-slider-thumb{width:17px!important;height:16px!important;background:linear-gradient(90deg,transparent 45%,#eee 45% 55%,transparent 55%),linear-gradient(#353535,#151515)!important;border:1px solid #090909!important;box-shadow:inset 0 1px #666,0 2px 3px #000!important}
+#app .machine .level-physical{border-color:#3b3b3b!important;background:linear-gradient(90deg,transparent 42%,#050505 43% 57%,transparent 58%)!important}
+#app .machine .level-physical .physical-cap{left:2px!important;width:30px!important;height:24px!important;border-color:#555!important;background:linear-gradient(transparent 46%,#fff 46% 54%,transparent 54%),linear-gradient(#ddd,#999 27%,#626262 50%,#bcbcbc 72%,#777)!important}
+#app .machine .trackToggle,#app .machine .trackToggle.active{background:linear-gradient(#343434,#222 33%,#191919)!important;border-color:#090909!important;box-shadow:0 0 0 2px #101010,0 2px 2px #000b,inset 0 1px #9992!important}
+#app .machine .armBtn.active{color:#ef635c!important}
+#app .machine .sosBtn.active{color:#71d287!important}
+#app .machine .soloBtn.active{color:#74aafa!important}
+#app .machine .muteBtn.active{color:#e7d26b!important}
+#app .machine .tape>.panelTitle{display:none!important}
+#app .machine .external-tape-title{top:61px!important;font-size:13px!important;font-weight:700!important;letter-spacing:2px!important;line-height:16px!important}
+#app .machine .cover-toggle{left:791px!important;top:648px!important}
+#app .machine:has(.control-cover.open) .cover-toggle{top:619px!important}
+#app .machine .keys button{display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important}
+#app .machine .keys button::after{display:none!important}
+.transport-icon{width:15px;height:15px;fill:currentColor;pointer-events:none;display:block}
+#app .machine .keys button{color:#ccc!important}
+#app .machine[data-transport="PLAYING"] #play,#app .machine[data-transport="RECORDING"] #play{color:#70d68b!important}
+#app .machine[data-transport="PAUSED"] #pause{color:#f0d565!important}
+#app .machine[data-transport="PAUSED"] #play{color:#70d68b!important;animation:paused-play 2s ease-in-out infinite}
+#app .machine[data-transport="STOPPED"] #stop,#app .machine[data-transport="REWINDING"] #rew,#app .machine[data-transport="FAST FORWARD"] #ff{color:#e5ae5f!important}
+#app .machine[data-transport="RECORDING"] #record{color:#ef625d!important}
+@keyframes paused-play{50%{color:#4b5c50}}
+#app .machine .recordAssist{display:flex!important;gap:6px!important;justify-content:center!important}
+#app .machine .recordAssist button{font-size:8px!important;min-height:19px!important;padding:2px 6px!important}
+#app .machine .frsSection{border:1px solid #0a0a0a!important;border-top-color:#454545!important;border-radius:10px!important;box-shadow:inset 0 2px 4px #0008,0 1px #5554!important;padding:8px!important}
+#app .machine .frsButtons{margin-top:7px!important;margin-bottom:3px!important}
+#app .machine .globalEffects{border:1px solid #090909!important;border-top-color:#454545!important;border-radius:10px!important;box-shadow:inset 0 2px 4px #0008,0 1px #5554!important}
+#app .machine .effectCell{gap:4px!important}
+#app .machine .effect-name{font-size:10px!important;letter-spacing:1px;text-align:center;font-weight:600}
+#app .machine .effectCell .fxToggle{font-size:8px!important;min-height:18px!important;padding:1px 4px!important;width:40px!important;justify-self:center}
+#app .machine .fxFader{height:130px!important}
+#app .machine .fxFader,#app .machine .masterVolumeFader{width:36px!important;justify-self:center!important}
+#app .machine .fxFader::-webkit-slider-runnable-track,#app .machine .masterVolumeFader::-webkit-slider-runnable-track{width:36px!important;border:1px solid #3b3b3b!important;border-radius:4px!important;background:linear-gradient(90deg,transparent 42%,#050505 43% 57%,transparent 58%)!important;box-shadow:inset 0 2px 4px #000c!important}
+#app .machine .fxFader::-webkit-slider-thumb,#app .machine .masterVolumeFader::-webkit-slider-thumb{width:30px!important;height:24px!important;background:linear-gradient(transparent 46%,#fff 46% 54%,transparent 54%),linear-gradient(#ddd,#999 27%,#626262 50%,#bcbcbc 72%,#777)!important}
+#app .machine .lower-divider{border-right:1px solid #ddd8!important}
+/* Keep the added name/switch row inside the existing effects footprint. */
+#app .machine .upper>.globalEffects>.effectCell{grid-template-rows:16px 20px 180px 41px!important;row-gap:3px!important}
+#app .machine .upper>.globalEffects>.effectCell .fxFader{height:176px!important;min-height:176px!important;max-height:176px!important}
+#app .machine .upper>.globalEffects>.effectCell .fxFader,#app .machine .upper>.masterOutput .masterVolumeFader{width:36px!important}
+#app .machine .recordAssist button{height:19px!important}
+#app .machine .rc180zButtonBay .trackToggle.active{border-color:#090909!important}
+#app .machine .rc180zButtonBay .armBtn.active{color:#ef635c!important}
+#app .machine .rc180zButtonBay .sosBtn.active{color:#71d287!important}
+#app .machine .rc180zButtonBay .soloBtn.active{color:#74aafa!important}
+#app .machine .rc180zButtonBay .muteBtn.active{color:#e7d26b!important}
+#app .machine .rc180zInputPanRow .panRow::after{display:none!important}
+#app .machine .rc180zInputPanRow .panRow input.pan::-webkit-slider-thumb{width:17px!important;height:16px!important;background:linear-gradient(90deg,transparent 45%,#eee 45% 55%,transparent 55%),linear-gradient(#353535,#151515)!important;border:1px solid #090909!important}
+/* PC03: neutral materials, shared fader hardware and deliberate geometry. */
+#app #droneMachine.machine button:not(.rotationCell){background:linear-gradient(#353535,#242424 35%,#191919)!important;border-color:#0b0b0b!important;border-top-color:#6668!important;box-shadow:inset 0 1px #ffffff12,0 2px 2px #0009!important;color:#c9c9c9!important}
+#app #droneMachine.machine button.active:not(.rotationCell):not(.trackToggle):not(#play):not(#pause):not(#stop):not(#record):not(#rew):not(#ff){color:#e6b364!important;border-color:#0b0b0b!important;text-shadow:0 0 3px #e6b36433!important}
+#app #droneMachine.machine .armBtn.active{color:#ef635c!important}
+#app #droneMachine.machine .sosBtn.active{color:#71d287!important}
+#app #droneMachine.machine .soloBtn.active{color:#74aafa!important}
+#app #droneMachine.machine .muteBtn.active{color:#e7d26b!important}
+#app #droneMachine.machine[data-transport="PLAYING"] #play,#app #droneMachine.machine[data-transport="RECORDING"] #play{color:#70d68b!important}
+#app #droneMachine.machine[data-transport="PAUSED"] #pause{color:#f0d565!important}
+#app #droneMachine.machine[data-transport="PAUSED"] #play{color:#70d68b!important;animation:paused-play 2s ease-in-out infinite}
+#app #droneMachine.machine[data-transport="STOPPED"] #stop,#app #droneMachine.machine[data-transport="REWINDING"] #rew,#app #droneMachine.machine[data-transport="FAST FORWARD"] #ff{color:#e5ae5f!important}
+#app #droneMachine.machine[data-transport="RECORDING"] #record{color:#ef625d!important}
+#app #droneMachine.machine .scopePanel{background:var(--grain),#1b1b1b!important;border-color:#111!important;box-shadow:inset 0 2px 3px #7774,inset 0 -3px 4px #050505,0 0 0 2px #101010!important}
+#app #droneMachine.machine canvas.scope{border-color:#090909!important;border-bottom-color:#2a2a2a!important;box-shadow:0 -2px 4px 2px #050505!important}
+#app #droneMachine.machine .external-tape-title{top:58px!important;font-weight:900!important;-webkit-text-stroke:.25px currentColor;letter-spacing:2px!important}
+.printed-track-id{position:absolute;left:140px;top:6px;font:700 11px Pass06Technical,sans-serif;letter-spacing:1px;color:var(--ch);pointer-events:none;z-index:20}
+#app #droneMachine.machine .counter{background:linear-gradient(160deg,#3c1c2088,transparent 45%),#1c080d!important;border-color:#080808!important;border-bottom-color:#444!important;box-shadow:inset 2px 3px 4px #000c,0 1px #7773!important}
+#app #droneMachine.machine .counter *{font-family:Readout!important;color:#ed665a!important;text-shadow:0 0 4px #e4543d60!important}
+/* Scope right edges and vertical slots stay fixed. Reclaimed width goes to MASTER. */
+#app #droneMachine.machine .scopeStack:not(.oscExpanded):not(.deloExpanded):not(.efxExpanded)>.scopePanel{left:1304px!important;width:241px!important}
+#app #droneMachine.machine .scopeStack:not(.oscExpanded):not(.deloExpanded):not(.efxExpanded)>.scopePanel canvas.scope{width:217px!important;height:217px!important;min-width:217px!important;min-height:217px!important;max-width:217px!important;max-height:217px!important;box-sizing:border-box!important;align-self:start!important;justify-self:center!important;flex:none!important}
+#app #droneMachine.machine .processColumn>.tape,#app #droneMachine.machine .processColumn>.transport{width:355px!important}
+#app #droneMachine.machine .processColumn>.transport{top:311px!important;height:188px!important;grid-template-rows:29px 32px 22px minmax(0,1fr)!important;gap:3px!important}
+#app #droneMachine.machine .processColumn>.transport .frsSection{padding:2px 8px 9px!important;grid-template-rows:12px 24px 23px!important;gap:2px!important}
+#app #droneMachine.machine .processColumn>.transport .frsButtons{margin:0!important;min-height:24px!important}
+#app #droneMachine.machine .processColumn>.transport .frsButtons button{height:24px!important;min-height:24px!important}
+#app #droneMachine.machine .processColumn>.transport .speedOverride{min-height:23px!important;margin:0 0 6px!important}
+#app #droneMachine.machine .upper>.masterOutput{width:115px!important;border:1px solid #090909!important;border-top-color:#454545!important;border-radius:10px!important;box-shadow:inset 0 2px 4px #0008,0 1px #5554!important;background:transparent!important}
+#app #droneMachine.machine .upper>.masterOutput .masterToneControl{left:25px!important}
+#app #droneMachine.machine .upper>.masterOutput .masterCore{left:10px!important}
+#app #droneMachine.machine .upper>.masterOutput .masterMeters{left:64px!important}
+#app #droneMachine.machine .upper>.masterOutput #masterMute{left:15px!important;width:85px!important}
+#app #droneMachine.machine .upper>.masterOutput .masterVolumeWrap{left:10px!important}
+#app #droneMachine.machine .unified-fader-input{opacity:0!important;position:relative!important;z-index:6!important;cursor:ns-resize}
+.unified-fader-art{position:absolute;width:36px;border:1px solid #414141;border-radius:4px;background:linear-gradient(90deg,#171717,#222 50%,#171717);box-shadow:inset 0 2px 4px #000c;pointer-events:none;z-index:5}
+.unified-fader-art[hidden]{display:none!important}
+.unified-fader-slot{position:absolute;left:14px;top:3px;bottom:3px;width:6px;background:#030303;border:1px solid #484848;border-radius:2px;box-shadow:inset 1px 0 2px #000}
+#app #droneMachine.machine .physical-cap{position:absolute;left:2px!important;width:30px!important;height:24px!important;transform:translateY(-50%);border:1px solid #555;border-radius:2px;background:linear-gradient(transparent 46%,#fff 46% 54%,transparent 54%),linear-gradient(#ddd,#999 27%,#626262 50%,#bcbcbc 72%,#777)!important;box-shadow:inset 0 1px #fffa,inset 0 -1px #292929,0 3px 3px #000d}
+#app #droneMachine.machine .level-physical{background:linear-gradient(90deg,#171717,#222 50%,#171717)!important}
+#app #droneMachine.machine .level-physical::after{content:'';position:absolute;left:14px;top:3px;bottom:3px;width:6px;background:#030303;border:1px solid #484848;border-radius:2px;z-index:-1}
+#app #droneMachine.machine .control-cover{width:916px!important}
+#app #droneMachine.machine .level-physical::after{z-index:0!important}
+#app #droneMachine.machine .level-physical .physical-cap{z-index:2!important}
+/* PC04: override inherited minimums as well as preferred sizes. */
+#app #droneMachine.machine .scopeStack:not(.oscExpanded):not(.deloExpanded):not(.efxExpanded)>.scopePanel{width:241px!important;min-width:241px!important;max-width:241px!important;padding-left:8px!important;padding-right:8px!important}
+#app #droneMachine.machine nav{left:1552px!important;width:96px!important;min-width:96px!important;max-width:96px!important;box-sizing:border-box!important}
+#app #droneMachine.machine nav button{width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#app #droneMachine.machine .processColumn>.tape{padding:0!important;border-width:0!important;overflow:visible!important}
+#app #droneMachine.machine .processColumn>.tape #tapeSvg{height:206px!important;min-height:206px!important;max-height:206px!important;width:100%!important}
+#app #droneMachine.machine .cassette-cover{box-sizing:border-box!important}
+#app #droneMachine.machine .processColumn>.transport .frsSection{grid-template-rows:14px 26px 22px!important;gap:5px!important;padding:2px 8px 8px!important;align-content:center!important}
+#app #droneMachine.machine .frsSection .frsTitle{grid-row:1!important}
+#app #droneMachine.machine .frsSection .frsButtons{grid-row:2!important;margin:0!important}
+#app #droneMachine.machine .frsSection .speedOverride{grid-row:3!important;margin:0!important;min-height:22px!important;padding:0!important}
+#app #droneMachine.machine .upper>.globalEffects>.effectCell{grid-template-rows:16px 20px 180px 55px!important;row-gap:3px!important}
+#app #droneMachine.machine .upper>.globalEffects>.effectCell .fxKnobControl{margin-top:12px!important;width:100%!important;align-items:center!important;justify-self:center!important}
+#app #droneMachine.machine .upper>.globalEffects .fxKnobControl .knob{margin-left:0!important;margin-right:0!important}
+.horizontal-slider{display:grid!important;position:relative;min-width:0;align-items:center;width:100%;height:20px}
+.horizontal-slider input{grid-area:1/1!important;margin:0!important;min-width:0!important;width:100%!important}
+.horizontal-slider.with-midpoint::after{content:'';position:absolute;left:50%;top:0;height:5px;width:1px;background:#ddd;pointer-events:none}
+#app #droneMachine.machine :is(#speedOverride,#globalFxIntensity,#globalFxSpeed)::-webkit-slider-thumb{appearance:none!important;-webkit-appearance:none!important;width:17px!important;height:16px!important;margin-top:-6px!important;border:1px solid #090909!important;border-radius:2px!important;background:linear-gradient(90deg,transparent 45%,#eee 45% 55%,transparent 55%),linear-gradient(#353535,#151515)!important;box-shadow:inset 0 1px #666,0 2px 3px #000!important}
+#app #droneMachine.machine :is(#speedOverride,#globalFxIntensity,#globalFxSpeed)::-moz-range-thumb{width:17px!important;height:16px!important;border:1px solid #090909!important;border-radius:2px!important;background:linear-gradient(90deg,transparent 45%,#eee 45% 55%,transparent 55%),linear-gradient(#353535,#151515)!important}
+
+.slider-midpoint-ink{position:absolute;width:1px;height:5px;background:#ddd;pointer-events:none}
+.slider-midpoint-ink[hidden]{display:none!important}

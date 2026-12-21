@@ -1,0 +1,25 @@
+const {test,expect}=require('@playwright/test');
+test('six-ball integrated MULTI-DELAY controls edit parameters independently',async({page})=>{
+ await page.goto('/');
+ await page.locator('.sfFxLabEdit').first().click();
+ await expect(page.locator('.sfTapInline')).toBeVisible();
+ await expect(page.locator('.sfFxTapOpen')).toHaveCount(0);
+ await expect(page.locator('.sfTapBall')).toHaveCount(6);
+ const before=await page.evaluate(()=>window.DroneFXLabAccess.read(1).effects['MULTI-DELAY'].delays);
+ const ball=page.locator('.sfTapBall[data-tap="2"]');
+ const plane=await page.locator('.sfTapPlane').boundingBox();
+ const start=await ball.boundingBox();
+ await page.mouse.move(start.x+start.width/2,start.y+start.height/2);
+ await page.mouse.down();
+ await page.mouse.move(plane.x+plane.width*.7,plane.y+plane.height*.2,{steps:8});
+ await page.mouse.up();
+ await page.locator('.sfTapPan').evaluate(el=>{el.value='-65';el.dispatchEvent(new Event('input',{bubbles:true}));});
+ const after=await page.evaluate(()=>window.DroneFXLabAccess.read(0).effects['MULTI-DELAY'].delays);
+ expect(after[2].time).toBeGreaterThan(1.5);
+ expect(after[2].level).toBeGreaterThan(.7);
+ expect(after[2].pan).toBeCloseTo(-.65);
+ const other=await page.evaluate(()=>window.DroneFXLabAccess.read(1).effects['MULTI-DELAY'].delays);
+ expect(other).toEqual(before);
+ await page.locator('.sfFxLabClose').click();
+ await expect(page.locator('.sfTapInline')).toBeHidden();
+});

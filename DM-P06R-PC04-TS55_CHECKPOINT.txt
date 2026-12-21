@@ -1,0 +1,11 @@
+DM-P06R-PC04-TS55 — WINDOWS UAT
+Source: TS54 approved tape-geometry diagnostic.
+Changes:
+- Removed the TS54 geometry debug overlay.
+- Preserved approved upper tape path and lower roller placement.
+- Moved PLAY/RECORD head engaged position so the curved top surface meets the bottom outer surface of the tape.
+- Moved ERASE head engaged position so the curved top surface meets the bottom outer surface of the tape.
+- Moved pinch roller horizontally so its centre is directly beneath the fixed capstan centre.
+- Moved pinch roller engaged vertical position so its top outer surface meets the bottom outer surface of the tape.
+Protected: main reel geometry, tape path geometry, lower tape line, capstan position, cassette shells/labels, transport authority, tape width, blue splice length, lid/Tape Rack behaviour.
+Windows visual UAT required.

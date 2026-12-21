@@ -1,0 +1,29 @@
+{
+  "build": "RC159",
+  "scope": "FRS overflow repair and Scrub/Master internal layout only",
+  "geometry": {
+    "machine": "1672x941 unchanged",
+    "transport": {"left":550,"top":315,"width":380,"height":271},
+    "master": {"left":550,"top":594,"width":380,"height":270},
+    "centre_bottom": 864,
+    "gap_between_transport_and_master": 8
+  },
+  "frs_fit_check": {
+    "transport_inner_height_approx": 255,
+    "fixed_rows_plus_gaps": 126,
+    "frs_available_height_approx": 129,
+    "frs_required_height_approx": 95,
+    "result": "fits with spare vertical room; Speed Mod Override remains inside FRS"
+  },
+  "master_layout": {
+    "columns": ["SCRUB", "MASTER"],
+    "scrub": "large SCRUB knob above smaller SCRUB SENS knob",
+    "master": "TONE with compact MUTE beneath; VOLUME fader and stereo meters alongside"
+  },
+  "checks": {
+    "duplicate_dom_ids": 0,
+    "javascript_syntax": "pass",
+    "unit_tests": "33/33 pass",
+    "browser_test": "not run: bundled Playwright CLI remains misconfigured (unknown command test)"
+  }
+}

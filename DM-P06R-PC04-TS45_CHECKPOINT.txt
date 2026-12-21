@@ -1,0 +1,6 @@
+DM-P06R-PC04 TS45 — CONTINUOUS PHYSICAL TAPE WINDOWS UAT — NOT ACCEPTED
+Shared phase bridge emitted directly from existing updateTapeMechanism; no animation clock.
+Polyloop uses displayTapeLoop / displayTapePosition (longest published current loop).
+Physical tape is behind original reels and unmodified shells. Tape path uses fixed reel/guide endpoints and locally deformable lower head/roller contacts.
+Short blue splice placed along physical path; phase zero anchored at play-head contact.
+Requires Windows dynamic visual acceptance; no audio engine algorithms changed.

@@ -1,0 +1,131 @@
+{
+  "master_canvas": {
+    "width": 1672,
+    "height": 941
+  },
+  "regions": [
+    {
+      "id": 1,
+      "region": "HEADER",
+      "x": 22,
+      "y": 12,
+      "width": 1626,
+      "height": 57,
+      "right": 1648,
+      "bottom": 69
+    },
+    {
+      "id": 2,
+      "region": "TAPE-O-SCOPE",
+      "x": 34,
+      "y": 75,
+      "width": 503,
+      "height": 209,
+      "right": 537,
+      "bottom": 284
+    },
+    {
+      "id": 3,
+      "region": "CHANNEL BANK",
+      "x": 34,
+      "y": 290,
+      "width": 503,
+      "height": 574,
+      "right": 537,
+      "bottom": 864
+    },
+    {
+      "id": 4,
+      "region": "CASSETTE / TAPE",
+      "x": 550,
+      "y": 75,
+      "width": 380,
+      "height": 235,
+      "right": 930,
+      "bottom": 310
+    },
+    {
+      "id": 5,
+      "region": "TRANSPORT / FRS / SPEED",
+      "x": 550,
+      "y": 315,
+      "width": 380,
+      "height": 201,
+      "right": 930,
+      "bottom": 516
+    },
+    {
+      "id": 6,
+      "region": "SCRUB + MASTER",
+      "x": 550,
+      "y": 524,
+      "width": 380,
+      "height": 340,
+      "right": 930,
+      "bottom": 864
+    },
+    {
+      "id": 7,
+      "region": "TAPE CHARACTER / CONDITION",
+      "x": 941,
+      "y": 75,
+      "width": 319,
+      "height": 237,
+      "right": 1260,
+      "bottom": 312
+    },
+    {
+      "id": 8,
+      "region": "GLOBAL EFFECTS / POST FX",
+      "x": 941,
+      "y": 318,
+      "width": 319,
+      "height": 546,
+      "right": 1260,
+      "bottom": 864
+    },
+    {
+      "id": 9,
+      "region": "OSCIFILTER",
+      "x": 1270,
+      "y": 75,
+      "width": 275,
+      "height": 267,
+      "right": 1545,
+      "bottom": 342
+    },
+    {
+      "id": 10,
+      "region": "MODOSCOPE",
+      "x": 1270,
+      "y": 349,
+      "width": 275,
+      "height": 243,
+      "right": 1545,
+      "bottom": 592
+    },
+    {
+      "id": 11,
+      "region": "FX-SCOPE",
+      "x": 1270,
+      "y": 600,
+      "width": 275,
+      "height": 264,
+      "right": 1545,
+      "bottom": 864
+    },
+    {
+      "id": 12,
+      "region": "SF SIDEBAR",
+      "x": 1552,
+      "y": 75,
+      "width": 96,
+      "height": 789,
+      "right": 1648,
+      "bottom": 864
+    }
+  ],
+  "overlaps": [],
+  "css_rectangles_missing_or_mismatched": [],
+  "pass": true
+}

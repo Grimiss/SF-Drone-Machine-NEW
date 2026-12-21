@@ -1,0 +1,9 @@
+DM-P06R-PC04-TS48 — WINDOWS VISUAL UAT — NOT ACCEPTED
+Scope: lower path and visibility only.
+Tape width: 17 cassette-local units. Blue splice length: 85 units, centre phase unchanged.
+Lower head contact: broadened flat crown with tangent-like cubic entry/exit and shared continuous path.
+Guide/reel tangent arcs: preserved from TS46/TS47.
+Capstan/pinch problem: engaged circles overlap in authoritative geometry by approximately 17 cassette-local pixels.
+Not physically possible to route a 17-unit tape between those solid surfaces without changing mechanism geometry.
+This build does not claim the capstan nip is physically corrected; no mechanism components moved.
+No audio/transport state was modified. Must pass Windows visual UAT before acceptance.

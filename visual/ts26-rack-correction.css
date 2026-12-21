@@ -1,0 +1,49 @@
+/* TS26 — physical rack width, unobstructed artwork and lid gesture. */
+/* Rack follows the cassette mechanism width, never the old wide popup. */
+#app #droneMachine.machine .ts23TapeRack {
+  left:941px!important;top:255px!important;width:324px!important;height:486px!important;
+  background:#080909 url('./ts24-ga-tape-rack.png') center / 100% 100% no-repeat!important;
+  overflow:hidden!important;
+}
+/* The original global button rule (#app #droneMachine.machine button:not(...))
+   outranked the TS25 override. Neutralise it with equal/higher specificity. */
+#app #droneMachine.machine .ts23TapeRack .ts23RackSlots button.ts23Spine,
+#app #droneMachine.machine .ts23TapeRack .ts23RackSlots button.ts23Spine.worn,
+#app #droneMachine.machine .ts23TapeRack .ts23RackSlots button.ts23Spine.degraded,
+#app #droneMachine.machine .ts23TapeRack .ts23RackSlots button.ts23Spine.selected {
+  background:transparent!important;background-image:none!important;
+  border:0!important;border-top:0!important;box-shadow:none!important;
+  outline:0!important;appearance:none!important;-webkit-appearance:none!important;
+  padding:0!important;filter:none!important;transform:none!important;
+  opacity:1!important;
+}
+#app #droneMachine.machine .ts23TapeRack .ts23RackSlots button.ts23Spine.selected::before {
+  content:''!important;position:absolute!important;inset:-3px -1px -3px 0!important;
+  background-image:url('./ts24-ga-tape-rack.png')!important;
+  background-size:324px 486px!important;
+  background-position:-16px calc(-1 * var(--spine-top) + 3px)!important;
+  background-repeat:no-repeat!important;
+  transform:translateX(5px)!important;
+  border-radius:3px!important;box-shadow:0 2px 6px #000c!important;
+  pointer-events:none!important;
+}
+#app #droneMachine.machine .ts23Spine:nth-child(1){--spine-top:38px}
+#app #droneMachine.machine .ts23Spine:nth-child(2){--spine-top:83px}
+#app #droneMachine.machine .ts23Spine:nth-child(3){--spine-top:128px}
+#app #droneMachine.machine .ts23Spine:nth-child(4){--spine-top:173px}
+#app #droneMachine.machine .ts23Spine:nth-child(5){--spine-top:218px}
+#app #droneMachine.machine .ts23Spine:nth-child(6){--spine-top:263px}
+#app #droneMachine.machine .ts23Spine:nth-child(7){--spine-top:308px}
+#app #droneMachine.machine .ts23Spine:nth-child(8){--spine-top:353px}
+#app #droneMachine.machine .ts23Spine:nth-child(9){--spine-top:398px}
+#app #droneMachine.machine .ts23Spine:nth-child(10){--spine-top:443px}
+#app #droneMachine.machine .ts23TapeRack .ts23RackClose {
+  top:7px!important;right:10px!important;z-index:25!important;
+  background:linear-gradient(#333,#111)!important;color:#ddd!important;
+  border:1px solid #666!important;box-shadow:0 2px 3px #000!important;
+  font-size:8px!important;padding:3px 6px!important;
+}
+#app #droneMachine.machine .cassette-cover{pointer-events:auto!important;cursor:pointer!important}
+#app #droneMachine.machine .bay-toggle{width:83px!important;cursor:pointer!important}
+#app #droneMachine.machine .ts26EjectGlyph{font-size:12px;vertical-align:-1px;margin-right:3px}
+#app #droneMachine.machine .ts23TapeRack .ts23RackSlots button.ts23Spine:focus-visible{outline:2px solid #e3c58e!important}

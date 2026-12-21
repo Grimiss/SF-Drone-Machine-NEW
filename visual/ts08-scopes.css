@@ -1,0 +1,24 @@
+/* TS08 scope-specific finish and containment; master geometry unchanged. */
+#app #droneMachine.machine .scopeStack.oscExpanded > [data-scope-module="oscifilter"],
+#app #droneMachine.machine .scopeStack.deloExpanded > [data-scope-module="modoscope"],
+#app #droneMachine.machine .scopeStack.efxExpanded > [data-scope-module="fxscope"] {
+ left:1304px!important;width:241px!important;min-width:241px!important;max-width:241px!important;
+ box-sizing:border-box!important;right:auto!important;
+}
+#app #droneMachine.machine [data-scope-module="oscifilter"] .scopeHead {transform:translateY(-4px)}
+#app #droneMachine.machine [data-scope-module="oscifilter"] .scopeHead b,
+#app #droneMachine.machine [data-scope-module="oscifilter"] .scopeHead button {position:relative;top:0}
+#app #droneMachine.machine .scopeVisual,#app #droneMachine.machine .deloCrtWrap {position:relative!important}
+.scope-gesture-icon {position:absolute;z-index:6;touch-action:none;user-select:none;cursor:grab;pointer-events:auto;transform:translate(-50%,-50%);width:29px;height:29px;will-change:left,top;filter:drop-shadow(0 0 4px #000);}
+.scope-gesture-icon:active {cursor:grabbing}
+.scope-gesture-icon.reel {background:#e43d4c;-webkit-mask:url('scope-reel-mask.png') center/contain no-repeat;mask:url('scope-reel-mask.png') center/contain no-repeat}
+.scope-gesture-icon.cassette {width:37px;height:26px;filter:drop-shadow(0 0 3px #ff9eaa66)}
+/* Open EFEXASCOPE must hide the other two panels, including legacy display:grid overrides. */
+#app #droneMachine.machine .scopeStack.efxExpanded > [data-scope-module="oscifilter"],
+#app #droneMachine.machine .scopeStack.efxExpanded > [data-scope-module="modoscope"] {display:none!important;visibility:hidden!important;pointer-events:none!important}
+
+/* TS09: compact on-screen INF controls and brighter, solid red gesture icons. */
+.scope-gesture-icon.reel{filter:drop-shadow(0 0 5px #f34a59) drop-shadow(0 0 2px #ff8790)}
+.scope-gesture-icon.cassette{width:46px;height:33px;filter:drop-shadow(0 0 5px #d83042) drop-shadow(0 0 2px #ff7b87)}
+.scope-icon-inf{position:absolute;z-index:9;transform:translate(-100%,-100%);width:48px;height:20px;padding:1px 3px;border:1px solid #676363;border-radius:3px;background:#1a191c;color:#c4babc;font-size:9px;font-weight:700;cursor:pointer;pointer-events:auto}
+.scope-icon-inf.active{color:#ff9299;border-color:#ba4951;background:#38151c;box-shadow:0 0 5px #9d263b88}

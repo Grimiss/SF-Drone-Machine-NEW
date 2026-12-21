@@ -1,0 +1,95 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sound Factory 4-Track RC153</title><link rel="stylesheet" href="style.css"></head><body>
+<div id="app">
+  <div class="machine-scaler" id="machineScaler">
+  <main class="machine">
+    <header><div class="brand"><b>THE SOUND FACTORY</b><span>4-TRACK TAPE LOOP MACHINE</span></div><div class="headerLoop"><div class="mode"><button class="active" data-mode="fixed">FIXED LOOP</button><button data-mode="poly">POLYLOOP</button></div><div class="headerLoopLength"><span>LOOP LENGTH</span><button class="loopLen" data-seconds="5">5</button><button class="loopLen active" data-seconds="10">10</button><button class="loopLen" data-seconds="15">15</button><button class="loopLen" data-seconds="30">30</button><button class="loopLen" data-seconds="45">45</button><button class="loopLen" data-seconds="60">60</button><button class="loopLen" data-seconds="90">90</button><button class="loopLen" data-seconds="120">120</button><button class="loopLen" data-seconds="custom">CUSTOM</button></div></div><div class="build">WIREFRAME RC175a</div></header>
+    <section class="upper">
+      <div class="leftBank">
+        <div class="tracks" id="tracks"></div>
+        <div class="panel integratedTos controlsHidden" id="integratedTos">
+          <div class="tosBuiltHead"><div class="panelTitle">TRACK-O-VIEW</div><button id="tosToggle">SHOW CONTROLS</button></div>
+          <div class="tosBuiltBody">
+            <div class="tosMiniControls">
+              <div class="tosRow"><button id="tosLoopOn" class="active">LOOP ON</button><span>RAMP</span><button id="tosRampOff">OFF</button><button id="tosRampShort" class="active">SHORT</button><button id="tosRampLong">LONG</button><button id="tosSOS">SOS</button><button id="tosSetLoop">SET LOOP</button><button id="tosClearLoop">CLEAR LOOP</button><button id="tosUndo">UNDO</button></div>
+              <div class="tosRow"><button id="tosOnePass" class="active wide">ONE PASS</button><button id="tosContinuous" class="wide">CONTINUOUS</button><span class="countInLabel">COUNT-IN</span><button id="tosCountIn" class="active">ON</button><button id="tosCountBars">1 BAR</button><button id="tosCountMeter">4/4</button></div>
+              <div class="tosRow"><button id="tosMetro">METRONOME OFF</button><label>VOL <input id="tosMetroVol" type="range" min="0" max="100" value="35"></label><button id="tosTap">TAP</button><button id="tosEnterTempo">ENTER TEMPO</button><span id="tosBpm" class="readout">88 BPM</span></div>
+              <div class="tosRow"><span>ERASE HEAD</span><button id="tosEraseOff" class="active">OFF</button><button id="tosEraseMasked">MASKED</button><button id="tosEraseOn">ON</button></div>
+              <div class="tosRow"><span>SPLICE</span><button id="tosSpliceOn" class="active">ON</button><button id="tosSplice45" class="active">45°</button><button id="tosSplice90">90°</button><label class="grow">QUALITY <span class="rangeEnds"><span>GOOD</span><span>BAD</span></span><input id="tosSpliceQuality" type="range" min="0" max="100" value="50"></label><label class="grow">MIX <span class="rangeEnds"><span>0%</span><span>100%</span></span><input id="tosSpliceMix" type="range" min="0" max="100" value="100"></label></div>
+              <div class="tosRow"><button id="tosScrubRec" class="active">SCRUB REC ON</button><button id="tosEraseScrub">ERASE SCRUB</button><label class="grow">SCRUB MIX <input id="tosScrubMix" type="range" min="0" max="100" value="100"></label></div>
+            </div>
+            <div class="tosMiniVisual">
+              <div class="tosLaneGrid">
+                <div class="miniLane" data-lane="0"><b>TRK1</b><canvas class="tosWave" data-track="0"></canvas><i class="tosPlayhead"></i><em class="tosSpliceMarker"></em><span>IN1 &nbsp; AUTO &nbsp; EDIT</span></div>
+                <div class="miniLane" data-lane="1"><b>TRK2</b><canvas class="tosWave" data-track="1"></canvas><i class="tosPlayhead"></i><em class="tosSpliceMarker"></em><span>IN1 &nbsp; AUTO &nbsp; EDIT</span></div>
+                <div class="miniLane" data-lane="2"><b>TRK3</b><canvas class="tosWave" data-track="2"></canvas><i class="tosPlayhead"></i><em class="tosSpliceMarker"></em><span>IN1 &nbsp; AUTO &nbsp; EDIT</span></div>
+                <div class="miniLane" data-lane="3"><b>TRK4</b><canvas class="tosWave" data-track="3"></canvas><i class="tosPlayhead"></i><em class="tosSpliceMarker"></em><span>IN1 &nbsp; AUTO &nbsp; EDIT</span></div>
+              </div>
+              <div class="tosBuiltStatus"><b>STOPPED</b><span>00:00 / 00:00</span></div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+      <div class="centre">
+        <div class="panel tape"><div class="panelTitle">4-TRACK TAPE LOOP</div><svg viewBox="0 0 420 190" id="tapeSvg" aria-label="Open continuous-loop tape mechanism"><line class="reelRail" x1="70" y1="62" x2="350" y2="62"/><path id="openTapePath" class="tapePath openLoopPath" d="M130.174 109 L166 145 L176 145 L194 145 L212 145 Q226 141 235 143 Q246 147 257 145 L253.826 145 L289.826 109 A31 31 0 0 0 289.826 47 L130.174 47 A31 31 0 0 0 130.174 109 Z"/><path id="tapeMotionPath" class="tapeMotionPath" d="M130.174 109 L166 145 L176 145 L194 145 L212 145 Q226 141 235 143 Q246 147 257 145 L253.826 145 L289.826 109 A31 31 0 0 0 289.826 47 L130.174 47 A31 31 0 0 0 130.174 109 Z"/><g id="leftReel" class="reel" transform="translate(105 78)"><circle r="31"/><circle r="7"/><path d="M-21 0h42M0-21v42"/></g><g id="rightReel" class="reel" transform="translate(315 78)"><circle r="31"/><circle r="7"/><path d="M-21 0h42M0-21v42"/></g><g class="transportHardware"><rect id="recordHead" class="mechanismHead recordHead" x="159.500" y="120" width="13" height="25" rx="2"/><rect id="playHead" class="mechanismHead playHead" x="195" y="118" width="13" height="27" rx="2"/><circle id="capstan" class="capstan" cx="257.000" cy="136" r="9"/><line id="capstanMark" class="rollerMark" x1="257.000" y1="136" x2="257.000" y2="129"/><circle id="pinchRoller" class="pinchRoller" cx="228" cy="156" r="11"/><line id="pinchMark" class="rollerMark" x1="2277" y2="147"/></g><path id="physicalSplice" class="splice physicalSplice" d="M207 38l14 20"/></svg><div class="mechanismLegend"><span>OPEN CONTINUOUS LOOP</span><span id="mechanismState">STOPPED</span></div></div>
+        <div class="panel transport"><div class="counter"><span id="status">STOPPED</span><b id="counter">00:00.0</b></div><div class="keys"><button id="rew">REW</button><button id="play">PLAY</button><button id="stop">STOP</button><button id="pause">PAUSE</button><button class="rec" id="record">REC</button><button id="ff">FF</button></div><div class="transportLower"><div class="frsInline"><b>FRS</b><button class="frsBtn active" data-frs="FOCUS">FOCUS</button><button class="frsBtn" data-frs="RELAX">RELAX</button><button class="frsBtn" data-frs="SLEEP">SLEEP</button></div><label class="speedOverride">SPEED MOD OVERRIDE <input id="speedOverride" type="range" min="-12.5" max="12.5" step="0.5" value="0"><span id="speedOverrideReadout">0%</span></label></div></div>
+        <div class="panel master"><div class="panelTitle">SCRUB + MASTER</div><div class="scrubSection"><div class="sectionHead compact"><b>SCRUB</b></div><div class="scrubControls"><div class="knobControl"><div class="knob" data-value="50" data-label="SCRUB"></div><small>SCRUB</small></div><div class="knobControl"><div class="knob" data-value="50" data-label="SCRUB SENS"></div><small>SCRUB SENS</small></div></div></div><div class="masterCore"><div class="knobControl masterToneControl"><div class="knob masterKnob" data-value="50" data-label="TONE"></div><small>TONE</small></div><div class="masterVolumeWrap"><input id="masterVolumeFader" class="fader masterVolumeFader" type="range" min="0" max="100" value="50"><small>VOLUME</small></div><div class="masterMeters" aria-label="Master stereo LED meters"><div class="masterMeter"><i></i><small>L</small></div><div class="masterMeter"><i></i><small>R</small></div></div></div><button id="masterMute" class="toggle">MUTE</button><button id="bounce">BOUNCE FX TO TAPE</button></div>
+      </div>
+      <div class="processColumn">
+        <div class="toneRow tapeProcessing">
+          <div class="tapeTypeSection processingSubsection"><div class="processingLabel">TAPE TYPE</div><div class="tapeTypeInline"><button class="tapeType active" data-tape="NORMAL">NORMAL</button><button class="tapeType" data-tape="CHROME">CHROME</button><button class="tapeType" data-tape="METAL">METAL</button></div></div>
+          <div class="rackPanel character processingSubsection"><div class="sectionHead"><b>TAPE CHARACTER</b><button class="toggle sectionToggle active">ON</button></div><div class="characterKnobs"><div class="knobControl"><div class="knob" data-value="25" data-label="AGE"></div><small>AGE</small></div><div class="knobControl"><div class="knob" data-value="18" data-label="HISS"></div><small>HISS</small></div><div class="knobControl"><div class="knob" data-value="12" data-label="W&amp;F"></div><small>W&amp;F</small></div><div class="knobControl"><div class="knob" data-value="35" data-label="GAIN"></div><small>GAIN</small></div></div><div class="indicatorRow"><span>SAT <i class="led" id="satLed"></i></span><span>COMP <i class="led" id="compLed"></i></span></div></div>
+          <div class="rackPanel condition processingSubsection"><div class="sectionHead"><b>TAPE CONDITION</b><button class="toggle sectionToggle active">ON</button></div><div class="conditionBtns"><button class="choice active">NEW</button><button class="choice">WORN</button><button class="choice">DEGRADED</button></div></div>
+        </div>
+        <div class="rackPanel effects globalEffects">
+          <div class="sectionHead"><b>GLOBAL EFFECTS</b><button class="toggle sectionToggle active">ON</button></div>
+          <div class="effectCell"><button class="toggle fxToggle active">TREM ON</button><input class="fxFader" type="range" value="0"></div>
+          <div class="effectCell"><button class="toggle fxToggle active">DELAY ON</button><input class="fxFader" type="range" value="0"></div>
+          <div class="effectCell"><button class="toggle fxToggle active">REVERB ON</button><input class="fxFader" type="range" value="0"></div>
+          <div class="effectCell"><button class="toggle fxToggle active">PHASER ON</button><input class="fxFader" type="range" value="0"></div>
+          <div class="effectCell"><button class="toggle fxToggle active">WIDTH ON</button><input class="fxFader" type="range" value="0"></div>
+          <label class="globalFxOverride intensityOverride">GLOBAL INTENSITY <input id="globalFxIntensity" type="range" min="0" max="100" value="50"><span>50%</span></label>
+          <label class="globalFxOverride speedFxOverride">GLOBAL SPEED OVERRIDE <input id="globalFxSpeed" type="range" min="-100" max="100" value="0"><span>0%</span></label>
+        </div>
+      </div>
+      <div class="scopeStack">
+        <div class="scopePanel scopeExpandable" data-scope-module="oscifilter"><div class="scopeHead"><b>OSCILLIFILTER</b><button class="scopeControlToggle">OPEN CONTROLS</button></div><div class="scopeBody"><div class="scopeVisual"><canvas class="scope oscInteractiveScope" data-kind="osc"></canvas><small>DRAG A COLOURED TRACE · FILTER MOVEMENT</small></div><div class="scopeDetail osciFilterControls"><div class="scopeControlTitle">FILTER MOVEMENT</div><label>FILTER <input type="range" value="25" data-osc-param="filter"></label><label>RESONANCE <input type="range" value="80" data-osc-param="resonance"></label><label>FILTER BLEND <input type="range" value="100" data-osc-param="blend"></label><label>ATTACK <input type="range" value="45" data-osc-param="attack"></label><label>TIME <input type="range" value="55" data-osc-param="time"></label><label>RELEASE <input type="range" value="45" data-osc-param="release"></label><label>SENSITIVITY <input type="range" value="50" data-osc-param="sensitivity"></label><div class="scopeButtonRow"><button class="toggle active" data-osc-toggle="filter">FILTER ON</button><button class="toggle" data-osc-toggle="link">LINK</button><button class="toggle" data-osc-toggle="invert">INVERT</button></div><div class="scopeButtonRow modes"><button data-osc-model="SCAN">SCAN</button><button data-osc-model="VECTOR">VECTOR</button><button data-osc-model="CLIP">CLIP</button><button class="active" data-osc-model="SWEEP">SWEEP</button></div></div></div></div>
+        <div class="scopePanel scopeExpandable delometerPanel" data-scope-module="modoscope">
+          <div class="scopeHead"><b>DELOMETER</b><button class="scopeControlToggle">OPEN CONTROLS</button></div>
+          <div class="deloExpandedBody">
+            <section class="deloUpper">
+              <div class="deloTapeTitle">MOVABLE-HEAD TAPE DELAY</div>
+              <svg class="deloTapeSvg" viewBox="0 0 250 92" aria-label="Delometer tape delay mechanism">
+                <path class="deloTapePath" d="M34 33 L216 33 A22 22 0 0 1 216 77 L34 77 A22 22 0 0 1 34 33 Z"/>
+                <path class="deloTapeMotion" d="M34 33 L216 33 A22 22 0 0 1 216 77 L34 77 A22 22 0 0 1 34 33 Z"/>
+                <g class="deloReel deloReelL" transform="translate(34 55)"><circle r="22"/><path d="M-15 0H15M0-15V15"/></g>
+                <g class="deloReel deloReelR" transform="translate(216 55)"><circle r="22"/><path d="M-15 0H15M0-15V15"/></g>
+                <rect class="deloHead deloRecordHead" x="71" y="25" width="12" height="22" rx="2"/><text x="68" y="19">REC</text>
+                <g class="deloPlaybackHead" transform="translate(142 0)"><rect x="-7" y="25" width="14" height="22" rx="2"/><text x="-11" y="19">PLAY</text></g>
+              </svg>
+              <div class="deloHeadReadout">HEAD <span data-delo-head-readout>50%</span> · <span data-delo-delay-readout>0.00 s</span></div>
+              <label>SPEED <input type="range" min="0" max="100" value="50" data-delo-param="speed"></label>
+              <div class="deloConditions"><button data-delo-condition="NEW" class="active">NEW</button><button data-delo-condition="OLD">OLD</button><button data-delo-condition="DEGRADED">DEGRADED</button></div>
+              <div class="deloPerfRow"><b>HEAD PERF</b><button class="deloHeadRec">REC</button><button class="deloHeadPlay">PLAY</button><button class="deloHeadClear">CLEAR</button></div>
+            </section>
+            <div class="deloCrtWrap"><canvas class="scope deloCrt" data-kind="modo"></canvas><small>REACTIVE STEREO DELAY SPACE</small></div>
+            <section class="deloLower">
+              <label>FEEDBACK <input type="range" min="0" max="100" value="42" data-delo-param="feedback"></label>
+              <label>MODULATION <input type="range" min="0" max="100" value="24" data-delo-param="modulation"></label>
+              <div class="deloPerfRow"><b>DOT PERF</b><button class="deloDotRec">REC</button><button class="deloDotPlay">PLAY</button><button class="deloDotClear">CLEAR</button></div>
+              <button class="toggle deloInf">INF</button>
+              <div class="deloLegend"><i style="--dot:#d95757"></i>1 <i style="--dot:#5ebf75"></i>2 <i style="--dot:#5a8fd8"></i>3 <i style="--dot:#d6c24f"></i>4</div>
+            </section>
+          </div>
+          <small class="deloCompactLabel">AUX2 · TAPE DELAY PERFORMANCE</small>
+        </div>
+        <div class="scopePanel scopeExpandable" data-scope-module="fxscope"><div class="scopeHead"><b>EFEXASCOPE</b><button class="scopeControlToggle">SHOW CONTROLS</button></div><div class="scopeBody"><div class="scopeVisual"><canvas class="scope" data-kind="fx"></canvas><small>CONTROL POST FX</small></div><div class="scopeDetail"><div class="scopeControlTitle">POST FX MOVEMENT</div><label>INTENSITY <input type="range" value="50"></label><label>SPEED <input type="range" value="50"></label><label>SMOOTH <input type="range" value="40"></label><label>RANGE <input type="range" value="60"></label><div class="scopeButtonRow"><button class="toggle active">ON</button><button class="toggle">LOOP</button><button>CLEAR</button></div></div></div></div>
+      </div>
+      <nav><div class="sf">SOUND<br>FACTORY</div><div class="navModules"><button id="droneBtn">DRONE<br>MACHINE</button><button>4-TRACK</button><button>CUTTING<br>ROOM</button></div><div class="autoMixSidebar"><b>AUTOMIX</b><button class="toggle" id="autoMixOn">AUTO MIX OFF</button><button class="toggle" id="channelAuto">CHANNEL AUTO</button><span>CHARACTER AUTO</span><div class="autoCharButtons"><button class="characterAuto active" data-level="LOW">LOW</button><button class="characterAuto" data-level="MED">MED</button><button class="characterAuto" data-level="HIGH">HIGH</button></div></div><div class="spacer"></div><button>SESSION</button><button>SETTINGS</button><button>EXPORT</button></nav>
+    </section>
+    <div id="droneOverlay" class="overlay hidden"><div class="overlayHead"><b>DRONE MACHINE — 4-TRACK PERFORMANCE CONTROL</b><button id="closeDrone">CLOSE</button></div><div class="droneGrid"><div><h2>AUTO MIX</h2><p>Controls the real 4-track beneath this overlay.</p><div class="autoTracks" id="autoTracks"></div><button class="big">START AUTO MIX</button></div><div><h2>GAME MODE</h2><div class="gameBtns"><button>BLOCK BUSTER</button><button>ALIEN ATTACK</button><button>MUSHROOM RUN</button><button>ADVENTURE</button></div><h2>FLIGHT</h2><label>TAKE OFF <input type="range"></label><label>FLIGHT TIME <input type="range"></label><label>LANDING <input type="range"></label></div></div></div>
+  </main>
+  </div>
+</div>
+<div id="modal" class="modal hidden"><div class="dialog"><div class="overlayHead"><b id="modalTitle"></b><button id="modalClose">CLOSE</button></div><div id="modalBody"></div></div></div>
+</body></html>

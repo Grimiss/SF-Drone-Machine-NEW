@@ -1,0 +1,30 @@
+{
+  "build": "RC155",
+  "single_machine_scaler": true,
+  "no_duplicate_ids": true,
+  "duplicate_ids": [],
+  "tape_type_buttons": [
+    "NORMAL",
+    "CHROME",
+    "METAL"
+  ],
+  "tape_type_count": 3,
+  "utility_order": [
+    "LOAD TAPE",
+    "SAVE TAPE",
+    "SESSION",
+    "SETTINGS",
+    "EXPORT"
+  ],
+  "utility_order_ok": true,
+  "load_save_buttons_present": true,
+  "indexeddb_persistence_present": true,
+  "pcm_audio_persistence_present": true,
+  "separate_tape_slot": true,
+  "load_preserves_mixer_comment": true,
+  "master_geometry_untouched": false,
+  "rc155_padding_rule": true,
+  "unit_tests": "33/33 passed",
+  "browser_end_to_end": "Not runnable in this container: managed Chromium URLBlocklist blocks localhost/local-file app navigation and AudioCaptureAllowed is false.",
+  "save_load_design": "IndexedDB raw PCM arrays + tape-specific state; single last-saved tape slot."
+}

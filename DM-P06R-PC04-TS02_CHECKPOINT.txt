@@ -1,0 +1,11 @@
+DM-P06R-PC04-TS02 — TRANSPORT + SCRUB SETTINGS RELOCATION UAT
+Baseline: DM-P06R-PC04-TS01.
+Transport SETTINGS now also contains the original RECORDING MODE controls (ONE PASS / CONTINUOUS, ERASE HEAD / ERASE POSITION, RAMP).
+SCRUB SETTINGS button below SCRUB SENS opens the original SCRUB PERFORMANCE controls.
+INTERNAL BOUNCE moved below SCRUB controls; existing handler remains authoritative.
+Original control elements are moved (not duplicated), with IDs and controller handlers intact.
+No production audio/DSP/recording/controller code changes.
+Added: visual/transport-scrub-settings.js, visual/transport-scrub-settings.css, tests/unit/transport-scrub-settings-relocation.test.js, this checkpoint.
+Modified: index.html (load the new scoped CSS and JS).
+Unit regression: 854 pass; 9 baseline-dependent failures; 0 additional failures.
+Browser rendering: Chromium via inlined local assets and temporary localStorage shim; no page errors. Windows/Edge UAT pending.

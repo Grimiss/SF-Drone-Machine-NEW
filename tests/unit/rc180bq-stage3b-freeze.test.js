@@ -1,0 +1,13 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {freezeAcknowledgedCapture:freeze}=require('../../polyloop-freeze');
+const {createBoundedSequentialCapture}=require('../../polyloop-sequential-capture');
+const src=fs.readFileSync(path.resolve(__dirname,'../../fourtrack-wireframe.js'),'utf8');
+const owner=()=>({kind:'new-polyloop',recordToken:'capture-A',maximumCaptureFrames:6,finalised:false,sequential:createBoundedSequentialCapture({channels:1,frameCapacity:6})});
+test('freeze requires exact matching STOP ACK',()=>{const o=owner();o.sequential.appendPhysicalFrames([new Float32Array([1,2])]);assert.throws(()=>freeze(o,{token:'capture-A'}));assert.throws(()=>freeze(o,{acknowledged:true,token:'capture-B'}));assert.equal(o.finalised,false)});
+test('freeze records exact accepted physical frames after ACK',()=>{const o=owner();o.sequential.appendPhysicalFrames([new Float32Array([1,2,3])]);assert.equal(freeze(o,{acknowledged:true,token:'capture-A'}),3);assert.equal(o.finalAcceptedFrameCount,3);assert.equal(o.finalised,true)});
+test('repeated ACK cannot change frozen count',()=>{const o=owner();o.sequential.appendPhysicalFrames([new Float32Array([1,2])]);freeze(o,{acknowledged:true,token:'capture-A'});o.sequential.appendPhysicalFrames([new Float32Array([3])]);assert.equal(freeze(o,{acknowledged:true,token:'capture-A'}),2)});
+test('failure cannot freeze',()=>{const o=owner();o.captureFailed=true;assert.throws(()=>freeze(o,{acknowledged:true,token:'capture-A'}))});
+test('capacity count exact and no overrun',()=>{const o=owner();o.sequential.appendPhysicalFrames([new Float32Array(8)]);assert.equal(freeze(o,{acknowledged:true,token:'capture-A'}),6)});
+test('established ownership cannot freeze',()=>assert.throws(()=>freeze({kind:'established-polyloop',sequential:{}},{acknowledged:true,token:'capture-A'})));
+test('production freeze only in post-ACK finalisation',()=>{assert.match(src,/freezeAcknowledgedCapture\(rec\.captureOwnership,\{acknowledged:rec\.stopAck,token:rec\.recordToken\}\)/);assert.match(src,/await Promise\.all\(newOwners\)/)});

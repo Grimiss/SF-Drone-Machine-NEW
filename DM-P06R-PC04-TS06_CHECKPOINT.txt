@@ -1,0 +1,7 @@
+DM-P06R-PC04-TS06 — Track Font and PAN Marker UAT
+Baseline: TS05 Six Track Fixes.
+Changes: dedicated bundled Orbitron Black face for four physical fascia headings; native PAN track centre stripe removed and separate centre marker positioned above slot.
+No audio/DSP/controller or control geometry changes.
+Regression: 870 pass; 9 historical baseline fixture dependencies unavailable; 0 new failures.
+Changed: index.html, tests/unit/ts05-six-track-fixes.test.js.
+Added: visual/ts06-track-font-pan.css, tests/unit/ts06-track-font-pan.test.js, this checkpoint note.

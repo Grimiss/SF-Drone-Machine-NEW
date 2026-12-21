@@ -1,0 +1,3 @@
+Baseline: Drone_Machine_DM1649_UI_TRACK_01_Upper_Correction_UAT.zip
+Upper strips only: separate FX rack launch and bypass indicator, recessed slots, green motion text, wider/lower knob row, coloured PAN pointers. Upper legacy mode 1 migrates to mode 2; OFF remains 0. Lower tracks retain prior behavior. Tremolo only. No DSP algorithm changes.
+Unit tests: 1094 passed / 34 failed, same failure names as baseline. Adapted browser geometry and PAN tests passed. Full FX interaction test timed out; Windows audio, session persistence and live interaction require UAT. Screenshot uses inlined application assets and scripts with localStorage stub; not a Windows capture.

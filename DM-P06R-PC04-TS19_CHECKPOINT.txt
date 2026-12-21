@@ -1,0 +1,7 @@
+DM-P06R-PC04-TS19 — UFX-A-SCOPE RESTORATION UAT
+Source: TS18 Lower Cover Refinement UAT authoritative ZIP.
+Cause: in the compact three-scope layout, UFX-A-SCOPE inherited a 645px top offset on top of its third grid-row placement, pushing its rendered rectangle outside the 941px master machine. The UFX-A-SCOPE rename did not remove its HTML or audio engine.
+Correction: override the top offset to 75px only in the compact three-scope state; preserve all expanded states and existing flight/DSP behaviour.
+Files changed: index.html. Added visual/ts19-ufx-restore.css, visual/ts19-checkpoint.js, tests/unit/ts19-ufx-restoration.test.js, updates to TS17/TS18 title assertions for forward checkpoint compatibility, and this checkpoint file.
+Validation: 925 passed; 10 baseline/environment failures identical to TS18 (nine missing historical checkpoint fixture dependencies, one outdated TS07 title assertion). No new failures. TS17/TS18 title assertions updated to accept future TS19 checkpoint without altering their behavioural assertions.
+Browser: Chromium in-memory resource rendering with simulated localStorage; no JS errors. Three compact scopes visible at y≈80/354/628, all within 941px machine. UFX-A-SCOPE expands and collapses within the same scope column.

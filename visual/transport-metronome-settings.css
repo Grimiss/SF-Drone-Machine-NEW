@@ -1,0 +1,17 @@
+/* Transport settings window. Does not change machine or Expansion geometry. */
+.transportMetroDialog.hidden{display:none!important}
+.transportMetroDialog{position:fixed!important;inset:0!important;z-index:2147483000!important;display:flex!important;align-items:center!important;justify-content:center!important;isolation:isolate!important;font-family:Arial,sans-serif!important}
+.transportMetroBackdrop{position:absolute;inset:0;background:rgba(0,0,0,.72)}
+.transportMetroWindow{position:relative;box-sizing:border-box;width:min(680px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;background:#202628;border:1px solid #737e7f;box-shadow:0 18px 55px #000, inset 0 0 0 2px #11191a;color:#e8eded;padding:12px;outline:none}
+.transportMetroHeader{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #566061;padding:0 0 10px;margin:0 0 10px}
+.transportMetroHeader h2{font:700 15px Arial,sans-serif;letter-spacing:.4px;margin:0}
+.transportMetroClose{background:#333b3e;border:1px solid #727a7d;color:#f1f1f1;font:22px Arial,sans-serif;width:32px;height:30px;cursor:pointer}
+.transportMetroBody .transportMetroControls{position:relative!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;width:100%!important;height:auto!important;min-height:215px!important;max-height:none!important;margin:0!important;padding:10px!important;display:flex!important;flex-direction:column!important;overflow:visible!important;box-sizing:border-box!important;pointer-events:auto!important;transform:none!important}
+.transportMetroBody .transportMetroControls .expTempoRow{grid-template-columns:1.1fr .65fr 1fr!important;gap:7px!important}
+.transportMetroBody .transportMetroControls .expMetroBottom{grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:10px!important}
+.transportMetroBody .transportMetroControls .expBpmDisplay b{font-size:22px!important}
+.transportMetroBody .transportMetroControls button{min-height:38px!important;font:700 10px Arial,sans-serif!important}
+.transportMetroBody .transportMetroControls .expControlBlock>span,.transportMetroBody .transportMetroControls .expRangeLabel{font-size:10px!important}
+.transportMetroBody .transportMetroControls .expBpmDisplay span,.transportMetroBody .transportMetroControls .expBpmDisplay small{font-size:9px!important}
+.transportMetroBody .transportMetroControls .metVol{padding:10px!important}
+.transportMetroBody .transportMetroControls .expRangeLabel b{font-size:10px!important}

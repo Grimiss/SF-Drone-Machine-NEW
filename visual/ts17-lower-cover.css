@@ -1,0 +1,47 @@
+/* TS17 — Lower cover: scoped fascia cleanup. No global controls changed. */
+#app .machine .upper>.automatronPanel{grid-template-rows:22px 1fr!important;grid-template-columns:1fr 1fr!important;column-gap:8px!important;row-gap:2px!important;padding:6px 8px!important}
+#app .machine .upper>.automatronPanel>.automatronHead{grid-row:1!important;grid-column:1/-1!important}
+#app .machine .upper>.automatronPanel>.ts17AutoFrame{min-width:0!important;min-height:0!important;display:flex!important;flex-direction:column!important;gap:4px!important;padding:6px!important;background:transparent!important;border:1px solid #939a9b!important;border-radius:8px!important;overflow:hidden!important;box-sizing:border-box!important}
+#app .machine .upper>.automatronPanel>.ts17MixFrame{grid-row:2!important;grid-column:1!important}
+#app .machine .upper>.automatronPanel>.ts17FxFrame{grid-row:2!important;grid-column:2!important}
+#app .machine .ts17AutoFrame>.automationUnit{display:flex!important;flex-direction:column!important;gap:3px!important;padding:0!important;min-height:67px!important;flex:none!important;overflow:visible!important;background:transparent!important;border:0!important}
+#app .machine .ts17AutoFrame .bigAutoToggle{width:100%!important;min-height:23px!important;height:23px!important;flex:none!important}
+#app .machine .ts17AutoFrame .autoRates{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:2px!important;width:100%!important}
+#app .machine .ts17AutoFrame .autoRates button{width:100%!important;min-width:0!important;height:20px!important;min-height:20px!important}
+#app .machine .ts17StatusRow{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:8px;font-weight:700;color:#e5e6e6;height:15px;flex:none}
+#app .machine .ts17StatusScreen{flex:1;min-width:0;height:14px;display:flex;align-items:center;padding:0 5px;background:linear-gradient(#23090d,#16070a);border:1px solid #5c242c;border-radius:2px;box-shadow:inset 0 1px 3px #000}
+#app .machine .ts17StatusScreen>.autoStatus{font:9px monospace!important;color:#ee6a71!important;line-height:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 4px #d3344c55}
+#app .machine .ts17AutoFrame>.autoDetailMix,#app .machine .ts17AutoFrame>.autoDetailFx{display:flex!important;flex:1!important;min-height:0!important;width:100%!important;box-sizing:border-box!important;flex-direction:column!important;padding:3px!important;gap:3px!important;background:transparent!important;border:0!important}
+#app .machine .ts17AutoFrame .inlineAutoMatrix{grid-template-columns:6px repeat(5,minmax(0,1fr))!important;grid-template-rows:15px repeat(4,23px)!important;column-gap:1px!important;row-gap:1px!important;width:100%!important}
+#app .machine .ts17AutoFrame .inlineAutoMatrix strong{font-size:0!important}
+#app .machine .ts17AutoFrame .inlineAutoMatrix b{font-size:8px!important;white-space:nowrap}
+#app .machine .ts17AutoFrame .inlineAutoMatrix label{height:22px!important;touch-action:none}
+#app .machine .ts17AutoFrame .radialEligibility .radialRing{width:14px!important;height:14px!important;border:1px solid var(--elig-color,#e8eae8)!important;background:#101615!important;opacity:.4!important;box-shadow:inset 0 0 2px #000!important}
+#app .machine .ts17AutoFrame .radialEligibility input:checked+.radialRing{background:var(--elig-color,#e8eae8)!important;opacity:1!important;box-shadow:0 0 6px var(--elig-color,#e8eae8)!important}
+#app .machine .ts17AutoFrame .radialEligibility.ts17NoSend .radialRing{background:#3a3e3e!important;border-color:#6b7171!important;opacity:.3!important;box-shadow:none!important}
+#app .machine .ts17AutoFrame .inlineFxEligibility{gap:2px!important}
+#app .machine .ts17AutoFrame .inlineFxEligibility label{height:17px!important;min-height:17px!important;touch-action:none}
+#app .machine .ts17AutoFrame .inlineFxEligibility .radialRing{--elig-color:#cdd5d2}
+#app .machine .ts17MonitorHeading{font-size:7px;text-align:center;color:#c3d0ca;letter-spacing:.2px;margin-top:2px}
+#app .machine .ts17Monitor{border:1px solid #4b5554!important;background:#10191a!important;border-radius:3px!important;padding:3px!important;line-height:12px!important;gap:2px!important;min-height:28px!important;box-sizing:border-box!important}
+#app .machine .ts17Monitor span{font-size:8px!important;color:#bfc9c7!important}
+#app .machine .ts17AutoFrame .automatronStatus{background:#172022!important;border:1px solid #4b5656!important;padding:3px!important;border-radius:3px!important}
+#app .machine #brInternalBounce.ts17Bounce{position:absolute!important;left:270px!important;top:2px!important;width:133px!important;height:20px!important;min-height:20px!important;margin:0!important;padding:1px!important;font-size:9px!important;z-index:5!important}
+/* TAPE: redistribute the three existing sections without changing the hardware outline. */
+#app .machine .upper>.toneRow.tapeProcessing{grid-template-rows:23px 64px 67px 122px!important}
+#app .machine .upper>.toneRow .character{grid-template-rows:18px 55px 20px 25px!important;overflow:visible!important}
+#app .machine .upper>.toneRow .characterKnobs{padding-top:7px!important}
+#app .machine .upper>.toneRow .indicatorRow{transform:translateY(-4px)!important;justify-content:center!important}
+#app .machine .toneRow.tapeProcessing>.character>.ts16SpliceLaunch{position:relative!important;top:auto!important;right:auto!important;left:auto!important;bottom:auto!important;grid-row:4!important;width:100%!important;max-width:none!important;height:21px!important;min-height:21px!important;font-size:8px!important;margin:0!important}
+/* MACHINE CHARACTER: distinct AGE enable and cleaner spacing. */
+#app .machine .machineCharacterPanel>.ts16NoiseGate{top:28px!important;bottom:auto!important;left:8px!important;right:8px!important;min-height:25px!important;background:transparent!important;border:1px solid #9ca4a4!important;border-radius:6px!important}
+#app .machine .machineCharacterControls{margin-top:29px!important;grid-template-rows:103px 103px!important;gap:8px!important}
+#app .machine .machineCharacterControls>.knobControl:first-child{gap:3px!important}
+#app .machine #ts17AgeToggle{height:19px!important;min-height:19px!important;font-size:8px!important}
+#app .machine .machineCharacterControl .machineCharacterToggle{margin-bottom:8px!important}
+/* SCRUB: remove inset grey plate; keep controls and existing settings wiring. */
+#app .machine .upper>.scrubPanel{background:transparent!important}
+#app .machine .upper>.scrubPanel .scrubControls{padding-top:53px!important;gap:22px!important}
+#app .machine .upper>.scrubPanel .scrubSection{background:transparent!important;border:0!important;box-shadow:none!important}
+/* Lid switch stays in exactly the same location whether the lid is up or down. */
+#app .machine .cover-toggle,#app .machine:has(.control-cover.open) .cover-toggle{left:791px!important;top:648px!important}

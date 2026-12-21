@@ -1,0 +1,14 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const base=path.resolve(__dirname,'../..');
+const js=fs.readFileSync(path.join(base,'visual/ts35-new-assets-assembly.js'),'utf8');
+const html=fs.readFileSync(path.join(base,'index.html'),'utf8');
+const png=(name)=>{const b=fs.readFileSync(path.join(base,'visual/drone-cassette-assets',name));assert.equal(b.toString('hex',0,8),'89504e470d0a1a0a');return [b.readUInt32BE(16),b.readUInt32BE(20)]};
+test('all three supplied shells share one 1860×1176 canvas',()=>{for(const k of ['new','worn','degraded'])assert.deepEqual(png(`shell-${k}.png`),[1860,1176])});
+test('all ten supplied labels share one 1485×141 canvas',()=>{for(let i=0;i<10;i++)assert.deepEqual(png(`label-${String(i).padStart(2,'0')}.png`),[1485,141])});
+test('both original reels are 404×404',()=>{for(const s of ['left','right'])assert.deepEqual(png(`${s}-reel.png`),[404,404])});
+test('single SVG cassette parent owns all screen scaling',()=>{assert.match(js,/translate\(\$\{origin\.x\} \$\{origin\.y\}\) scale\(\$\{scale\}\)/);assert.match(js,/const scale=BAY\.width\/SOURCE\.width/);assert.doesNotMatch(js,/scaleX\(|scaleY\(/)});
+test('reels use one canonical aperture centre pair, irrespective of condition',()=>{assert.match(js,/left:Object\.freeze\(\{x:550\.77,y:531\.81\}\)/);assert.match(js,/right:Object\.freeze\(\{x:1311\.39,y:532\.87\}\)/);assert.match(js,/rotate\(\$\{angle\}\)/);assert.match(js,/x:-202,y:-202,width:404,height:404/)});
+test('label is centred within label bay in source pixel coordinates',()=>{assert.match(js,/SOURCE\.labelBay\.x-SOURCE\.labelSize\.width\/2/);assert.match(js,/SOURCE\.labelBay\.y-SOURCE\.labelSize\.height\/2/)});
+test('C00 uses NEW and condition cycles for C01–C09',()=>{assert.match(js,/id===0\?'new'/);assert.match(js,/\(id-1\)%3/);assert.match(js,/label-\$\{String\(id\)\.padStart\(2,'0'\)\}/)});
+test('old cassette mechanisms disabled while transport telemetry persists',()=>{assert.match(html,/ts35-new-assets-assembly\.js/);assert.doesNotMatch(html,/<script src="visual\/ts31-bay-mechanism\.js"/);assert.doesNotMatch(html,/<script src="visual\/ts34-continuous-loop\.js"/);assert.doesNotMatch(html,/<script src="visual\/ts33-continuous-loop\.js"/);assert.match(js,/\['leftReel','rightReel'\]/);assert.doesNotMatch(js,/setInterval|requestAnimationFrame/)});

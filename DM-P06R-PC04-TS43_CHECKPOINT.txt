@@ -1,0 +1,8 @@
+DM-P06R-PC04 TS43 — WINDOWS UAT CANDIDATE / NOT ACCEPTED
+Pivot is anchored to the roller centre in cassette-local coordinates.
+Erase head follows OFF/MASKED/ON, with dedicated user-supplied masked PNG.
+Erase head remains down for STOP, PLAY, PAUSE and ERASE OFF.
+Cassette background set #000000; physical hardware is retained.
+Double-click only opens/closes lid inspection; EJECT opens Tape Rack.
+Cassette original PNG, reel coordinates and label mapping unmodified.
+No moving magnetic tape implemented.

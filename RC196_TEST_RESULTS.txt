@@ -1,0 +1,85 @@
+RC195 baseline
+1..1183
+# tests 1183
+# suites 0
+# pass 1129
+# fail 54
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9940.675195
+
+RC196
+1..1189
+# tests 1189
+# suites 0
+# pass 1135
+# fail 54
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9586.755495
+
+Inherited failing test names (identical between builds):
+stage1 reconnects persistent insert rack after the reader meter without recording path changes
+AUX soften is independent, persistent and leaves insert gesture response unchanged
+AUX editor sends write authoritative upper and lower states independently, with matching audio and knob updates
+scope soften scales gesture excursion, not the manual baseline or global intensity
+MD02 factory starts Multi-Delay ON, spread and mix 100, without replacing explicit saved OFF
+RGBY satellites are visual observers driven by actual track meters and scope XY
+single Games input owner maps held Z/X and captures Space ahead of transport
+RC180ac keeps the established one-engine machine and mounts six lower peer panels
+prototype-derived integration retains single reader, existing splice and tape persistence
+syncTrack disables both controls based on transport lock, preserving pressed state
+input cannot mutate during REC or recording pause
+PCM writer, capture, transport, physical buffer, SOS formula remain byte-identical to RC180bb
+recording PCM writer and AudioWorklet unchanged
+transport audio and recorder functions remain separate from indicator
+live playback calls the explicit-context graph without rerouting source gain or rotation gate
+tests/unit/rc180bp-stage1-preparation.test.js
+tests/unit/rc180bp-stage2-buffer-context.test.js
+tests/unit/rc180bp-stage3-effective-speed.test.js
+tests/unit/rc180bp-stage4-erase-head.test.js
+tests/unit/rc180bp-stage5-splice.test.js
+tests/unit/rc180bq-polyloop-capture-stage2b.test.js
+new-only STOP awaits final PCM and ACK, then commits compatibility ring
+mixed STOP cuts off established PCM while new owner drains
+two new ACKs are independently required
+wrong and duplicate ACK cannot finish or reopen a recorder
+STOP before READY rejects subsequent PCM and still drains
+Stage 5: actual STOP publishes frozen sequential PCM with exact physical length
+Recorder and original pitch-preserving stretch modules are byte-identical to RC180bs
+source editor and recorder remain structurally separate, no fallback re-extension
+RC180u identity and baseline effect controls
+RC180x shifts existing bottom panel bank without changing individual panel dimensions
+RC194 mixer normalization cannot substitute a hardware source or other instrument
+RC194 legacy project migration moves mixer/FX/send/MIDI/internal tape source without altering source file or PCM
+RC194 old tape-only projects retain original tape tracks and do not invent hardware routes
+RC194 all supplied icon assets exist and the host references the track registry
+Stage 1: SAVE TAPE snapshot preserves four independent source/rotation records
+TS07 is loaded after TS06 without modifying display, audio or controls
+TS08: visual backgrounds and centred square grids
+TS15 UFX-A-SCOPE bezel has linked INF and non-zero SPEED
+TS17 assets and version are included
+TS18 version and ordered scoped assets
+TS19: version and page title identify the same checkpoint
+TS20 checkpoint version and stylesheet loaded last
+TS21: UFX-A-SCOPE supplied UFO is drawn at existing engine.xy coordinates
+TS22: SEL cycles existing input modes with existing recording lock and persistence
+physical rack has a visible accessible close button wired to close the bay
+double-clicking cassette lid toggles rack through same openRack pathway
+eject button has eject symbol and existing close state
+TS31 exactly one active mechanism and no TS30 mechanism script
+TS33 script installed after shared TS31 mechanism
+TS34 is loaded after unified bay mechanism, TS33 prevented from duplicating tape
+TS50 actual head artwork rises to fixed tape line, existing transport remains authoritative
+tape and lid FX LAB knobs exclusively send AUX3 independently
+the real tape path stays dry with post-level/pan AUX3, the lid mixer has independent stereo test generators
+
+Isolated browser check:
+errors []
+initial MONO 1 · MONO 2 · MONO 3 · MONO 4 · STEREO 1+2 · STEREO 3+4
+custom MONO 1 · MONO 2 · MONO 3 · MONO 4 · STEREO 1+2 · STEREO 3+4 · STEREO 1+4
+saved {'version': 1, 'audioDevice': '', 'midiDevice': '*', 'profiles': {'': {'count': 4, 'pairs': [[1, 2], [3, 4], [1, 4]]}}}
+host choices ['M1', 'M2', 'M3', 'M4', 'S12', 'S34', 'S14']
+errors []

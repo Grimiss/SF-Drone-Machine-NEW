@@ -1,0 +1,1174 @@
+{
+  "track-o-view": {
+    "buttons": [
+      {
+        "text": "REV",
+        "id": null,
+        "class": [
+          "laneRev"
+        ]
+      },
+      {
+        "text": "\u00bd SPEED",
+        "id": null,
+        "class": [
+          "laneHalf"
+        ]
+      },
+      {
+        "text": "EDIT",
+        "id": null,
+        "class": [
+          "laneEdit"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "ALL",
+        "id": null,
+        "class": [
+          "rotationPreset"
+        ]
+      },
+      {
+        "text": "RND",
+        "id": null,
+        "class": [
+          "rotationPreset"
+        ]
+      },
+      {
+        "text": "REV",
+        "id": null,
+        "class": [
+          "laneRev"
+        ]
+      },
+      {
+        "text": "\u00bd SPEED",
+        "id": null,
+        "class": [
+          "laneHalf"
+        ]
+      },
+      {
+        "text": "EDIT",
+        "id": null,
+        "class": [
+          "laneEdit"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "ALL",
+        "id": null,
+        "class": [
+          "rotationPreset"
+        ]
+      },
+      {
+        "text": "RND",
+        "id": null,
+        "class": [
+          "rotationPreset"
+        ]
+      },
+      {
+        "text": "REV",
+        "id": null,
+        "class": [
+          "laneRev"
+        ]
+      },
+      {
+        "text": "\u00bd SPEED",
+        "id": null,
+        "class": [
+          "laneHalf"
+        ]
+      },
+      {
+        "text": "EDIT",
+        "id": null,
+        "class": [
+          "laneEdit"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "ALL",
+        "id": null,
+        "class": [
+          "rotationPreset"
+        ]
+      },
+      {
+        "text": "RND",
+        "id": null,
+        "class": [
+          "rotationPreset"
+        ]
+      },
+      {
+        "text": "REV",
+        "id": null,
+        "class": [
+          "laneRev"
+        ]
+      },
+      {
+        "text": "\u00bd SPEED",
+        "id": null,
+        "class": [
+          "laneHalf"
+        ]
+      },
+      {
+        "text": "EDIT",
+        "id": null,
+        "class": [
+          "laneEdit"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "rotationCell"
+        ]
+      },
+      {
+        "text": "ALL",
+        "id": null,
+        "class": [
+          "rotationPreset"
+        ]
+      },
+      {
+        "text": "RND",
+        "id": null,
+        "class": [
+          "rotationPreset"
+        ]
+      },
+      {
+        "text": "DONE / RETURN",
+        "id": "tosEditorDone",
+        "class": null
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "editorSourceHandle",
+          "editorLoopStart"
+        ]
+      },
+      {
+        "text": "",
+        "id": null,
+        "class": [
+          "editorSourceHandle",
+          "editorLoopEnd"
+        ]
+      }
+    ],
+    "inputs": [],
+    "canvases": 5
+  },
+  "tape": {
+    "buttons": [],
+    "inputs": [],
+    "canvases": 0
+  },
+  "transport": {
+    "buttons": [
+      {
+        "text": "PLAY",
+        "id": "play",
+        "class": null
+      },
+      {
+        "text": "PAUSE",
+        "id": "pause",
+        "class": null
+      },
+      {
+        "text": "STOP",
+        "id": "stop",
+        "class": null
+      },
+      {
+        "text": "REC",
+        "id": "record",
+        "class": [
+          "rec"
+        ]
+      },
+      {
+        "text": "REW",
+        "id": "rew",
+        "class": null
+      },
+      {
+        "text": "FFWD",
+        "id": "ff",
+        "class": null
+      },
+      {
+        "text": "COUNT-IN OFF",
+        "id": "mainCountIn",
+        "class": [
+          "toggle"
+        ]
+      },
+      {
+        "text": "METRONOME OFF",
+        "id": "mainMetronome",
+        "class": [
+          "toggle"
+        ]
+      },
+      {
+        "text": "FOCUS",
+        "id": null,
+        "class": [
+          "frsBtn",
+          "active"
+        ]
+      },
+      {
+        "text": "RELAX",
+        "id": null,
+        "class": [
+          "frsBtn"
+        ]
+      },
+      {
+        "text": "SLEEP",
+        "id": null,
+        "class": [
+          "frsBtn"
+        ]
+      }
+    ],
+    "inputs": [
+      {
+        "id": "speedOverride",
+        "class": null,
+        "type": "range"
+      }
+    ],
+    "canvases": 0
+  },
+  "scrub-master": {
+    "buttons": [
+      {
+        "text": "MUTE",
+        "id": "masterMute",
+        "class": [
+          "toggle",
+          "masterMuteCompact"
+        ]
+      }
+    ],
+    "inputs": [
+      {
+        "id": "masterVolumeFader",
+        "class": [
+          "fader",
+          "masterVolumeFader"
+        ],
+        "type": "range"
+      }
+    ],
+    "canvases": 0
+  },
+  "tape-processing": {
+    "buttons": [
+      {
+        "text": "ON",
+        "id": null,
+        "class": [
+          "toggle",
+          "sectionToggle",
+          "tapeTypeToggle",
+          "active"
+        ]
+      },
+      {
+        "text": "NORMAL",
+        "id": null,
+        "class": [
+          "tapeType",
+          "active"
+        ]
+      },
+      {
+        "text": "CHROME",
+        "id": null,
+        "class": [
+          "tapeType"
+        ]
+      },
+      {
+        "text": "METAL",
+        "id": null,
+        "class": [
+          "tapeType"
+        ]
+      },
+      {
+        "text": "ON",
+        "id": null,
+        "class": [
+          "toggle",
+          "sectionToggle",
+          "active"
+        ]
+      },
+      {
+        "text": "ON",
+        "id": null,
+        "class": [
+          "toggle",
+          "sectionToggle",
+          "active"
+        ]
+      },
+      {
+        "text": "NEW",
+        "id": null,
+        "class": [
+          "choice",
+          "active"
+        ]
+      },
+      {
+        "text": "WORN",
+        "id": null,
+        "class": [
+          "choice"
+        ]
+      },
+      {
+        "text": "DEGRADED",
+        "id": null,
+        "class": [
+          "choice"
+        ]
+      }
+    ],
+    "inputs": [],
+    "canvases": 0
+  },
+  "global-effects-automatron": {
+    "buttons": [
+      {
+        "text": "ON",
+        "id": null,
+        "class": [
+          "toggle",
+          "sectionToggle",
+          "active"
+        ]
+      },
+      {
+        "text": "TREM ON",
+        "id": null,
+        "class": [
+          "toggle",
+          "fxToggle",
+          "active"
+        ]
+      },
+      {
+        "text": "DELAY ON",
+        "id": null,
+        "class": [
+          "toggle",
+          "fxToggle",
+          "active"
+        ]
+      },
+      {
+        "text": "REVERB ON",
+        "id": null,
+        "class": [
+          "toggle",
+          "fxToggle",
+          "active"
+        ]
+      },
+      {
+        "text": "PHASER ON",
+        "id": null,
+        "class": [
+          "toggle",
+          "fxToggle",
+          "active"
+        ]
+      },
+      {
+        "text": "WIDTH ON",
+        "id": null,
+        "class": [
+          "toggle",
+          "fxToggle",
+          "active"
+        ]
+      },
+      {
+        "text": "AUTO MIX OFF",
+        "id": "autoMixOn",
+        "class": [
+          "toggle",
+          "bigAutoToggle"
+        ]
+      },
+      {
+        "text": "LOW",
+        "id": null,
+        "class": [
+          "autoMixRate"
+        ]
+      },
+      {
+        "text": "MED",
+        "id": null,
+        "class": [
+          "autoMixRate"
+        ]
+      },
+      {
+        "text": "HIGH",
+        "id": null,
+        "class": [
+          "autoMixRate"
+        ]
+      },
+      {
+        "text": "CHANNEL AUTO",
+        "id": "channelAuto",
+        "class": [
+          "toggle",
+          "hidden"
+        ]
+      },
+      {
+        "text": "AUTO FX OFF",
+        "id": "autoFxOn",
+        "class": [
+          "toggle",
+          "bigAutoToggle"
+        ]
+      },
+      {
+        "text": "LOW",
+        "id": null,
+        "class": [
+          "autoFxRate"
+        ]
+      },
+      {
+        "text": "MED",
+        "id": null,
+        "class": [
+          "autoFxRate"
+        ]
+      },
+      {
+        "text": "HIGH",
+        "id": null,
+        "class": [
+          "autoFxRate"
+        ]
+      },
+      {
+        "text": "AUTOMATRON SETTINGS",
+        "id": "automatronSettingsBtn",
+        "class": [
+          "automatronSettingsBtn"
+        ]
+      }
+    ],
+    "inputs": [
+      {
+        "id": null,
+        "class": [
+          "fxFader"
+        ],
+        "type": "range"
+      },
+      {
+        "id": null,
+        "class": [
+          "fxFader"
+        ],
+        "type": "range"
+      },
+      {
+        "id": null,
+        "class": [
+          "fxFader"
+        ],
+        "type": "range"
+      },
+      {
+        "id": null,
+        "class": [
+          "fxFader"
+        ],
+        "type": "range"
+      },
+      {
+        "id": null,
+        "class": [
+          "fxFader"
+        ],
+        "type": "range"
+      },
+      {
+        "id": "globalFxIntensity",
+        "class": null,
+        "type": "range"
+      },
+      {
+        "id": "globalFxSpeed",
+        "class": null,
+        "type": "range"
+      }
+    ],
+    "canvases": 0
+  },
+  "right-column": {
+    "buttons": [
+      {
+        "text": "OPEN CONTROLS",
+        "id": null,
+        "class": [
+          "scopeControlToggle"
+        ]
+      },
+      {
+        "text": "FILTER ON",
+        "id": null,
+        "class": [
+          "toggle",
+          "active"
+        ]
+      },
+      {
+        "text": "LINK",
+        "id": null,
+        "class": [
+          "toggle"
+        ]
+      },
+      {
+        "text": "INVERT",
+        "id": null,
+        "class": [
+          "toggle"
+        ]
+      },
+      {
+        "text": "SCAN",
+        "id": null,
+        "class": null
+      },
+      {
+        "text": "VECTOR",
+        "id": null,
+        "class": null
+      },
+      {
+        "text": "CLIP",
+        "id": null,
+        "class": null
+      },
+      {
+        "text": "SWEEP",
+        "id": null,
+        "class": [
+          "active"
+        ]
+      },
+      {
+        "text": "OPEN CONTROLS",
+        "id": null,
+        "class": [
+          "scopeControlToggle"
+        ]
+      },
+      {
+        "text": "NEW",
+        "id": null,
+        "class": [
+          "active"
+        ]
+      },
+      {
+        "text": "OLD",
+        "id": null,
+        "class": null
+      },
+      {
+        "text": "DEGRADED",
+        "id": null,
+        "class": null
+      },
+      {
+        "text": "REC",
+        "id": null,
+        "class": [
+          "deloHeadRec"
+        ]
+      },
+      {
+        "text": "PLAY",
+        "id": null,
+        "class": [
+          "deloHeadPlay"
+        ]
+      },
+      {
+        "text": "CLEAR",
+        "id": null,
+        "class": [
+          "deloHeadClear"
+        ]
+      },
+      {
+        "text": "REC",
+        "id": null,
+        "class": [
+          "deloDotRec"
+        ]
+      },
+      {
+        "text": "PLAY",
+        "id": null,
+        "class": [
+          "deloDotPlay"
+        ]
+      },
+      {
+        "text": "CLEAR",
+        "id": null,
+        "class": [
+          "deloDotClear"
+        ]
+      },
+      {
+        "text": "INF",
+        "id": null,
+        "class": [
+          "toggle",
+          "deloInf"
+        ]
+      },
+      {
+        "text": "SHOW CONTROLS",
+        "id": null,
+        "class": [
+          "scopeControlToggle"
+        ]
+      },
+      {
+        "text": "ON",
+        "id": null,
+        "class": [
+          "toggle",
+          "active"
+        ]
+      },
+      {
+        "text": "LOOP",
+        "id": null,
+        "class": [
+          "toggle"
+        ]
+      },
+      {
+        "text": "CLEAR",
+        "id": null,
+        "class": null
+      }
+    ],
+    "inputs": [
+      {
+        "id": null,
+        "class": null,
+        "type": "range"
+      },
+      {
+        "id": null,
+        "class": null,
+        "type": "range"
+      },
+      {
+        "id": null,
+        "class": null,
+        "type": "range"
+      },
+      {
+        "id": null,
+        "class": null,
+        "type": "range"
+      },
+      {
+        "id": null,
+        "class": null,
+        "type": "range"
+      },
+      {
+        "id": null,
+        "class": null,
+        "type": "range"
+      },
+      {
+        "id": null,
+        "class": null,
+        "type": "range"
+      },
+      {
+        "id": null,
+        "class": null,
+        "type": "range"
+      },
+      {
+        "id": null,
+        "class": null,
+        "type": "range"
+      },
+      {
+        "id": null,
+        "class": null,
+        "type": "range"
+      },
+      {
+        "id": null,
+        "class": null,
+        "type": "range"
+      },
+      {
+        "id": null,
+        "class": null,
+        "type": "range"
+      },
+      {
+        "id": null,
+        "class": null,
+        "type": "range"
+      },
+      {
+        "id": null,
+        "class": null,
+        "type": "range"
+      }
+    ],
+    "canvases": 3
+  },
+  "sidebar": {
+    "buttons": [
+      {
+        "text": "4-TRACK",
+        "id": "fourTrackBtn",
+        "class": [
+          "active"
+        ]
+      },
+      {
+        "text": "EXPANSION [E]",
+        "id": "expansionBtn",
+        "class": null
+      },
+      {
+        "text": "GAMES",
+        "id": "gamesBtn",
+        "class": null
+      },
+      {
+        "text": "CUTTING ROOM",
+        "id": "cuttingBtn",
+        "class": null
+      },
+      {
+        "text": "BOUNCE FX TO TAPE",
+        "id": "bounce",
+        "class": null
+      },
+      {
+        "text": "LOAD TAPE",
+        "id": "loadTape",
+        "class": null
+      },
+      {
+        "text": "SAVE TAPE",
+        "id": "saveTape",
+        "class": null
+      },
+      {
+        "text": "SESSION",
+        "id": null,
+        "class": null
+      },
+      {
+        "text": "SETTINGS",
+        "id": null,
+        "class": null
+      },
+      {
+        "text": "EXPORT",
+        "id": null,
+        "class": null
+      }
+    ],
+    "inputs": [],
+    "canvases": 0
+  },
+  "track-mixer-generated": {
+    "source": "fourtrack-wireframe.js one original .track per channel",
+    "controls": [
+      "AUX1 OSC",
+      "AUX2 DELO",
+      "INPUT",
+      "ARM",
+      "SOS",
+      "MUTE",
+      "SOLO",
+      "PAN",
+      "LEVEL",
+      "channel LED meter",
+      "track label",
+      "recording status"
+    ]
+  }
+}

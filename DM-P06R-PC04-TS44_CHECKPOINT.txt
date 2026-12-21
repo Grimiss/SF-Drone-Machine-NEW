@@ -1,0 +1,7 @@
+DM-P06R-PC04 — TS44 ERASE HEAD TRANSPORT LATCH — WINDOWS UAT — NOT ACCEPTED
+Fix: do not tie erase-head position to ephemeral recording status text or unused machine data-transport.
+Read the actual transport-engine mechanismRecording / mechanismMoving / mechanismPaused classes on tapeSvg.
+When RECORDING begins, latch erase-head engagement until STOP (moving/paused/recording all cease).
+Preserve ERASE HEAD OFF selection: OFF always remains retracted.
+Masked and normal head assets share identical geometry; no change to cassette, lid, sound or rack.
+Verify in Windows: record message disappears but head remains engaged; STOP retracts smoothly.

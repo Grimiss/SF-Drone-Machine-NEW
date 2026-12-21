@@ -1,0 +1,37 @@
+TS54 GEOMETRY AUDIT — SOURCE-COORDINATE PIXELS (1860 x 1176)
+STATUS: DIAGNOSTIC ONLY, WINDOWS UAT NOT ACCEPTED
+
+MAIN REELS — 100% UNCHANGED:
+LEFT centre before/after: (550.77, 531.81) / (550.77, 531.81), artwork radius 202 px (404 px asset/2), contact path radius 195 -> 211 px.
+RIGHT centre before/after: (1311.39, 532.87) / (1311.39, 532.87), artwork radius 202 px, contact path radius 195 -> 211 px.
+Main parent scale: 261/1860 = 0.140322581; unchanged.
+Main reel image size: 404 x 404; unchanged. Rotation transform unchanged.
+Upper entry/exit contacts on R=211 tape centreline:
+LEFT top entry: (550.770, 320.810); side exit: (353.298, 457.473).
+RIGHT top exit: (1311.390, 321.870); side entry: (1508.950, 458.767).
+Effective contact radius 211 = artwork outer radius 202 + half of 18 px tape width (9).
+
+LOWER TAPE — FULLY UNCHANGED:
+GUIDE PATH L centre (220,1050), radius 84; GUIDE PATH R centre (1641,1050), radius 84.
+Horizontal tape centreline Y = 1134; tape width 18, inner/top edge Y=1125.
+Lower tangent path LEFT side entry: (141.386, 1020.406); bottom exit: (220,1134).
+Lower tangent path RIGHT bottom entry: (1641,1134); side exit: (1719.649, 1020.499).
+
+MOVABLE LOWER ROLLER ASSETS — repositioned, unchanged 149x151:
+LEFT original centre (221.5,1033.5); corrected centre (220,1050).
+RIGHT original centre (1641.5,1033.5); corrected centre (1641,1050).
+Effective roller contact radius 74.5; at lower contact Y=1124.5, within 0.5 px of the tape's near edge Y=1125.
+The roller centres now match the EXISTING path arc centres; path/arc radii remain unchanged.
+The old centres were 16.5 px too high, and each was horizontally displaced 1.5 or 0.5 px.
+
+FIXED CAPSTAN (UNTOUCHED):
+Capstan image x=1343 y=1068 size=80x80; centre=(1383,1108).
+
+Debug overlay (visible for UAT): CYAN=main reel centres and effective path circles;
+YELLOW=contact/tangent points; RED=old roller centres; GOLD=new roller centres;
+GREEN=locked lower path and its guide arc circles; PINK=locked capstan centre.
+
+LIMITATIONS:
+The production layer order remains the same as TS53, so the reel artwork can still occlude the path depending on opacity; geometry and layer visibility need Windows inspection.
+The fixed lower arc has radius 84 while actual roller contact radius is 74.5; the 9.5 px difference is the tape's outer surface plus 0.5 px tolerance.
+No dynamic browser/Windows proof of real-time contact or overlay alignment has been performed.

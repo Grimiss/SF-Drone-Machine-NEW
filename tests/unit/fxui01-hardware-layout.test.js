@@ -1,0 +1,12 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root=path.join(__dirname,'../..');
+const ui=fs.readFileSync(path.join(root,'fxlab-phase1-ui.js'),'utf8');
+const tape=fs.readFileSync(path.join(root,'fxlab-tap-editor.js'),'utf8');
+const css=fs.readFileSync(path.join(root,'fxlab-hardware-ui.css'),'utf8');
+const index=fs.readFileSync(path.join(root,'index.html'),'utf8');
+test('hardware stylesheet is isolated to FX Lab and loaded',()=>{assert.match(index,/fxlab-hardware-ui\.css/);assert.match(css,/\.sfFxLabEditor/);assert.doesNotMatch(css,/#droneMachine/);});
+test('all modules visually segregate interactive, manual and MIX controls',()=>{for(const sel of ['sfFxInteractiveParams','sfFxManualArea','sfFxBottomMix'])assert.match(ui,new RegExp(sel));assert.match(ui,/currentGroup=mix/);assert.match(css,/margin-top:auto/);});
+test('existing six-ball physics gains only RESET and common speed label',()=>{assert.match(tape,/sfTapReset/);assert.match(tape,/EVOLUTION SPEED/);assert.match(tape,/api\.driveDelay\?\./);assert.match(tape,/api\.saveMotion\?\./);});
+test('new Reverb UI hides AUDIO FREEZE and clears existing active audio freeze on open',()=>{assert.match(ui,/key==='FREEZE'\)\{return;/);assert.match(ui,/current\.effects\.REVERB\.parameters\.FREEZE=0/);});
+test('routing and audio control handlers are preserved',()=>{for(const s of ['d.routing[name][j]=!d.routing[name][j]','next.returns[name]=Number(ret.value)','next.effects[name].parameters[key]=Number(range.value)','next.outputLevelDb=value'])assert.ok(ui.includes(s),s);});

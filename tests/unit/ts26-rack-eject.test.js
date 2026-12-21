@@ -1,0 +1,10 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'../..');
+const js=fs.readFileSync(path.join(root,'visual/ts23-tape-rack.js'),'utf8');
+const css=fs.readFileSync(path.join(root,'visual/ts26-rack-correction.css'),'utf8');
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+test('TS26 CSS loaded after TS24 physical rack',()=>{assert.ok(html.indexOf('ts26-rack-correction.css')>html.indexOf('ts24-physical-tape-rack.css'))});
+test('rack matches bay width rather than previous 450px',()=>{assert.match(css,/width:324px!important/);assert.match(css,/height:486px!important/)});
+test('high specificity clears global button background that occluded tapes',()=>{assert.match(css,/#app #droneMachine\.machine \.ts23TapeRack \.ts23RackSlots button\.ts23Spine/);assert.match(css,/background:transparent!important;background-image:none!important/)});
+test('double-clicking cassette lid toggles rack through same openRack pathway',()=>{assert.match(js,/lid\.addEventListener\('dblclick'/);assert.match(js,/openRack\(!machine\.classList\.contains\('ts23RackOpen'\)\)/)});
+test('eject button has eject symbol and existing close state',()=>{assert.match(js,/ts26EjectGlyph/);assert.match(js,/CLOSE BAY/)});

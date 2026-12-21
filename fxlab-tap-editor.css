@@ -1,0 +1,30 @@
+/* v1.3b square six-ball physics instrument; single FX Lab window. */
+.sfFxLabEditor{max-height:95vh!important;overflow:auto!important;}
+.sfFxLabEffectList{align-items:stretch!important;grid-auto-rows:minmax(0,auto)!important;}
+.sfFxLabEffectList .sfFxModule{display:flex!important;flex-direction:column!important;min-height:405px!important;}
+.sfFxLabEffectList .sfFxModule .sfFxParams{margin-top:10px!important;}
+.sfTapInline{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:0;width:100%;color:#e3d5b8;font:9px Arial,sans-serif;}
+.sfTapInline *{box-sizing:border-box;}
+.sfTapHelp{text-align:center;letter-spacing:.1px;font:700 8px Arial,sans-serif;color:#cda568;}
+.sfTapPlane{width:min(100%,226px);aspect-ratio:1/1;flex:none;align-self:center;position:relative;overflow:hidden;touch-action:none;border:2px solid #6d775c;border-radius:5px;background-color:#121e19;background-image:linear-gradient(#50645029 1px,transparent 1px),linear-gradient(90deg,#50645029 1px,transparent 1px),radial-gradient(ellipse at 50% 50%,#22342b,#101713);background-size:20% 20%,20% 20%,100% 100%;box-shadow:inset 0 0 20px #000c,0 0 5px #65794a44;}
+.sfTapTrails{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.sfTapBall{position:absolute;z-index:2;transform:translate(-50%,-50%);width:23px;height:23px;padding:0!important;min-height:23px!important;border:2px solid var(--tap-color)!important;border-radius:50%!important;background:#202923!important;color:#fff0cc!important;box-shadow:0 0 8px var(--tap-color);font:700 10px Arial,sans-serif!important;cursor:grab;touch-action:none;user-select:none;}
+.sfTapBall:active{cursor:grabbing;outline:2px solid white;outline-offset:1px;}
+.sfTapMotion{display:flex;gap:6px;align-items:center;justify-content:space-between;}
+.sfTapMotion button{font:700 9px Arial,sans-serif;border:1px solid #947c53;background:#242921;color:#d6b878;border-radius:3px;min-height:20px;cursor:pointer;padding:2px 8px;}
+.sfTapFreeze.frozen{background:#70511d;color:#ffe09e;box-shadow:0 0 6px #dcb67477;}
+.sfTapMode{color:#9bc0aa;font:700 8px Arial,sans-serif;letter-spacing:1px;}
+.sfTapSpeed{display:grid;grid-template-columns:67px minmax(0,1fr) 34px;gap:5px;align-items:center;color:#e1c18c;font:700 8px Arial,sans-serif;}
+.sfTapSpeed input{width:100%;min-width:0;accent-color:#cba15d;cursor:pointer;}.sfTapSpeed output{text-align:right;color:#e1d3b6;font-variant-numeric:tabular-nums;}
+.sfFxLabBody .sfFxLeds{height:795px!important;}.sfFxLabBody .sfFxOutputLevel{height:795px!important;}
+@media(max-width:920px){.sfFxLabEditor{width:min(1240px,99vw)!important}.sfFxLabEffectList{gap:7px!important;padding:8px!important}.sfFxLabEffectList .sfFxModule{padding:8px!important}.sfTapPlane{width:min(100%,200px)}}
+
+/* Comet trails: thick, luminous leading stroke with a softly faded tail. */
+/* Comet halo/core are drawn in one transparent canvas; no CSS blur/filter passes. */
+
+/* MD-01 only: shared 3-column slider layout; no global FX Lab changes. */
+.sfTapInline .sfTapMotion{justify-content:center;gap:12px;}
+.sfTapInline .sfTapSpeed,.sfFxModule[data-effect="MULTI-DELAY"] .sfMD01Params label{display:grid!important;grid-template-columns:78px minmax(0,1fr) 38px!important;align-items:center;column-gap:5px;margin:0;width:100%;font:700 9px Arial,sans-serif;}
+.sfTapInline .sfTapSpeed input,.sfFxModule[data-effect="MULTI-DELAY"] .sfMD01Params input[type="range"]{box-sizing:border-box;width:100%!important;min-width:0;margin:0;accent-color:#cba15d;}
+.sfTapInline .sfTapSpeed output,.sfFxModule[data-effect="MULTI-DELAY"] .sfMD01Params output{text-align:right;font-variant-numeric:tabular-nums;}
+.sfFxModule[data-effect="MULTI-DELAY"] .sfMD01Params{margin-top:7px!important;gap:7px;}

@@ -1,0 +1,82 @@
+/* RC191: hardware panel reorganisation. Existing controls retain their IDs. */
+html.fit-screen.reference-geometry.control-refinement main :is(.oscillators,.mixer,.filter-panel,.filter-envelope,.amp-envelope,.eq-panel,.delay-panel,.reverb-panel,.amp-panel)>h2{width:100%!important;padding-left:6px!important;border-radius:4px 4px 0 0!important}
+html.fit-screen.reference-geometry.control-refinement main .oscillators>.inner{grid-template-rows:88px minmax(0,1fr)!important;gap:4px!important}
+html.fit-screen.reference-geometry.control-refinement main .oscillators .osc-row{grid-template-rows:10px minmax(0,1fr) 24px!important}
+html.fit-screen.reference-geometry.control-refinement main .osc-controls>.wave-buttons button{width:20px!important;height:14px!important;min-height:14px!important}
+html.fit-screen.reference-geometry.control-refinement main .osc-controls>.wave-buttons svg{width:16px!important;height:12px!important}
+html.fit-screen.reference-geometry.control-refinement main .hybrid-osc3{grid-template-rows:10px 24px minmax(0,1fr) 24px!important}
+html.fit-screen.reference-geometry.control-refinement main .hybrid-osc3 #wave3,html.fit-screen.reference-geometry.control-refinement main #pan,html.fit-screen.reference-geometry.control-refinement main .mixer input[hidden]{display:none!important}
+html.fit-screen.reference-geometry.control-refinement main .wt-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+html.fit-screen.reference-geometry.control-refinement main .wt-buttons button{font-size:5.7px!important;min-height:10px!important;height:11px!important;padding:0!important;line-height:10px!important}
+html.fit-screen.reference-geometry.control-refinement main .mixer>.inner{display:grid!important;grid-template-rows:minmax(0,1fr) 17px 17px!important;gap:3px!important;padding:1px 5px!important}
+html.fit-screen.reference-geometry.control-refinement main .mixer .faders{height:100%!important;padding:0!important;align-items:stretch!important}
+html.fit-screen.reference-geometry.control-refinement main .mixer .fader{height:100%!important;width:44px!important;position:relative!important}
+html.fit-screen.reference-geometry.control-refinement main .mixer .fader-well{left:19px!important;top:3px!important;height:calc(100% - 18px)!important}
+html.fit-screen.reference-geometry.control-refinement main .mixer .fader input{height:calc(100% - 14px)!important;width:44px!important;left:0!important}
+html.fit-screen.reference-geometry.control-refinement main .mixer .fader label{position:absolute!important;bottom:0!important;left:0!important;width:100%!important;text-align:center!important}
+html.fit-screen.reference-geometry.control-refinement main .mixer .fader .val{display:none!important}
+html.fit-screen.reference-geometry.control-refinement main .source-switches{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+html.fit-screen.reference-geometry.control-refinement main .source-switches button,html.fit-screen.reference-geometry.control-refinement main #sourceToggle{height:16px!important;min-height:16px!important;font-size:7px!important}
+html.fit-screen.reference-geometry.control-refinement main :is(.lfo-one,.lfo-two) .scope{height:30px!important;min-height:0!important}
+html.fit-screen.reference-geometry.control-refinement main .filter-panel .filter-layout{grid-template-columns:34px 49px 35px 30px 30px minmax(0,1fr)!important;gap:3px!important}
+html.fit-screen.reference-geometry.control-refinement main .filter-panel #filter-scope{left:190px!important;top:1px!important;width:calc(100% - 192px)!important;height:calc(100% - 3px)!important}
+html.fit-screen.reference-geometry.control-refinement main :is(.filter-envelope,.amp-envelope)>.inner{display:grid!important;grid-template-columns:190px minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:4px!important}
+html.fit-screen.reference-geometry.control-refinement main :is(.filter-envelope,.amp-envelope)>.inner>.envelope-scope{left:194px!important;top:-15px!important;width:calc(100% - 196px)!important;height:calc(100% + 15px)!important}
+html.fit-screen.reference-geometry.control-refinement main :is(.filter-envelope,.amp-envelope)>h2{width:194px!important}
+html.fit-screen.reference-geometry.control-refinement main :is(.filter-envelope,.amp-envelope) .knob .dial{width:23px!important;height:24px!important}
+html.fit-screen.reference-geometry.control-refinement main :is(.filter-envelope,.amp-envelope) .knob>label{margin-top:0!important;font-size:5.5px!important}
+html.fit-screen.reference-geometry.control-refinement main :is(.filter-envelope,.amp-envelope) .env-knobs{grid-column:1!important;grid-row:1!important;align-items:center!important;margin:0!important;padding:0!important}
+html.fit-screen.reference-geometry.control-refinement main .eq-panel>.inner{display:flex!important;flex-direction:column!important;gap:3px!important}
+html.fit-screen.reference-geometry.control-refinement main .eq-panel #eq-scope{height:48px!important;min-height:48px!important}
+html.fit-screen.reference-geometry.control-refinement main .eq-panel .eq-control-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:18px 34px!important;gap:2px!important;height:54px!important;flex:0 0 54px!important}
+html.fit-screen.reference-geometry.control-refinement main .eq-panel .eq-frequency{width:auto!important;grid-row:1!important;grid-column:1!important}
+html.fit-screen.reference-geometry.control-refinement main .eq-panel .eq-frequency:last-child{grid-column:3!important}
+html.fit-screen.reference-geometry.control-refinement main .eq-panel .knob{grid-row:2!important}
+html.fit-screen.reference-geometry.control-refinement main .delay-panel>.inner{display:grid!important;grid-template-rows:14px 14px 14px 1fr 1fr!important;gap:1px!important;height:calc(100% - 18px)!important;padding:1px!important}
+html.fit-screen.reference-geometry.control-refinement main .delay-panel>.inner>.on-switch,html.fit-screen.reference-geometry.control-refinement main .delay-panel>.inner>.button-select,html.fit-screen.reference-geometry.control-refinement main .delay-panel .delay-sync,html.fit-screen.reference-geometry.control-refinement main .delay-panel .knob-row,html.fit-screen.reference-geometry.control-refinement main .reverb-panel .reverb-types{position:relative!important;left:auto!important;right:auto!important;top:auto!important;width:100%!important;margin:0!important;height:auto!important;min-height:0!important}
+html.fit-screen.reference-geometry.control-refinement main .delay-panel>.inner>.on-switch{grid-row:1!important}
+html.fit-screen.reference-geometry.control-refinement main .delay-panel>.inner>.button-select{grid-row:2!important}
+html.fit-screen.reference-geometry.control-refinement main .delay-panel .delay-sync{grid-row:3!important}
+html.fit-screen.reference-geometry.control-refinement main .delay-panel .knob-row{grid-row:4!important}
+html.fit-screen.reference-geometry.control-refinement main .delay-panel .knob-row:last-child{grid-row:5!important}
+html.fit-screen.reference-geometry.control-refinement main .delay-panel .knob .dial{width:23px!important;height:24px!important}
+html.fit-screen.reference-geometry.control-refinement main .delay-panel .knob>label{margin-top:0!important}
+html.fit-screen.reference-geometry.control-refinement main .reverb-panel>.inner{display:flex!important;flex-direction:column!important;gap:3px!important;padding:2px!important}
+html.fit-screen.reference-geometry.control-refinement main .reverb-panel .reverb-types{flex:0 0 18px!important;display:flex!important;flex-wrap:wrap!important}
+html.fit-screen.reference-geometry.control-refinement main .reverb-panel .reverb-knobs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:2px!important;position:relative!important;top:auto!important;left:auto!important;width:100%!important;height:auto!important;flex:1!important}
+html.fit-screen.reference-geometry.control-refinement main .reverb-panel .knob .dial{width:24px!important;height:25px!important}
+html.fit-screen.reference-geometry.control-refinement main .reverb-panel .knob>label{margin-top:0!important}
+html.fit-screen.reference-geometry.control-refinement main .amp-panel>.inner{display:grid!important;grid-template-rows:62px minmax(0,1fr)!important;gap:1px!important}
+html.fit-screen.reference-geometry.control-refinement main .output-volume,html.fit-screen.reference-geometry.control-refinement main .output-pair{display:flex!important;justify-content:space-evenly!important;align-items:center!important}
+html.fit-screen.reference-geometry.control-refinement main .output-volume .knob .dial{width:49px!important;height:50px!important}
+html.fit-screen.reference-geometry.control-refinement main .output-pair .knob .dial{width:29px!important;height:30px!important}
+html.fit-screen.reference-geometry.control-refinement main .amp-panel .knob>label{margin:0!important;font-size:7px!important;line-height:9px!important}
+html.fit-screen.reference-geometry.control-refinement main .amp-panel .val{display:none!important}
+/* Keep every existing control accessible in the shorter second and third rows. */
+html.fit-screen.reference-geometry.control-refinement main :is(.lfo-one,.lfo-two)>.inner{display:flex!important;flex-direction:column!important;gap:2px!important;justify-content:space-between!important}
+html.fit-screen.reference-geometry.control-refinement main :is(.lfo-one,.lfo-two) .lfo-main{height:51px!important;min-height:51px!important;margin:0!important;flex:0 0 51px!important}
+html.fit-screen.reference-geometry.control-refinement main :is(.lfo-one,.lfo-two) .lfo-main .scope{top:22px!important;height:28px!important;margin:0!important}
+html.fit-screen.reference-geometry.control-refinement main :is(.lfo-one,.lfo-two) .knob-row{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;margin:0!important;height:37px!important;min-height:0!important;flex:1!important;align-items:center!important}
+html.fit-screen.reference-geometry.control-refinement main :is(.lfo-one,.lfo-two) .knob .dial{width:24px!important;height:25px!important}
+html.fit-screen.reference-geometry.control-refinement main :is(.lfo-one,.lfo-two) .knob>label{margin-top:0!important;font-size:5px!important;line-height:6px!important}
+html.fit-screen.reference-geometry.control-refinement main .reverb-types>.button-select{position:static!important;width:auto!important;min-width:0!important;flex:1!important;height:14px!important}
+html.fit-screen.reference-geometry.control-refinement main .reverb-types .choice-fxReverbType{display:flex!important;width:100%!important;gap:2px!important}
+html.fit-screen.reference-geometry.control-refinement main .reverb-types .choice-fxReverbType button{flex:1!important;min-width:0!important;font-size:5px!important}
+html.fit-screen.reference-geometry.control-refinement main .delay-panel>.inner{grid-template-columns:1fr!important;grid-template-rows:12px 12px 14px minmax(0,1fr) minmax(0,1fr)!important;align-content:stretch!important}
+html.fit-screen.reference-geometry.control-refinement main .delay-panel>.inner>*{grid-column:1!important}
+html.fit-screen.reference-geometry.control-refinement main .delay-panel>.inner>.on-switch{font-size:6px!important;justify-self:start!important;display:flex!important;align-items:center!important}
+html.fit-screen.reference-geometry.control-refinement main .delay-panel>.inner>.on-switch::after{content:'DELAY ON';font-size:6px!important;margin-left:2px}
+html.fit-screen.reference-geometry.control-refinement main .delay-panel .knob-row{display:flex!important;justify-content:space-evenly!important;align-items:center!important;align-self:stretch!important}
+html.fit-screen.reference-geometry.control-refinement main .delay-panel .knob .dial{width:22px!important;height:23px!important}
+html.fit-screen.reference-geometry.control-refinement main .delay-panel .knob>label{font-size:5px!important;line-height:6px!important}
+html.fit-screen.reference-geometry.control-refinement main .oscillators .osc-row .knob>label,html.fit-screen.reference-geometry.control-refinement main .hybrid-knobs .knob>label{font-size:5.5px!important}
+html.fit-screen.reference-geometry.control-refinement main .filter-panel .knob>label{font-size:5px!important;white-space:nowrap!important}
+html.fit-screen.reference-geometry.control-refinement main .arp-panel>.arp-controls{height:calc(100% - 17px)!important;min-height:0!important;gap:1px!important}
+html.fit-screen.reference-geometry.control-refinement main .arp-panel .scope{max-height:12px!important}
+html.fit-screen.reference-geometry.control-refinement main .delay-panel>.inner>.on-switch::after{content:none!important}
+html.fit-screen.reference-geometry.control-refinement main #arp-scope{height:10px!important;min-height:10px!important;max-height:10px!important;flex:0 0 10px!important}
+html.fit-screen.reference-geometry.control-refinement main #arpStatus{font-size:4.5px!important;line-height:5px!important}
+html.fit-screen.reference-geometry.control-refinement main .arp-step-reserved{display:none!important}
+html.fit-screen.reference-geometry.control-refinement main .arp-panel .hardware-choice button{height:12px!important;min-height:12px!important}
+html.fit-screen.reference-geometry.control-refinement main .arp-panel .arp-clock button{height:12px!important;min-height:12px!important}
+html.fit-screen.reference-geometry.control-refinement main .oscillators>.inner{grid-template-rows:82px minmax(0,1fr)!important}

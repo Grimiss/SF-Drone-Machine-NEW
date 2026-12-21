@@ -1,0 +1,11 @@
+DM-P06R-PC04-TS03 — TRACK CONTROLS AND TAPE VIEW BUTTONS — VISUAL UAT
+Baseline: DM-P06R-PC04-TS02 Transport & Scrub Settings UAT
+Changes: ½ SPD; lane buttons and ALL/RND sizing; 60% tape-direction arrow
+10 px left of stationary head; PAN legend/slot/centre tick/metal cap;
+mouse wheel on authoritative PAN/LEVEL ranges; four rotary controls shifted
+10 px lower with thicker RGBY pointer; enlarged under-knob legends;
+Orbitron Bold fascia TRACK 1–4 headings (electronic track-name fonts untouched).
+No production recorder, audio, DSP or controller JavaScript changed.
+Files changed: index.html.
+Files added: visual/ts03-track-controls.css, visual/ts03-track-controls.js,
+ tests/unit/ts03-track-controls.test.js, this checkpoint note.

@@ -1,0 +1,23 @@
+/* TS10: full active display area; controls live on the bezel, not in the CRT. */
+#app #droneMachine.machine [data-scope-module="oscifilter"] .scopeVisual,
+#app #droneMachine.machine [data-scope-module="modoscope"] .deloCrtWrap {grid-template-rows:minmax(0,1fr)!important;overflow:visible!important}
+#app #droneMachine.machine [data-scope-module="oscifilter"] .scopeVisual>small,
+#app #droneMachine.machine [data-scope-module="modoscope"] .deloCrtWrap>small,
+#app #droneMachine.machine [data-scope-module="modoscope"] .deloCompactLabel,
+#app #droneMachine.machine [data-scope-module="fxscope"] .scopeVisual>small {display:none!important}
+#app #droneMachine.machine [data-scope-module="oscifilter"],
+#app #droneMachine.machine [data-scope-module="modoscope"] {position:relative!important}
+#app #droneMachine.machine [data-scope-module="oscifilter"] .scopeBody,
+#app #droneMachine.machine [data-scope-module="modoscope"] .deloExpandedBody {min-height:0!important}
+#app #droneMachine.machine .scope-icon-inf,
+#app #droneMachine.machine .scope-icon-speed {position:absolute!important;z-index:12!important;top:auto!important;bottom:2px!important;transform:none!important;height:17px!important;box-sizing:border-box!important}
+#app #droneMachine.machine .scope-icon-inf {left:7px!important;width:46px!important;padding:0 2px!important;font-size:9px!important}
+#app #droneMachine.machine .scope-icon-speed {left:59px!important;right:7px!important;display:flex;align-items:center;gap:4px;color:#b8b8b3;font:8px Arial,sans-serif;white-space:nowrap;pointer-events:auto}
+#app #droneMachine.machine .scope-icon-speed input {flex:1;min-width:15px;width:100%;height:12px;accent-color:#c94953;cursor:pointer}
+#app #droneMachine.machine .scope-icon-speed output {min-width:25px;text-align:right;font:8px Arial,sans-serif}
+/* Keep moving icons inside their actual CRT even if legacy expanded layouts overlap. */
+#app #droneMachine.machine [data-scope-module="oscifilter"] .scopeVisual,
+#app #droneMachine.machine [data-scope-module="modoscope"] .deloCrtWrap {overflow:hidden!important}
+/* Legacy relative top:360px double-offset the middle grid row, causing the
+   cassette CRT to overlap EFEXASCOPE in the closed three-scope column. */
+#app #droneMachine.machine .scopeStack:not(.deloExpanded) > [data-scope-module="modoscope"] {top:75px!important}

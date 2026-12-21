@@ -1,0 +1,4 @@
+DM-P06R-PC04-TS04 — focused track strip corrections
+Source: DM-P06R-PC04-TS03 authoritative checkpoint.
+Changes: CSS for knob pointers/legends, PAN alignment, LEVEL cap/travel, segmented LEDs, Orbitron Black track headings and TAPE VIEW button spacing. One visible build label update in TS03 JS. No recorder/audio/DSP/state code changed.
+Windows/Edge visual and interaction acceptance pending.

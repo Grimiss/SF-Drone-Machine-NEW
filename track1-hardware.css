@@ -1,0 +1,100 @@
+/* RC180bw — isolated, replaceable Track 1 hardware presentation.
+   Track 2–4 and every other machine section intentionally remain unchanged. */
+.mainLeftViewSlot .fourTrackView .tracks>.track.hardware-prototype{
+ isolation:isolate!important;
+ background:linear-gradient(100deg,#3c4141 0%,#171c1d 2%,#252b2c 8%,#202626 88%,#0c1112 99%)!important;
+ border:2px solid #0a0f10!important;border-top-color:#687071!important;
+ border-radius:7px!important;
+ box-shadow:inset 0 2px 2px #a1a8a51f,inset 0 -3px 5px #000d,0 2px 3px #000c!important;
+}
+.mainLeftViewSlot .fourTrackView .track.hardware-prototype>.rc180zControlBay{
+ isolation:isolate; border:1px solid #080d0e!important;border-top-color:#101616!important;
+ border-radius:4px!important;
+ background:linear-gradient(180deg,#0c1112,#131819 40%,#0a1011)!important;
+ box-shadow:0 0 0 2px #333a3b,inset 0 2px 5px #000e,inset 0 -1px #747e7d22!important;
+ padding:2px 3px!important;
+}
+.track.hardware-prototype .hardware-panel-surround{position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:4px;
+ background:repeating-linear-gradient(92deg,#ffffff02 0px,#ffffff02 1px,transparent 1px,transparent 4px)}
+.mainLeftViewSlot .fourTrackView .track.hardware-prototype .rc180zControlBay>h3{
+ background:transparent!important;border:0!important;border-bottom:1px solid #b42b2c!important;
+ box-shadow:none!important;text-shadow:none!important;font-size:15px!important;letter-spacing:.4px!important;
+ padding-left:5px!important;color:#e44b4b!important;
+}
+.mainLeftViewSlot .fourTrackView .track.hardware-prototype :is(.rc180zLevelBay,.rc180zMeterBay,.rc180zButtonBay){
+ background:linear-gradient(90deg,#0b1011,#161d1e 22%,#171e1f 80%,#0a0e0f)!important;
+ border-left:1px solid #0a1011!important;box-shadow:inset 2px 0 4px #000a, -1px 0 #636b6a42!important;
+}
+.mainLeftViewSlot .fourTrackView .track.hardware-prototype :is(small,.panTitle,.panL,.panR,.rc180zControlBay>.name,.rc180zControlBay .auxKnobRow>.knobControl::before){
+ text-shadow:none!important;filter:none!important;color:#cbd1ca!important;letter-spacing:.15px!important;
+}
+.mainLeftViewSlot .fourTrackView .track.hardware-prototype .inputSelect{
+ border:1px solid #353e3e!important;background:linear-gradient(#111819,#202829)!important;
+ box-shadow:inset 0 2px 3px #000a,0 1px #747e7e24!important;
+ color:#e2e7df!important;text-shadow:none!important;border-radius:2px!important;
+}
+/* LEVEL: independent silver cap, not the native range thumb. */
+.track.hardware-prototype .rc180zLevelBay .levelWrap{isolation:isolate}
+.track.hardware-prototype .rc180zLevelBay .hardware-level-mount{
+ position:absolute;z-index:1;top:21px;left:50%;transform:translateX(-50%);
+ width:42px;height:103px;pointer-events:none;
+}
+.track.hardware-prototype .hardware-level-slot{
+ position:absolute;top:5px;bottom:5px;left:18px;width:6px;border-radius:2px;
+ border:1px solid #424b4c;background:linear-gradient(90deg,#020505,#1c2527 50%,#060a0b);
+ box-shadow:inset 1px 0 2px #000,1px 0 #8c949422;
+}
+.track.hardware-prototype .hardware-level-cap{
+ position:absolute;left:1px;width:40px;height:17px;transform:translateY(-50%);
+ border:1px solid #505c5f;border-radius:2px;
+ background:linear-gradient(180deg,#f0f0ec 0%,#c6cecd 12%,#909d9e 32%,#6e7c7d 47%,#b9c3c1 65%,#899596 83%,#566364 100%);
+ box-shadow:inset 0 1px #fff9,inset 0 -1px #273233,0 2px 3px #000e;
+}
+.track.hardware-prototype .hardware-level-stripe{position:absolute;left:3px;right:3px;top:7px;height:2px;background:#db3439;box-shadow:0 0 0 1px #38151566}
+/* Real range input remains the full-size authoritative hit target, transparent. */
+.mainLeftViewSlot .fourTrackView .track.hardware-prototype .rc180zLevelBay input.fader{
+ position:relative!important;z-index:3!important;opacity:0!important;cursor:ns-resize!important;
+}
+/* PAN: independent visual track, static ink midpoint and travelling metal cap. */
+.track.hardware-prototype .hardware-pan-holder{position:relative!important;isolation:isolate}
+.track.hardware-prototype .hardware-pan-holder input.pan{opacity:0!important;z-index:4!important;position:relative!important;cursor:ew-resize!important}
+.track.hardware-prototype .hardware-pan-track{position:absolute;z-index:1;left:39px;right:9px;top:11px;height:4px;
+ border:1px solid #454e4e;background:#060b0c;box-shadow:inset 0 1px 2px #000,0 1px #79808030;pointer-events:none}
+.track.hardware-prototype .hardware-pan-mid{position:absolute;left:50%;top:-6px;width:1px;height:16px;background:#e1e3d9;opacity:.9}
+.track.hardware-prototype .hardware-pan-cap{position:absolute;top:-6px;width:11px;height:17px;transform:translateX(-50%);
+ border:1px solid #4a5556;border-radius:2px;background:linear-gradient(90deg,#6a7778,#e1e6e2 25%,#929d9d 60%,#4c595b);
+ box-shadow:0 2px 2px #000b,inset 1px 0 #fff8}
+/* Knob face is a separate SVG child, preserving the original interactive node. */
+.mainLeftViewSlot .fourTrackView .track.hardware-prototype .rc180zControlBay .auxKnobRow .knob{
+ position:relative!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important;
+}
+.track.hardware-prototype .auxKnobRow .knob::before,.track.hardware-prototype .auxKnobRow .knob::after{opacity:0!important}
+.track.hardware-prototype .hardware-knob-face{position:absolute;inset:-2px;pointer-events:none;filter:drop-shadow(0 2px 2px #000a)}
+.track.hardware-prototype .hardware-knob-face svg{width:100%;height:100%;display:block;overflow:visible}
+.track.hardware-prototype .hardware-knob-pointer{transform-origin:24px 23px;transform:rotate(var(--knob-angle,0deg))}
+/* Switch bank: actual button remains authoritative; housing + inset face are visual. */
+.mainLeftViewSlot .fourTrackView .track.hardware-prototype .rc180zButtonBay{
+ box-shadow:inset 0 2px 5px #000c,inset 0 -1px #616a6922!important;
+}
+.mainLeftViewSlot .fourTrackView .track.hardware-prototype .rc180zButtonBay .trackToggle{
+ position:relative!important;border:1px solid #111719!important;border-radius:2px!important;
+ background:linear-gradient(#414a4b 0%,#303839 12%,#1a2324 72%,#131b1c)!important;
+ box-shadow:0 0 0 2px #080d0e,0 2px 2px #000c,inset 0 1px #c6ceca44!important;
+ color:#e5e9e1!important;text-shadow:none!important;font-weight:600!important;
+}
+.mainLeftViewSlot .fourTrackView .track.hardware-prototype .rc180zButtonBay .trackToggle:is(.active,[aria-pressed="true"]){
+ transform:translateY(1px)!important;border-color:#151b1b!important;
+ background:linear-gradient(#111819,#293435)!important;
+ box-shadow:0 0 0 2px #080d0e,inset 0 2px 4px #000f,inset 0 -1px #acb5b330!important;
+ color:#fff1ed!important;
+}
+.mainLeftViewSlot .fourTrackView .track.hardware-prototype .rc180zButtonBay .armBtn.active{color:#ff7772!important}
+.mainLeftViewSlot .fourTrackView .track.hardware-prototype .rc180zButtonBay .trackToggle:focus-visible{outline:2px solid #f2f3ec!important;outline-offset:3px!important}
+/* Recessed meter housing, same live meter element and LEDs. */
+.track.hardware-prototype .rc180zMeterBay .channelLedMeter{outline:2px solid #070c0d;box-shadow:0 0 0 1px #515b5a5c,inset 0 1px 3px #000b!important}
+/* Prototype fitting: preserve the locked strip height while keeping all ink legible. */
+.mainLeftViewSlot .fourTrackView .track.hardware-prototype .rc180zControlBay>.auxBox>.auxKnobRow>.knobControl{gap:0!important}
+.mainLeftViewSlot .fourTrackView .track.hardware-prototype .rc180zControlBay .auxKnobRow>.knobControl::before{height:10px!important;line-height:10px!important}
+.mainLeftViewSlot .fourTrackView .track.hardware-prototype .rc180zControlBay .auxKnobRow .knob{width:34px!important;height:34px!important;min-width:34px!important}
+.mainLeftViewSlot .fourTrackView .track.hardware-prototype .rc180zControlBay .auxKnobRow small{line-height:9px!important;font-size:7.5px!important}
+.mainLeftViewSlot .fourTrackView .track.hardware-prototype .rc180zControlBay>.name{font-size:7px!important;line-height:11px!important}

@@ -1,0 +1,21 @@
+DM-P06R-PC04-TS17 — LOWER CONTROL COVER UAT
+Baseline: DM-P06R-PC04-TS16.
+
+Scope:
+- AUTOMATRON: full-width LOW/MED/HIGH rows; status in red oxblood-style screens;
+  two rounded grey-outline group frames; INCLUDED IN AUTO MIX; solid eligibility
+  LEDs with click/drag selection; zero AUX send grey appearance; send monitor.
+- TAPE: redistribute character/condition sections; move Splice Settings below
+  SAT/COMP LEDs. SAT/COMP continue their existing real tape analyser DSP status.
+- MACHINE CHARACTER: Noise Gate above AGE; AGE independently ON/OFF from Tape
+  Character; mic/speaker switches given clearance.
+- SCRUB: remove inner grey background; move existing Internal Bounce to AUTOMATRON.
+- COVER: fixed button position, double-click closed lid to open; double-click
+  non-interactive open lower-panel backgrounds to close.
+
+Regression comparison: TS16 907 passed / 10 failed; TS17 913 passed / 10 failed.
+Nine unavailable historical-archive dependencies and one pre-existing TS07 page-title
+assertion account for all ten failures. No additional failures.
+
+Browser rendering and hands-on DSP verification are still required in Windows/Edge.
+Protected PCM recording, Time Stretch, recorder and bounce DSP modules unchanged.

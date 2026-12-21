@@ -1,0 +1,1 @@
+TS09 Scope Gesture Refinement — centred stationary until thrown, independent on-screen INF, larger red cassette, collision exclusion and glow. No audio/DSP source changes.

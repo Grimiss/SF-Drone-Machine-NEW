@@ -1,0 +1,50 @@
+/* TS05 — six confirmed track defects only; no audio, geometry or control-state changes. */
+/* 1. The visible LEVEL cap is .physical-cap, NOT the transparent range thumb. */
+#app #droneMachine.machine .rc180zLevelBay .level-physical .physical-cap{
+ background:linear-gradient(to bottom,transparent 45%,var(--ch) 46% 55%,transparent 56%),linear-gradient(180deg,#3b4242 0%,#1c2324 25%,#0b1012 48%,#242b2d 74%,#0b1112 100%)!important;
+ border:1px solid #333c3e!important;
+ box-shadow:inset 0 1px #6a747477,inset 0 -1px #060a0b,0 2px 3px #000b!important;
+}
+/* 2. The cap's position is now computed in refinement.js from the actual
+   mount height and half the cap height; it never overhangs either endpoint. */
+/* 3. Permanent PAN centre tick: relative to the actual slot, beneath thumb. */
+#app #droneMachine.machine .rc180zInputPanRow>.panRow{position:relative!important;}
+#app #droneMachine.machine .rc180zInputPanRow>.panRow::after{
+ content:''!important;position:absolute!important;left:50%!important;top:12px!important;
+ width:2px!important;height:12px!important;transform:translateX(-50%)!important;
+ background:#c4ccc9!important;opacity:1!important;z-index:3!important;
+ pointer-events:none!important;
+}
+#app #droneMachine.machine .rc180zInputPanRow .panRow input.pan{position:relative!important;z-index:4!important;}
+/* 4. No silver/white outline on PAN caps. Keep the RGBY centre stripe. */
+#app #droneMachine.machine .rc180zInputPanRow .panRow input.pan::-webkit-slider-thumb{
+ border:1px solid #1b2425!important;outline:none!important;
+ box-shadow:inset 0 1px #4b55555c,0 1px 2px #000b!important;
+}
+#app #droneMachine.machine .rc180zInputPanRow .panRow input.pan::-moz-range-thumb{
+ border:1px solid #1b2425!important;outline:none!important;
+ box-shadow:inset 0 1px #4b55555c,0 1px 2px #000b!important;
+}
+/* 5. The real knob indicator lives inside .restored-knob-art SVG.
+   The duplicate pseudo-pointer is suppressed; SVG stroke is track-coloured. */
+#app #droneMachine.machine .rc180zControlBay .auxKnobRow .knob::after{display:none!important;content:none!important;}
+#app #droneMachine.machine .rc180zControlBay .auxKnobRow .restored-knob-pointer{
+ stroke:var(--ch)!important;stroke-width:2.6px!important;
+}
+/* 6. Legacy refinement hid these real shell-printed headings. Restore them
+   and use bundled Orbitron Black at 19px without resizing their 26px row. */
+#app #droneMachine.machine .mainLeftViewSlot .fourTrackView .rc180zControlBay>h3{
+ visibility:visible!important;opacity:1!important;display:block!important;
+ font-family:'OrbitronShell',sans-serif!important;font-weight:900!important;
+ font-size:19px!important;line-height:22px!important;letter-spacing:-.6px!important;
+ color:var(--ch)!important;
+}
+/* The permanent tick is painted into the native track itself, so the moving
+   native cap always covers it when centred (no stray overlay on the cap). */
+#app #droneMachine.machine .rc180zInputPanRow .panRow input.pan::-webkit-slider-runnable-track{
+ background:linear-gradient(90deg,#1b1f20 0%,#1b1f20 calc(50% - 1px),#d0d7d3 calc(50% - 1px),#d0d7d3 calc(50% + 1px),#1b1f20 calc(50% + 1px),#1b1f20 100%)!important;
+}
+#app #droneMachine.machine .rc180zInputPanRow .panRow input.pan::-moz-range-track{
+ background:linear-gradient(90deg,#1b1f20 0%,#1b1f20 calc(50% - 1px),#d0d7d3 calc(50% - 1px),#d0d7d3 calc(50% + 1px),#1b1f20 calc(50% + 1px),#1b1f20 100%)!important;
+}
+#app #droneMachine.machine .rc180zInputPanRow>.panRow::after{display:none!important;}

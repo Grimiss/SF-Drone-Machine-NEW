@@ -1,0 +1,8 @@
+const test=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');
+const root=path.join(__dirname,'../..');const src=fs.readFileSync(path.join(root,'visual/ts33-continuous-loop.js'),'utf8');const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+test('TS33 script installed after shared TS31 mechanism',()=>{assert.ok(html.includes('visual/ts33-continuous-loop.js'));assert.ok(html.indexOf('ts31-bay-mechanism.js')<html.indexOf('ts33-continuous-loop.js'))});
+test('TS33 consumes existing physical splice, never creates independent tape clock',()=>{assert.match(src,/querySelector\('#physicalSplice'\)/);assert.match(src,/querySelector\('#openTapePath'\)/);assert.doesNotMatch(src,/setInterval\s*\(|setTimeout\s*\(|requestAnimationFrame\s*\(/)});
+test('TS33 defines complete two-reel moulded geometry not wound packs',()=>{assert.match(src,/ts33CompleteReel/);assert.match(src,/i<12/);assert.match(src,/i<6/);assert.doesNotMatch(src,/tapePackRadius|takeUpRadius/)});
+test('TS33 reel rotations inherit TS31 independently driven left and right transforms',()=>{assert.match(src,/\.ts31ReelRotation/);assert.match(src,/node\.dataset\.side/);assert.doesNotMatch(src,/rotate\(.*Date\.now/)});
+test('TS33 physical splice derives from existing splice transform and one tape path',()=>{assert.match(src,/getAttribute\('transform'\)/);assert.match(src,/nearest\(legacy/);assert.match(src,/nearest\(tape/);assert.match(src,/stroke-dashoffset/)});
+test('TS33 STOP and PAUSE do not advance motion independently',()=>{assert.doesNotMatch(src,/animation-duration|animationDuration|performance\.now\s*\(/);assert.match(src,/MutationObserver\(refresh\)/)});

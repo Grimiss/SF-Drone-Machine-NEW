@@ -1,0 +1,469 @@
+{
+  "build": "RC149",
+  "verificationMethod": "Static implementation inspection plus direct execution of the exact RC149 scale/centering equations at requested viewport sizes. Chromium UI automation was unavailable in this environment because local pages are blocked by host browser policy.",
+  "masterCoordinateSpace": {
+    "width": 1672,
+    "height": 941
+  },
+  "rootCauseRepaired": [
+    "Earlier #app { display:grid; place-items:center } centered the unscaled 1672x941 layout box while .machine was visually transformed with scale(). CSS transforms do not change the element's layout footprint, so narrow windows clipped the unscaled centered box and progressively revealed columns as width increased.",
+    "Legacy viewport-driven .machine/.upper grid, min-size and media-query rules remained in the stylesheet. RC149 adds final authoritative overrides so none of them determine master-region geometry."
+  ],
+  "implementationChecks": {
+    "masterFixed1672x941": true,
+    "appFinalDisplayBlock": true,
+    "machineTransformOriginTopLeft": true,
+    "singleScaleFormula": true,
+    "centeringOffsets": true,
+    "majorOverlapCount": 0
+  },
+  "majorRegionOverlaps": [],
+  "viewportTests": [
+    {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scale": 1.147715196599,
+      "machineBounds": {
+        "x": 0.5101,
+        "y": 0.0,
+        "width": 1918.9798,
+        "height": 1080.0
+      },
+      "maxNormalizedCoordinateErrorPx": 5.684341886080802e-14,
+      "regions": {
+        "HEADER": {
+          "x": 25.7598,
+          "y": 13.7726,
+          "width": 1866.1849,
+          "height": 65.4198
+        },
+        "TAPE-O-SCOPE": {
+          "x": 39.5324,
+          "y": 86.0786,
+          "width": 577.3007,
+          "height": 239.8725
+        },
+        "CHANNEL BANK": {
+          "x": 39.5324,
+          "y": 332.8374,
+          "width": 577.3007,
+          "height": 658.7885
+        },
+        "4-TRACK TAPE": {
+          "x": 631.7535,
+          "y": 86.0786,
+          "width": 436.1318,
+          "height": 269.7131
+        },
+        "TRANSPORT / FRS / SPEED": {
+          "x": 631.7535,
+          "y": 361.5303,
+          "width": 436.1318,
+          "height": 230.6908
+        },
+        "SCRUB + MASTER": {
+          "x": 631.7535,
+          "y": 601.4028,
+          "width": 436.1318,
+          "height": 390.2232
+        },
+        "TAPE CHARACTER / CONDITION": {
+          "x": 1080.5101,
+          "y": 86.0786,
+          "width": 366.1211,
+          "height": 272.0085
+        },
+        "GLOBAL EFFECTS / POST FX": {
+          "x": 1080.5101,
+          "y": 364.9734,
+          "width": 366.1211,
+          "height": 626.6525
+        },
+        "OSCIFILTER": {
+          "x": 1458.1084,
+          "y": 86.0786,
+          "width": 315.6217,
+          "height": 306.44
+        },
+        "MODOSCOPE": {
+          "x": 1458.1084,
+          "y": 400.5526,
+          "width": 315.6217,
+          "height": 278.8948
+        },
+        "FX-SCOPE": {
+          "x": 1458.1084,
+          "y": 688.6291,
+          "width": 315.6217,
+          "height": 302.9968
+        },
+        "SF SIDEBAR": {
+          "x": 1781.7641,
+          "y": 86.0786,
+          "width": 110.1807,
+          "height": 905.5473
+        }
+      },
+      "pass": true
+    },
+    {
+      "viewport": {
+        "width": 1600,
+        "height": 900
+      },
+      "scale": 0.956429330499,
+      "machineBounds": {
+        "x": 0.4251,
+        "y": 0.0,
+        "width": 1599.1498,
+        "height": 900.0
+      },
+      "maxNormalizedCoordinateErrorPx": 3.552713678800501e-15,
+      "regions": {
+        "HEADER": {
+          "x": 21.4665,
+          "y": 11.4772,
+          "width": 1555.1541,
+          "height": 54.5165
+        },
+        "TAPE-O-SCOPE": {
+          "x": 32.9437,
+          "y": 71.7322,
+          "width": 481.084,
+          "height": 199.8937
+        },
+        "CHANNEL BANK": {
+          "x": 32.9437,
+          "y": 277.3645,
+          "width": 481.084,
+          "height": 548.9904
+        },
+        "4-TRACK TAPE": {
+          "x": 526.4612,
+          "y": 71.7322,
+          "width": 363.4431,
+          "height": 224.7609
+        },
+        "TRANSPORT / FRS / SPEED": {
+          "x": 526.4612,
+          "y": 301.2752,
+          "width": 363.4431,
+          "height": 192.2423
+        },
+        "SCRUB + MASTER": {
+          "x": 526.4612,
+          "y": 501.169,
+          "width": 363.4431,
+          "height": 325.186
+        },
+        "TAPE CHARACTER / CONDITION": {
+          "x": 900.4251,
+          "y": 71.7322,
+          "width": 305.101,
+          "height": 226.6738
+        },
+        "GLOBAL EFFECTS / POST FX": {
+          "x": 900.4251,
+          "y": 304.1445,
+          "width": 305.101,
+          "height": 522.2104
+        },
+        "OSCIFILTER": {
+          "x": 1215.0903,
+          "y": 71.7322,
+          "width": 263.0181,
+          "height": 255.3666
+        },
+        "MODOSCOPE": {
+          "x": 1215.0903,
+          "y": 333.7938,
+          "width": 263.0181,
+          "height": 232.4123
+        },
+        "FX-SCOPE": {
+          "x": 1215.0903,
+          "y": 573.8576,
+          "width": 263.0181,
+          "height": 252.4973
+        },
+        "SF SIDEBAR": {
+          "x": 1484.8034,
+          "y": 71.7322,
+          "width": 91.8172,
+          "height": 754.6227
+        }
+      },
+      "pass": true
+    },
+    {
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scale": 0.816153028693,
+      "machineBounds": {
+        "x": 0.6961,
+        "y": 0.0,
+        "width": 1364.6079,
+        "height": 768.0
+      },
+      "maxNormalizedCoordinateErrorPx": 2.2737367544323206e-13,
+      "regions": {
+        "HEADER": {
+          "x": 18.6514,
+          "y": 9.7938,
+          "width": 1327.0648,
+          "height": 46.5207
+        },
+        "TAPE-O-SCOPE": {
+          "x": 28.4453,
+          "y": 61.2115,
+          "width": 410.525,
+          "height": 170.576
+        },
+        "CHANNEL BANK": {
+          "x": 28.4453,
+          "y": 236.6844,
+          "width": 410.525,
+          "height": 468.4718
+        },
+        "4-TRACK TAPE": {
+          "x": 449.5802,
+          "y": 61.2115,
+          "width": 310.1382,
+          "height": 191.796
+        },
+        "TRANSPORT / FRS / SPEED": {
+          "x": 449.5802,
+          "y": 257.0882,
+          "width": 310.1382,
+          "height": 164.0468
+        },
+        "SCRUB + MASTER": {
+          "x": 449.5802,
+          "y": 427.6642,
+          "width": 310.1382,
+          "height": 277.492
+        },
+        "TAPE CHARACTER / CONDITION": {
+          "x": 768.6961,
+          "y": 61.2115,
+          "width": 260.3528,
+          "height": 193.4283
+        },
+        "GLOBAL EFFECTS / POST FX": {
+          "x": 768.6961,
+          "y": 259.5367,
+          "width": 260.3528,
+          "height": 445.6196
+        },
+        "OSCIFILTER": {
+          "x": 1037.2104,
+          "y": 61.2115,
+          "width": 224.4421,
+          "height": 217.9129
+        },
+        "MODOSCOPE": {
+          "x": 1037.2104,
+          "y": 284.8374,
+          "width": 224.4421,
+          "height": 198.3252
+        },
+        "FX-SCOPE": {
+          "x": 1037.2104,
+          "y": 489.6918,
+          "width": 224.4421,
+          "height": 215.4644
+        },
+        "SF SIDEBAR": {
+          "x": 1267.3656,
+          "y": 61.2115,
+          "width": 78.3507,
+          "height": 643.9447
+        }
+      },
+      "pass": true
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "scale": 0.7651434644,
+      "machineBounds": {
+        "x": 0.3401,
+        "y": 0.0,
+        "width": 1279.3199,
+        "height": 720.0
+      },
+      "maxNormalizedCoordinateErrorPx": 2.2737367544323206e-13,
+      "regions": {
+        "HEADER": {
+          "x": 17.1732,
+          "y": 9.1817,
+          "width": 1244.1233,
+          "height": 43.6132
+        },
+        "TAPE-O-SCOPE": {
+          "x": 26.3549,
+          "y": 57.3858,
+          "width": 384.8672,
+          "height": 159.915
+        },
+        "CHANNEL BANK": {
+          "x": 26.3549,
+          "y": 221.8916,
+          "width": 384.8672,
+          "height": 439.1923
+        },
+        "4-TRACK TAPE": {
+          "x": 421.169,
+          "y": 57.3858,
+          "width": 290.7545,
+          "height": 179.8087
+        },
+        "TRANSPORT / FRS / SPEED": {
+          "x": 421.169,
+          "y": 241.0202,
+          "width": 290.7545,
+          "height": 153.7938
+        },
+        "SCRUB + MASTER": {
+          "x": 421.169,
+          "y": 400.9352,
+          "width": 290.7545,
+          "height": 260.1488
+        },
+        "TAPE CHARACTER / CONDITION": {
+          "x": 720.3401,
+          "y": 57.3858,
+          "width": 244.0808,
+          "height": 181.339
+        },
+        "GLOBAL EFFECTS / POST FX": {
+          "x": 720.3401,
+          "y": 243.3156,
+          "width": 244.0808,
+          "height": 417.7683
+        },
+        "OSCIFILTER": {
+          "x": 972.0723,
+          "y": 57.3858,
+          "width": 210.4145,
+          "height": 204.2933
+        },
+        "MODOSCOPE": {
+          "x": 972.0723,
+          "y": 267.0351,
+          "width": 210.4145,
+          "height": 185.9299
+        },
+        "FX-SCOPE": {
+          "x": 972.0723,
+          "y": 459.0861,
+          "width": 210.4145,
+          "height": 201.9979
+        },
+        "SF SIDEBAR": {
+          "x": 1187.8427,
+          "y": 57.3858,
+          "width": 73.4538,
+          "height": 603.6982
+        }
+      },
+      "pass": true
+    },
+    {
+      "viewport": {
+        "width": 900,
+        "height": 700
+      },
+      "scale": 0.538277511962,
+      "machineBounds": {
+        "x": 0.0,
+        "y": 96.7404,
+        "width": 900.0,
+        "height": 506.5191
+      },
+      "maxNormalizedCoordinateErrorPx": 2.842170943040401e-14,
+      "regions": {
+        "HEADER": {
+          "x": 11.8421,
+          "y": 103.1998,
+          "width": 875.2392,
+          "height": 30.6818
+        },
+        "TAPE-O-SCOPE": {
+          "x": 18.3014,
+          "y": 137.1112,
+          "width": 270.7536,
+          "height": 112.5
+        },
+        "CHANNEL BANK": {
+          "x": 18.3014,
+          "y": 252.8409,
+          "width": 270.7536,
+          "height": 308.9713
+        },
+        "4-TRACK TAPE": {
+          "x": 296.0526,
+          "y": 137.1112,
+          "width": 204.5455,
+          "height": 126.4952
+        },
+        "TRANSPORT / FRS / SPEED": {
+          "x": 296.0526,
+          "y": 266.2978,
+          "width": 204.5455,
+          "height": 108.1938
+        },
+        "SCRUB + MASTER": {
+          "x": 296.0526,
+          "y": 378.7978,
+          "width": 204.5455,
+          "height": 183.0144
+        },
+        "TAPE CHARACTER / CONDITION": {
+          "x": 506.5191,
+          "y": 137.1112,
+          "width": 171.7105,
+          "height": 127.5718
+        },
+        "GLOBAL EFFECTS / POST FX": {
+          "x": 506.5191,
+          "y": 267.9127,
+          "width": 171.7105,
+          "height": 293.8995
+        },
+        "OSCIFILTER": {
+          "x": 683.6124,
+          "y": 137.1112,
+          "width": 148.0263,
+          "height": 143.7201
+        },
+        "MODOSCOPE": {
+          "x": 683.6124,
+          "y": 284.5993,
+          "width": 148.0263,
+          "height": 130.8014
+        },
+        "FX-SCOPE": {
+          "x": 683.6124,
+          "y": 419.7069,
+          "width": 148.0263,
+          "height": 142.1053
+        },
+        "SF SIDEBAR": {
+          "x": 835.4067,
+          "y": 137.1112,
+          "width": 51.6746,
+          "height": 424.701
+        }
+      },
+      "pass": true
+    }
+  ],
+  "allPass": true
+}

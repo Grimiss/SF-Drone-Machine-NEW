@@ -1,0 +1,13 @@
+/* TS31 isolated cassette transport visualisation: old SVG remains a read-only telemetry source. */
+#app #droneMachine.machine #tapeSvg > :not(.ts31Mechanism):not(defs) {visibility:hidden !important;pointer-events:none !important;}
+#app #droneMachine.machine #tapeSvg .ts31Mechanism,
+#app #droneMachine.machine #tapeSvg .ts31Mechanism * {visibility:visible !important;}
+#app #droneMachine.machine #tapeSvg .ts31Mechanism {pointer-events:none !important;filter:none;}
+#app #droneMachine.machine #tapeSvg .ts31CassetteHit {pointer-events:all !important;}
+#app #droneMachine.machine.ts23RackOpen #tapeSvg .ts31CassetteHit {cursor:pointer;}
+#app #droneMachine.machine .ts27BayCassette,
+#app #droneMachine.machine .ts27BayCassetteHit,
+#app #droneMachine.machine .ts29BayLowerLip,
+#app #droneMachine.machine .ts29BayLeftLip,
+#app #droneMachine.machine .ts29BayRightLip {display:none !important;}
+/* No lid or rack rules in TS31. */

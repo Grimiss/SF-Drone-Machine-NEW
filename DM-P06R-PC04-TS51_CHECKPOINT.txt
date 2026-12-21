@@ -1,0 +1,9 @@
+DM-P06R-PC04-TS51 — WINDOWS UAT
+Integrated V2 cassette artwork supplied by user.
+Changes:
+- Replaced shell-new / shell-worn / shell-degraded artwork with V2 shells (no lower rollers baked in).
+- Replaced label-01 through label-09 with V2 opaque labels. label-00 remains the shell-printed C00 / CLEAN BYPASS state.
+- Added separate lower guide roller artwork at the original lower loop positions beneath the shell and above the base mechanism.
+- Lower guide rollers animate from authoritative physical-tape phase; tape path logic unchanged as requested.
+Protected: cassette geometry, main reel positions and animation, tape path, transport engine, lid / tape rack behaviour, label mapping, shell condition mapping.
+Windows visual UAT required.

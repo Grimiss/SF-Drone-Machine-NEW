@@ -1,0 +1,6 @@
+DM-P06R-PC04-TS14 — TRACK LABEL CLEANUP UAT
+Baseline: TS13
+Changes: removed duplicate printed-track-id DOM creation in visual/pc03.js; aligned BASS/TREB and LP/HP font metrics in visual/ts13-track-printing.css; updated title and checkpoint label; refreshed stale TS07 title assertion and added TS14 focused tests.
+No audio, DSP or recorder changes.
+Unit suite: 901 passing, 9 pre-existing historical checkpoint fixture failures, 0 new failures.
+Visual Windows/Edge UAT pending.

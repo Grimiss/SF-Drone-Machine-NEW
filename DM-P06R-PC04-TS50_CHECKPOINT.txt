@@ -1,0 +1,10 @@
+DM-P06R-PC04-TS50 — WINDOWS UAT — NOT ACCEPTED
+Source: TS49.
+Changes: one fixed horizontal lower transport path y=1134 for STOP/PLAY/RECORD;
+play/record and erase head upper movement endpoints y=1128 (asset visible top ~5–6 units)
+so their working faces meet rather than displace the tape.
+Tape width 18, blue splice length 108, existing loop phase/direction mapping untouched.
+Existing reel and lower guide geometry retained; audio, cassette, labels, lid and Tape Rack untouched.
+LIMITATION: existing capstan/pinch wheel contact geometry cannot form a truthful tape nip
+on the straight y=1134 transport line. Do not claim capstan/pinch contact is resolved.
+Windows visual UAT required. No final acceptance.

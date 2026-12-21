@@ -1,0 +1,14 @@
+{
+  "name": "sound-factory-wireframe",
+  "private": true,
+  "scripts": {
+    "build:pages": "node scripts/build-pages.js",
+    "test": "npm run test:unit && npm run test:browser",
+    "test:unit": "node --test tests/unit/*.test.js",
+    "test:browser": "playwright test",
+    "test:geometry": "playwright test tests/browser/geometry.spec.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.55.1"
+  }
+}

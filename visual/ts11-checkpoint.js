@@ -1,0 +1,1 @@
+(()=>{const apply=()=>{const el=document.querySelector('.build');if(el)el.textContent='DM-P06R-PC04-TS15 · SCOPE GESTURE UAT'};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply()})();

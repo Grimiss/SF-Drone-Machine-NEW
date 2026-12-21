@@ -1,0 +1,6 @@
+/* TS21: user-provided scope icon artwork; no movement/collision geometry changes. */
+#app #droneMachine.machine .scope-gesture-icon .ts21-scope-art {
+ width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;user-select:none;
+}
+#app #droneMachine.machine .scope-gesture-icon.reel {background:none!important;-webkit-mask:none!important;mask:none!important;filter:none!important}
+#app #droneMachine.machine .scope-gesture-icon.cassette {filter:none!important;box-shadow:none!important}

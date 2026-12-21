@@ -1,0 +1,230 @@
+/* Shared physical finishes; parameter elements, sizes and bindings stay authoritative. */
+html.fit-screen body{background:radial-gradient(ellipse at 50% 15%,#202724,#030605 85%)}
+html.fit-screen main{isolation:isolate;background:linear-gradient(90deg,#121615,#202724 1%,#0a100e 2%,#101917 50%,#0a100e 98%,#252d29 99%,#080c0a);border-radius:15px;box-shadow:inset 0 2px 0 #64746d,inset 0 -6px 0 #020403,inset 5px 0 0 #303934,inset -5px 0 0 #303934,0 16px 35px #000;outline:1px solid #080c0a}
+html.fit-screen main::before,html.fit-screen main::after{content:"";position:absolute;top:8px;bottom:8px;width:5px;pointer-events:none;z-index:5;border-radius:5px;background:linear-gradient(90deg,#070a08,#57605b 40%,#1b211e 80%,#060907);box-shadow:1px 0 3px #000}
+html.fit-screen main::before{left:1px}html.fit-screen main::after{right:1px;transform:scaleX(-1)}
+html.fit-screen main .header{background:linear-gradient(#232d29 0,#111b17 12%,#09100d 90%,#34453d 96%,#050806);box-shadow:0 3px 5px #000b,inset 0 1px 0 #53635a;border-radius:10px 10px 0 0}
+html.fit-screen main .brand{padding-left:5px;text-shadow:0 2px 1px #000,0 -1px 0 #ffffff18;color:#d4dad6}
+html.fit-screen main .brand span{text-shadow:0 0 7px #50efd535,0 2px 1px #000}
+html.fit-screen main .patch-readout{background:linear-gradient(#010604,#061b13 50%,#020b07);border-color:#345f50;border-radius:3px;box-shadow:inset 0 3px 6px #000,0 1px 0 #85958c42,0 0 3px #50efd51c;text-shadow:0 0 4px #50efd544}
+html.fit-screen main .editor>.panel,html.fit-screen main>.performance-panel{border-color:#44675b #23382f #13241d;border-radius:6px;background:linear-gradient(115deg,#18241e,#0a140f 35%,#111b16 85%);box-shadow:inset 0 1px 0 #88a89a44,inset 1px 0 0 #58726533,inset 0 -2px 2px #000,0 2px 4px #000c}
+html.fit-screen main .editor>.panel h2{color:#d8e3dc;background:linear-gradient(#26362e,#12221a 45%,#0b1711 90%);border-bottom:1px solid #30705c;box-shadow:inset 0 1px 0 #92b9a22a,0 1px 4px #50efd511;text-shadow:0 1px 2px #000;font-weight:600;letter-spacing:.65px}
+html.fit-screen main .editor>.panel>.inner{background:linear-gradient(110deg,#0e1913,#09110d 75%);border-color:#10261b;box-shadow:inset 0 2px 4px #0009,inset 1px 0 2px #0006;border-radius:2px}
+html.fit-screen main .scope,html.fit-screen main .xy-pad{background:linear-gradient(125deg,#00100b,#031a11 46%,#021009);border-color:#284b3b #0c2116 #31503e #0a1c13;border-width:2px;border-radius:2px;box-shadow:inset 0 3px 7px #000,inset 2px 0 5px #0009,0 1px 0 #758d7d35}
+html.fit-screen main .trace{filter:drop-shadow(0 0 1.2px var(--trace,var(--teal)))}
+html.fit-screen main .grid-line{stroke:#164432;opacity:.8}
+html.fit-screen main .knob .dial{filter:drop-shadow(1px 3px 2px #000);border-radius:50%;background:radial-gradient(ellipse at 38% 26%,#80958a66,#07110a 67%,#000 72%,transparent 74%)}
+html.fit-screen main .knob svg circle:nth-of-type(1){fill:url(#mambKnobRing);stroke:#092017;stroke-width:3}
+html.fit-screen main .knob svg circle:nth-of-type(2){stroke:#13261d;stroke-width:2.3}
+html.fit-screen main .knob svg circle.arc{stroke-width:2.7;filter:drop-shadow(0 0 1px var(--accent))}
+html.fit-screen main .knob svg circle:nth-of-type(4){fill:url(#mambKnobFace);stroke:#75968a;stroke-width:.8}
+html.fit-screen main .knob .needle{stroke:#e5f0e9;stroke-width:2;filter:drop-shadow(0 1px 1px #000)}
+html.fit-screen main .knob .val{text-shadow:0 1px 2px #000;color:#deeee5}
+html.fit-screen main button,html.fit-screen main .download-build{background:linear-gradient(#344139,#17241d 45%,#0b140e);border-color:#607869 #182c20 #030a05 #3c5144;border-radius:3px;color:#d4e2d8;text-shadow:0 1px 2px #000;box-shadow:inset 0 1px 0 #b1c7ba2b,inset 0 -2px 1px #000b,0 2px 3px #000b}
+html.fit-screen main button:hover,html.fit-screen main .download-build:hover{border-color:#6aab91;background:linear-gradient(#3a5043,#1b3425 50%,#0d2015)}
+html.fit-screen main button:active{box-shadow:inset 0 2px 4px #000;background:#10241a}
+html.fit-screen main button.active,html.fit-screen main button[aria-pressed=true]{border-color:var(--accent,var(--teal));background:linear-gradient(#247762,#104d3d 45%,#103429);color:#e9fff7;box-shadow:inset 0 1px 1px #baffdf88,inset 0 0 8px #50efd542,0 0 5px #50efd53b,0 2px 2px #000;text-shadow:0 0 4px #50efd588}
+html.fit-screen main .wave-buttons button.active{background:linear-gradient(#35473e,#0d2c20);box-shadow:inset 0 0 5px #50efd52b,0 0 4px #50efd52b}
+html.fit-screen main .wave-buttons button.active svg path{filter:drop-shadow(0 0 1.3px var(--accent,var(--teal)))}
+html.fit-screen main .panic{background:linear-gradient(#5a303e,#32151f);border-color:#85516a #3e202d #1c0b12}
+html.fit-screen main select{background:linear-gradient(#18271f,#08160e);border-color:#476453 #0b1d12 #4c6253 #09190f;box-shadow:inset 0 2px 3px #0009;color:#d3e3d7;text-shadow:0 1px 1px #000}
+html.fit-screen main input[type=checkbox]{appearance:none;width:12px;height:12px;margin:3px;border:1px solid #54705e;border-radius:2px;background:linear-gradient(#27382c,#0b180f);box-shadow:inset 0 2px 2px #000,0 1px 0 #88a99533;vertical-align:middle;cursor:pointer}
+html.fit-screen main input[type=checkbox]:checked{background:radial-gradient(#d7fff0,#50efd5 35%,#188f73);border-color:#62ebc7;box-shadow:0 0 5px #50efd577,inset 0 1px 2px #e8fff4}
+html.fit-screen main .fader input{width:9px;background:linear-gradient(to top,var(--accent) 0%,var(--accent) var(--fill),#020704 var(--fill),#020704 100%);border-color:#020704;box-shadow:inset 2px 0 3px #000,1px 0 0 #6c88704d}
+html.fit-screen main .fader input::-webkit-slider-thumb{height:20px;background:linear-gradient(#77847b,#36473c 12%,#27372d 48%,#8aa193 50%,#1a2b20 58%,#0c170f);border-color:#6c8172 #243c2c #040b06;box-shadow:0 4px 4px #000c,inset 0 1px 0 #c2d0c533;border-radius:2px}
+html.fit-screen main>.performance-panel{background:linear-gradient(#26382e,#07100a 12%,#0e1d13 85%,#020704);border-top:1px solid #637e6c;box-shadow:inset 0 3px 3px #000,0 -3px 0 #050a06,0 -4px 0 #405b4b}
+html.fit-screen main>.performance-panel h2{background:linear-gradient(#192b20,#0b1a11);color:#d7e7da;border-bottom-color:#142a1a}
+html.fit-screen main>.performance-panel>.inner{background:#030805;border:1px solid #172e1d;border-bottom-color:#526b56;box-shadow:inset 0 4px 8px #000,0 1px 0 #000}
+html.fit-screen main>.performance-panel .white{background:linear-gradient(90deg,#9da99c 0,#d6ddcf 3%,#f0f1e7 9%,#eef0e5 85%,#c4cdbf 96%,#82927f 100%);border:1px solid #465343;border-bottom:5px solid #9da891;border-radius:1px 1px 4px 4px;box-shadow:inset 0 6px 6px #0005,inset 0 -2px 1px #eef6e3,1px 1px 2px #000;position:relative;color:#5a6757}
+html.fit-screen main>.performance-panel .black{background:linear-gradient(90deg,#030704,#1e2922 12%,#0d1710 24%,#101c13 74%,#38463a 87%,#020603);border:1px solid #030704;border-top:2px solid #5c685d;border-bottom:5px solid #020503;border-radius:0 0 3px 3px;box-shadow:2px 5px 3px #000c,inset 0 -3px 0 #39463b;color:#8ea092}
+html.fit-screen main>.performance-panel .white.on{background:linear-gradient(90deg,#1b7964,#8bffe2 12%,#50efd5 85%,#258b70);border-bottom-color:#1d775b;box-shadow:inset 0 4px 7px #03201499,0 0 7px #50efd533}
+html.fit-screen main>.performance-panel .black.on{background:linear-gradient(90deg,#104a36,#2c9b72,#0c3d2b);border-bottom-color:#092818;box-shadow:0 2px 3px #000,0 0 5px #50efd566}
+/* Corrective reconstruction: actual machined control geometry and integrated keybed. */
+html.fit-screen main{padding:0 18px 14px;border-radius:20px;background:linear-gradient(90deg,#4f5854,#161e1b 12px,#101714 24px,#151f1b 97%,#5b625d);box-shadow:inset 0 3px 0 #a8b1a9,inset 0 -12px 0 #020504,inset 10px 0 0 #252e29,inset -10px 0 0 #252e29,0 15px 35px #000}
+html.fit-screen main::before,html.fit-screen main::after{width:13px;top:5px;bottom:10px;border-radius:12px;background:linear-gradient(90deg,#080c0a,#58625c 35%,#222e27 70%,#030705)}
+html.fit-screen main .header{height:70px;padding:3px 6px;grid-template-rows:31px 27px;background:linear-gradient(#28322d,#0b1410 20%,#0e1913 85%,#5c7263 95%,#020604);margin-bottom:0}
+html.fit-screen main .instrument,html.fit-screen main .editor{height:780px}
+html.fit-screen main .editor{grid-template-rows:218px 188px 168px 188px;gap:6px}
+html.fit-screen main .editor>.panel{border-radius:3px;border-color:#5c8772 #233c2d #0a1810;background:linear-gradient(115deg,#202d25,#0b160f);box-shadow:inset 0 2px 1px #9bb9a333,inset 0 -4px 6px #0008,0 3px 4px #0009}
+html.fit-screen main .editor>.panel h2{height:26px;font-size:12px;padding:0 12px;background:transparent;border-bottom:1px solid #426e57;box-shadow:none;letter-spacing:.7px}
+html.fit-screen main .editor>.panel>.inner{margin:4px;border:0;background:transparent;box-shadow:none;padding:6px;height:calc(100% - 36px)}
+html.fit-screen main .knob .dial,html.fit-screen main .editor .panel .knob .dial{width:48px;height:58px;background:none;filter:drop-shadow(1px 3px 2px #0008);overflow:visible}
+html.fit-screen main .knob .physical-knob circle{stroke-width:revert}
+html.fit-screen main .knob .physical-knob circle:nth-of-type(1){fill:none;stroke:#05120b}
+html.fit-screen main .knob .physical-knob .arc{stroke:var(--accent);fill:none;stroke-width:2;filter:drop-shadow(0 0 1px var(--accent))}
+html.fit-screen main .knob .physical-knob .needle{stroke:#ecfff2;stroke-width:2.4}
+html.fit-screen main .knob .val,html.fit-screen main .editor .panel .knob .val{top:59px;font-size:11px}
+html.fit-screen main .knob>label,html.fit-screen main .editor .panel .knob>label{margin-top:17px;font-size:9px;line-height:1.1}
+html.fit-screen main .editor .voice-badge{padding:4px;margin-bottom:4px;font-size:9px}
+html.fit-screen main .editor .voice .select-control{margin-bottom:4px}
+html.fit-screen main .editor .voice .mode-pills{margin-bottom:3px}
+html.fit-screen main .editor .voice .knob-row{margin-top:2px}
+html.fit-screen main .editor .voice-note{margin-top:4px;font-size:7px}
+html.fit-screen main .editor .osc-row .knob .dial{width:38px;height:46px}
+html.fit-screen main .editor .osc-row .knob .val{top:47px;font-size:10px}
+html.fit-screen main .editor .osc-row .knob>label{margin-top:15px;font-size:8px}
+html.fit-screen main .editor .osc-row .scope{height:48px}
+html.fit-screen main .editor .osc-row{min-height:0;height:81px}
+html.fit-screen main .editor .osc-row .osc-knob-cell{padding-top:2px}
+html.fit-screen main .editor .osc-row .wave-buttons{grid-auto-rows:24px}
+html.fit-screen main .editor .osc-row .wave-buttons button{height:24px;min-height:24px}
+html.fit-screen main .editor .lfo-main{margin-bottom:0;grid-template-columns:32px 1fr;gap:5px}
+html.fit-screen main .editor .lfo-main .scope{height:72px}
+html.fit-screen main .editor .lfo-main .wave-buttons button{height:18px;min-height:18px}
+html.fit-screen main .editor .lfo-one .knob .dial,html.fit-screen main .editor .lfo-two .knob .dial{width:41px;height:50px}
+html.fit-screen main .editor .lfo-one .knob .val,html.fit-screen main .editor .lfo-two .knob .val{top:50px}
+html.fit-screen main .editor .lfo-one .knob>label,html.fit-screen main .editor .lfo-two .knob>label{margin-top:16px;font-size:8px}
+html.fit-screen main .editor .filter-envelope>.inner,html.fit-screen main .editor .amp-envelope>.inner{display:grid;grid-template-columns:58% 42%;align-items:center;gap:0}
+html.fit-screen main .editor .filter-envelope .envelope-scope,html.fit-screen main .editor .amp-envelope .envelope-scope{grid-column:2;grid-row:1;height:105px;margin:0;width:100%}
+html.fit-screen main .editor .env-knobs{grid-column:1;grid-row:1;padding:0 4px;gap:1px}
+html.fit-screen main .editor .env-knobs .knob .dial{width:53px;height:64px}
+html.fit-screen main .editor .env-knobs .knob .val{top:65px}
+html.fit-screen main .editor .filter-scope{height:138px}
+html.fit-screen main .editor .filter-layout{grid-template-columns:65px minmax(100px,.85fr) minmax(180px,1.4fr);gap:6px}
+html.fit-screen main .editor .filter-knobs{gap:6px 3px;padding-top:0}
+html.fit-screen main .editor .filter-knobs .knob .dial{width:39px;height:47px}
+html.fit-screen main .editor .filter-knobs .knob .val{top:47px;font-size:10px}
+html.fit-screen main .editor .filter-knobs .knob>label{margin-top:14px;font-size:8px}
+html.fit-screen main .editor .filter-types{gap:4px}
+html.fit-screen main .editor .filter-types button{min-height:20px;height:20px}
+html.fit-screen main .editor .eq-panel .scope{height:48px;margin-bottom:6px}
+html.fit-screen main .editor .eq-panel .knob-row{margin-top:0}
+html.fit-screen main .editor .amp-panel .knob-row{margin-top:10px}
+html.fit-screen main .editor .mod-panel .knob-row{margin-top:4px}
+html.fit-screen main .editor .mod-panel .knob .dial{width:37px;height:45px}
+html.fit-screen main .editor .mod-panel .knob .val{top:45px;font-size:10px}
+html.fit-screen main .editor .mod-panel .knob>label{margin-top:14px;font-size:8px}
+html.fit-screen main .editor .routing .scope{height:42px;margin-bottom:3px}
+html.fit-screen main .editor .route{min-height:49px;padding:2px}
+html.fit-screen main .editor .route .knob .dial{width:30px;height:36px}
+html.fit-screen main .editor .route .knob .val{top:35px;font-size:8px}
+html.fit-screen main .editor .route .knob>label{margin-top:9px;font-size:6px}
+html.fit-screen main .editor .routing .routing-note{font-size:6px;margin-top:1px}
+html.fit-screen main .editor .delay-panel .knob-row{margin:0}
+html.fit-screen main .editor .delay-panel .knob .dial{width:31px;height:38px}
+html.fit-screen main .editor .delay-panel .knob .val{top:38px;font-size:9px}
+html.fit-screen main .editor .delay-panel .knob>label{margin-top:12px;font-size:7px}
+html.fit-screen main .editor .reverb-panel>.inner{grid-template-columns:130px minmax(0,1fr);padding:5px}
+html.fit-screen main .editor .reverb-knobs{grid-auto-rows:68px;gap:0 4px}
+html.fit-screen main .editor .reverb-knobs .knob .dial{width:38px;height:46px}
+html.fit-screen main .editor .reverb-knobs .knob .val{top:46px;font-size:10px}
+html.fit-screen main .editor .reverb-knobs .knob>label{margin-top:14px;font-size:8px}
+html.fit-screen main .editor .xy-one .xy-pad{height:138px;max-height:138px}
+html.fit-screen main .editor .xy-two .xy-pad{height:113px;max-height:113px}
+html.fit-screen main .scope,html.fit-screen main .xy-pad{border:4px solid #111d15;outline:1px solid #3f5b48;box-shadow:inset 0 5px 9px #000b,0 2px 1px #000;filter:none}
+html.fit-screen main .faders{height:100%;padding-bottom:0;align-items:flex-start}
+html.fit-screen main .fader{height:166px;width:60px;padding-top:0}
+html.fit-screen main .fader-well{position:absolute;top:4px;height:132px;left:25px;width:10px;pointer-events:none;background:#010503;border:2px solid #1f3426;border-right-color:#637a68;border-radius:5px;box-shadow:inset 2px 0 4px #000,1px 1px 0 #8a9b8533}
+html.fit-screen main .fader-ruler{position:absolute;left:-11px;top:0;bottom:0;width:5px;background:repeating-linear-gradient(to bottom,#759480 0 1px,transparent 1px 10px)}
+html.fit-screen main .physical-slider{position:absolute;left:-17px;width:40px;height:22px;top:calc(100% - var(--fill));transform:translateY(-50%);border:1px solid #80968a;border-bottom:5px solid #132019;border-radius:2px;background:linear-gradient(#919e94,#455b4c 15%,#253c2d 43%,#102219 50%,#8aab97 55%,#2b4634 80%,#0b150e);box-shadow:0 5px 4px #000c,inset 0 1px 0 #c3d0bf55}
+html.fit-screen main .physical-slider i{display:block;border-top:1px solid #d3eee1;margin-top:8px}
+html.fit-screen main .fader input{position:absolute;top:0;left:0;width:60px;height:139px;opacity:0;margin:0;z-index:2}
+html.fit-screen main .fader .val{margin-top:143px;font-size:11px}
+html.fit-screen main .fader label{font-size:9px;margin-top:-7px}
+html.fit-screen main button{background:linear-gradient(#637367 0,#344c3c 9%,#1b3023 55%,#112017 85%,#030806 86%);border:1px solid #7b9180;border-right-color:#172c1f;border-bottom:3px solid #030905;box-shadow:0 3px 3px #000b,inset 0 1px 0 #a2b7a733}
+html.fit-screen main button.active,html.fit-screen main button[aria-pressed=true]{background:linear-gradient(#68e3c2,#167d63 13%,#0c4a3b 80%,#062519);box-shadow:0 2px 3px #000,0 0 6px #50efd54a,inset 0 1px 1px #c6fff0;border-color:var(--accent,var(--teal));border-bottom-color:#082b20}
+html.fit-screen main>.performance-panel{height:210px;margin-top:7px;background:linear-gradient(#5a7262,#111f17 5%,#08140c 85%,#030705);border-top:3px solid #849b85;border-radius:3px 3px 12px 12px;box-shadow:0 -5px 0 #030806,0 -6px 0 #4f6757,inset 0 -8px 0 #010402}
+html.fit-screen main>.performance-panel h2{height:23px}
+html.fit-screen main>.performance-panel>.inner{position:relative;display:grid;grid-template-columns:190px minmax(0,1fr);grid-template-rows:1fr 9px;gap:2px 15px;height:171px;padding:7px 8px;margin:4px 8px;border:0;background:linear-gradient(90deg,#101f16,#020805 185px,#101b13 190px);box-shadow:inset 0 3px 6px #000}
+html.fit-screen main>.performance-panel .keyboard{grid-column:2;grid-row:1;height:143px;min-height:143px;max-height:143px;width:100%;margin:0;align-self:start;border-top:5px solid #020704}
+html.fit-screen main>.performance-panel .keyboard-note{grid-column:2;grid-row:2;margin:0;font-size:7px;line-height:1}
+html.fit-screen main>.performance-panel .white{background:linear-gradient(90deg,#9ca795,#e1e2d4 5%,#f4f1e4 18%,#e8e8d9 90%,#a6af9c);border-bottom:9px solid #b1b49e;border-radius:1px 1px 5px 5px;box-shadow:inset 0 8px 8px #0006,inset 0 -2px 0 #fff9dd,2px 3px 2px #000b;color:#606c5b}
+html.fit-screen main>.performance-panel .black{height:66%;background:linear-gradient(90deg,#020503,#3c453d 13%,#0d140f 20%,#101a12 80%,#5e695c 89%,#020502);border-bottom:9px solid #030603;box-shadow:3px 8px 3px #000b,inset 0 -3px 0 #45503f;border-radius:0 0 4px 4px}
+.performance-wheels{grid-column:1;grid-row:1/3;display:grid;grid-template-columns:50px 50px 70px;gap:6px;align-items:center;color:#c1d3c4}.wheel-unit{height:149px;text-align:center}.wheel-unit label,.octave-unit>span{font-size:10px;letter-spacing:1px}.wheel-slot{position:relative;height:126px;width:37px;margin:6px auto;background:#010503;border:3px solid #25392a;border-right-color:#5c6f5b;border-radius:6px;box-shadow:inset 3px 0 6px #000}.wheel-drum{position:absolute;inset:4px 3px;pointer-events:none;border-radius:8px;background:repeating-linear-gradient(to bottom,transparent 0 2px,#90a58c 2px 3px,#182c1d 3px 4px),linear-gradient(#030704,#263d2b 20%,#698362 48%,#1e3622 75%,#020503);box-shadow:inset 2px 0 3px #000,inset -2px 0 3px #000;transform:translateY(calc(var(--wheel,0)*-3px))}.wheel-slot input{position:absolute;inset:0;width:100%;height:100%;opacity:0;writing-mode:vertical-lr;direction:rtl;cursor:ns-resize;z-index:2;touch-action:none}.octave-unit{text-align:center}.octave-unit output{display:block;color:#50efd5;text-shadow:0 0 4px #50efd5;margin:12px 0}.octave-unit>div{display:flex;gap:4px}.octave-unit button{width:30px;min-width:0;font-size:17px!important;padding:0!important}
+html.fit-screen.keyboard-hidden main .instrument,html.fit-screen.keyboard-hidden main .editor{height:986px}
+html.fit-screen.keyboard-hidden main .editor{grid-template-rows:260px 244px 212px 252px}
+html.fit-screen.keyboard-hidden main>.performance-panel{height:0;margin:0;border-width:0}
+html.fit-screen.keyboard-hidden main .editor .filter-envelope .envelope-scope,html.fit-screen.keyboard-hidden main .editor .amp-envelope .envelope-scope{height:145px}
+html.fit-screen.keyboard-hidden main .editor .panel .knob .dial{width:55px;height:67px}
+html.fit-screen.keyboard-hidden main .editor .panel .knob .val{top:68px}
+html.fit-screen.keyboard-hidden main .editor .osc-row .knob .dial{width:43px;height:52px}
+html.fit-screen.keyboard-hidden main .editor .osc-row .knob .val{top:53px}
+html.fit-screen.keyboard-hidden main .editor .route .knob .dial{width:33px;height:40px}
+html.fit-screen.keyboard-hidden main .editor .route .knob .val{top:40px}
+html.fit-screen.keyboard-hidden main .editor .reverb-knobs{grid-auto-rows:90px}
+.wheel-drum{background:linear-gradient(to bottom,#020502,transparent 25%,#9eac8b55 48%,transparent 75%,#010401),repeating-linear-gradient(to bottom,#0c190e 0 2px,#6b7e60 2px 3px,#142b18 3px 5px);box-shadow:inset 4px 0 4px #000,inset -4px 0 4px #000;border-left:1px solid #84917c;border-right:1px solid #283d29}.wheel-drum::after{content:"";position:absolute;left:3px;right:3px;top:50%;border-top:2px solid #a3b29b;box-shadow:0 1px 1px #000}
+html.fit-screen main .editor .delay-panel>.inner{position:relative;padding-top:3px}
+html.fit-screen main .editor .delay-panel .on-switch{position:absolute;right:5px;top:4px}
+html.fit-screen main .editor .delay-panel>.inner>.select-control{width:calc(100% - 70px);margin-bottom:1px}
+html.fit-screen.keyboard-hidden main .editor .lfo-main .scope{height:90px}
+html.fit-screen.keyboard-hidden main .editor .lfo-one .knob .dial,html.fit-screen.keyboard-hidden main .editor .lfo-two .knob .dial{width:48px;height:58px}
+html.fit-screen.keyboard-hidden main .editor .lfo-one .knob .val,html.fit-screen.keyboard-hidden main .editor .lfo-two .knob .val{top:59px}
+html.fit-screen.keyboard-hidden main .editor .eq-panel .scope{height:80px;margin-bottom:10px}
+html.fit-screen.keyboard-hidden main .editor .delay-panel .knob .dial{width:38px;height:46px}
+html.fit-screen.keyboard-hidden main .editor .delay-panel .knob .val{top:47px}
+html.fit-screen.keyboard-hidden main .editor .delay-panel .knob>label{margin-top:14px;font-size:8px}
+html.fit-screen.keyboard-hidden main .editor .delay-panel .knob-row{margin:3px 0}
+html.fit-screen main .editor .delay-panel>.inner{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:25px 76px 25px;align-content:center;gap:3px}
+html.fit-screen main .editor .delay-panel .on-switch{position:static;float:none}
+html.fit-screen main .editor .delay-panel>.inner>.on-switch{position:absolute;top:4px;right:4px}
+html.fit-screen main .editor .delay-panel>.inner>.select-control{grid-column:1/7;grid-row:1;margin:0;width:calc(100% - 72px)}
+html.fit-screen main .editor .delay-panel .knob-row{grid-column:1/5;grid-row:2;margin:2px 0;gap:1px;align-self:center}
+html.fit-screen main .editor .delay-panel .knob-row:last-child{grid-column:5/7}
+html.fit-screen main .editor .delay-sync{grid-column:1/7;grid-row:3;justify-content:center}
+html.fit-screen main .editor .delay-panel .knob .dial{width:38px;height:46px}
+html.fit-screen main .editor .delay-panel .knob .val{top:47px;font-size:9px}
+html.fit-screen main .editor .delay-panel .knob>label{margin-top:13px;font-size:7px}
+html.fit-screen.keyboard-hidden main .editor .lfo-one .knob>label,html.fit-screen.keyboard-hidden main .editor .lfo-two .knob>label{margin-top:13px}
+html.fit-screen.keyboard-hidden main .editor .delay-panel .knob .dial{width:40px;height:48px}
+html.fit-screen.keyboard-hidden main .editor .delay-panel .knob .val{top:49px}
+html.fit-screen.keyboard-hidden main .editor .delay-panel .knob>label{margin-top:14px;font-size:7px}
+html.fit-screen main .editor .voice .voice-badge{padding:2px;margin-bottom:3px}
+html.fit-screen main .editor .voice .select-control{margin-bottom:2px}
+html.fit-screen main .editor .voice .mode-pills{margin-bottom:1px}
+html.fit-screen main .editor .voice .voice-note{font-size:8px;line-height:1.2;margin-top:1px}
+/* Approved Prototype B rollout, plus approved brighter screens, distinct bezels and heavier labels. */
+html.fit-screen body{background:#080a09}
+html.fit-screen main{padding:0 28px 14px;background:#101413;border-radius:9px 9px 7px 7px;box-shadow:inset 0 2px 0 #505653,inset 0 -9px 0 #030504,0 14px 18px #0009;outline:1px solid #020504}
+html.fit-screen main::before,html.fit-screen main::after{width:24px;top:2px;bottom:0;border-radius:7px 1px 1px 4px;background:linear-gradient(90deg,#0c0e0d 0 3px,#393c3a 3px 4px,#252525 5px 20px,#121513 22px);box-shadow:inset 0 1px 0 #535753}
+html.fit-screen main::before{left:0}html.fit-screen main::after{right:0}
+html.fit-screen main .editor>.panel,html.fit-screen main>.performance-panel{background:#07120e;border-radius:2px;border-color:#55776d #29463c #192e26 #44645b;box-shadow:inset 0 1px 0 #0f2b22,inset 0 -2px 2px #010503}
+html.fit-screen main .editor>.panel h2{font-weight:700;color:#d4e4db;letter-spacing:.4px;background:linear-gradient(#12201b 0,#0b1511 35%,#07120e);border-bottom:1px solid #28574b;text-shadow:0 1px 1px #000}
+html.fit-screen main .editor>.panel>.inner{background:transparent;border-color:transparent;box-shadow:none}
+html.fit-screen main .knob .dial,html.fit-screen main .editor .panel .knob .dial{background:none;filter:none}
+html.fit-screen main .knob .physical-knob .needle{stroke:#e0eae4;stroke-width:1.5;filter:none}
+html.fit-screen main .knob .physical-knob .arc{filter:drop-shadow(0 0 .6px var(--accent));stroke-linecap:round}
+html.fit-screen main .fader-well{width:6px;left:27px;height:132px;border:1px solid #000;border-right-color:#10271b;border-radius:1px;background:#010403;box-shadow:inset 1px 0 2px #000}
+html.fit-screen main .fader-illumination{position:absolute;left:1px;bottom:0;width:2px;height:var(--fill);background:#3fe3c7;box-shadow:0 0 2px #2ae0bc55}
+html.fit-screen main .physical-slider{left:-12px;width:28px;height:14px;border:1px solid #46524b;border-top-color:#76837a;border-bottom:3px solid #0b110d;border-radius:1px;background:linear-gradient(#49564e 0 1px,#303e35 2px 9px,#222d26 10px);box-shadow:0 2px 1px #000a}
+html.fit-screen main button,html.fit-screen main .download-build{border:1px solid #49544e;border-right-color:#16211a;border-bottom:3px solid #020604;border-radius:1px;background:linear-gradient(#454e49 0 1px,#323635 2px,#242b27 80%);box-shadow:0 1px 1px #000b,inset 0 1px 0 #5b685d66;color:#c9d8ce;text-shadow:0 1px 1px #000}
+html.fit-screen main button:hover{border-top-color:#789a88;background:linear-gradient(#4b5e52 0 1px,#343f38 2px,#242d27 80%)}
+html.fit-screen main button.active,html.fit-screen main button[aria-pressed=true]{background:linear-gradient(#3a5146 0 1px,#293a32 2px,#1b2a22 80%);border-color:var(--accent,#54c4ad);border-bottom-color:#0a2418;box-shadow:0 1px 1px #000b,inset 0 0 3px #50efd533;color:#dcfff0}
+html.fit-screen main .wave-buttons button.active{background:#18332b;box-shadow:inset 0 0 4px #50efd530,0 0 2px #50efd533}
+html.fit-screen main select{background:linear-gradient(#252d28,#101713);border-color:#3d4d43 #0b130e #34453a;box-shadow:inset 0 1px 2px #0009}
+html.fit-screen main .scope,html.fit-screen main .xy-pad{background:#041d11;border:4px solid #17201b;border-top-color:#38443d;border-right-color:#222e26;border-bottom-color:#050a06;border-radius:1px;outline:1px solid #48524d;box-shadow:0 2px 1px #000b,inset 0 3px 6px #0009,inset 0 0 16px #1eb47825}
+html.fit-screen main .grid-line{stroke:#163b29;opacity:.85}
+html.fit-screen main .trace{filter:drop-shadow(0 0 2px var(--trace,var(--teal)));stroke-width:2.3}
+html.fit-screen main .scopepoint{filter:drop-shadow(0 0 1px var(--trace,var(--teal)))}
+html.fit-screen main .header{position:relative;height:70px;grid-template-columns:700px 480px minmax(0,1fr);grid-template-rows:40px 24px;gap:3px 8px;padding:0 6px;background:#101513;box-shadow:0 1px 0 #233a32;border-radius:0}
+html.fit-screen main .brand{position:relative;grid-column:1;grid-row:1;font-size:25px;font-weight:700;align-self:center;padding:0;letter-spacing:.15px;text-shadow:0 1px 2px #000;display:flex;align-items:center;gap:0}
+html.fit-screen main .brand span:not(.cabinet-vents){font-size:20px;font-weight:700;margin-left:12px}
+html.fit-screen main .brand small{font-size:9px;margin-left:8px}
+html.fit-screen main .cabinet-vents{display:block!important;position:absolute;right:8px;top:0;width:95px;height:30px;margin:0!important;background:repeating-linear-gradient(to bottom,#010503 0 3px,#38423c 3px 4px,#111914 4px 6px);border:1px solid #111a14;box-shadow:inset 0 1px 2px #000;border-radius:2px}
+html.fit-screen main .header-meta{grid-column:2;grid-row:1;display:block;align-self:center;margin:0}
+html.fit-screen main .patch-lcd-housing{display:grid;grid-template-columns:30px minmax(0,1fr) 30px;gap:8px;align-items:center;width:100%;height:36px}
+html.fit-screen main .patch-arrow{height:32px;min-height:32px;padding:0;font-size:11px;color:#50efd5}
+html.fit-screen main .patch-readout{height:34px;min-height:34px;padding:4px 9px;gap:9px;border:2px solid #1c2e23;border-top-color:#010604;border-right-color:#526557;background:#03130b;box-shadow:inset 0 3px 6px #0009,inset 0 0 9px #1eb47822,0 1px 0 #3b494055;border-radius:1px;overflow:hidden}
+html.fit-screen main .patch-readout>span{font-size:9px;white-space:nowrap}
+html.fit-screen main #hardwarePatchNumber{color:#50efd5;font:11px Orbitron,monospace;font-weight:600}
+html.fit-screen main #currentPatchName{font:11px Orbitron,monospace;font-weight:600;color:#73e9d0;max-width:210px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+html.fit-screen main #currentPatchCategory{font-size:7px;max-width:80px;overflow:hidden;white-space:nowrap;color:#90b39f}
+html.fit-screen main .header-meta .status{position:absolute;left:6px;bottom:3px;font-size:9px;max-width:680px}
+html.fit-screen main .toolbar{grid-column:3;grid-row:1;gap:5px;justify-content:flex-end;align-items:center;flex-wrap:nowrap}
+html.fit-screen main .toolbar button,html.fit-screen main .toolbar .download-build{height:34px;min-height:34px;max-width:105px;font-size:9px;font-weight:600;padding:3px 6px;text-align:center;white-space:normal;display:flex;align-items:center;justify-content:center}
+html.fit-screen main .subcontrols{grid-column:2/4;grid-row:2;gap:5px;justify-content:flex-end}
+html.fit-screen main .audio-pilot{width:8px;height:8px;min-width:8px;background:#183027;border:1px solid #3b5145;border-radius:50%;margin-left:5px}
+html.fit-screen main .audio-pilot.running{background:#a9fff0;border-color:#4ff1d4;box-shadow:0 0 5px #50efd5,0 0 7px #50efd577}
+html.fit-screen main>.performance-panel{background:#0c1410;border-top-color:#53675b;border-radius:2px 2px 5px 5px;box-shadow:0 -3px 0 #020604,0 -4px 0 #384b3f,inset 0 -7px 0 #010402}
+html.fit-screen main>.performance-panel h2{font-weight:700;color:#d4e4db;background:#101a14}
+html.fit-screen main>.performance-panel>.inner{background:linear-gradient(90deg,#101713,#060c08 185px,#101613 190px)}
+
+html.fit-screen main .trace{filter:drop-shadow(0 0 1.5px var(--trace,var(--teal))) drop-shadow(0 0 4px var(--trace,var(--teal)))}
+html.fit-screen main .patch-arrow svg{display:block;margin:auto}
+/* Screen-printed legends: consistent heavy weight throughout panels, controls and editors. */
+html.fit-screen body,html.fit-screen body :where(button,select,input,label,output,span,p,strong,em,a,h1,h2,h3,h4,th,td,small,div,text,tspan){font-weight:700!important}
+html.fit-screen main :is(label,button,.val,h1,h2,.voice-note,.routing-note){text-shadow:none}
+/* Reference-proportioned header: larger printed brand, grille, central LCD, then switches. */
+html.fit-screen main .header{grid-template-columns:850px 480px minmax(0,1fr)}
+html.fit-screen main .brand{font-size:31px}
+html.fit-screen main .brand span:not(.cabinet-vents){font-size:25px}
+html.fit-screen main .cabinet-vents{right:16px;width:125px}

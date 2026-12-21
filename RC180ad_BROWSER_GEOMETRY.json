@@ -1,0 +1,73 @@
+{
+  "rectangles": {
+    "trackBank": {
+      "x": 14,
+      "y": 75,
+      "width": 425,
+      "height": 138
+    },
+    "transport": {
+      "x": 941,
+      "y": 286,
+      "width": 319,
+      "height": 220
+    },
+    "auto": {
+      "x": 14,
+      "y": 634,
+      "width": 415,
+      "height": 290
+    },
+    "tape": {
+      "x": 434,
+      "y": 634,
+      "width": 205,
+      "height": 290
+    },
+    "mc": {
+      "x": 644,
+      "y": 634,
+      "width": 160,
+      "height": 290
+    },
+    "scrub": {
+      "x": 809,
+      "y": 634,
+      "width": 127,
+      "height": 290
+    },
+    "fx": {
+      "x": 941,
+      "y": 634,
+      "width": 235,
+      "height": 290
+    },
+    "master": {
+      "x": 1181,
+      "y": 634,
+      "width": 79,
+      "height": 290
+    },
+    "scope1": {
+      "x": 1270,
+      "y": 75,
+      "width": 275,
+      "height": 278
+    },
+    "scope2": {
+      "x": 1270,
+      "y": 360,
+      "width": 275,
+      "height": 278
+    },
+    "scope3": {
+      "x": 1270,
+      "y": 645,
+      "width": 275,
+      "height": 279
+    }
+  },
+  "errors": [],
+  "mixSelectors": 20,
+  "fxSelectors": 5
+}

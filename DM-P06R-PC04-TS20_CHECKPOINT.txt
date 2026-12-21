@@ -1,0 +1,6 @@
+DM-P06R-PC04-TS20 — VISUAL REFINEMENT UAT
+Source: verified TS19 UFX-A-SCOPE Restoration archive.
+Scope: grey reel/cassette/UFO, reel window/spindle distinction, larger UFO, UFX controls +3px, swap track headings and scribble strips, longer matched LEVEL/meter, tape direction arrow +5px, remove TAPE LOOP cassette cover marking and raise its arrow 20px.
+Protected: recorder, audio/DSP, state, navigation, scope flight/gesture physics.
+Verification: 933 tests passed, 10 pre-existing failures (9 unavailable historical fixtures, 1 TS07 legacy title assertion), no additional failures. Chromium navigation blocked by environment; Windows/Edge visual UAT required.
+Changed production: index.html, fourtrack-wireframe.js (UFO artwork only), visual/refinement.js (cassette cover artwork only), visual/ts08-scope-icons.js (scope icon SVG artwork only). Added visual/ts20-visual-refinement.css and visual/ts20-checkpoint.js. Test updates: tests/unit/ts08-scope-icons.test.js, ts09-scope-gesture.test.js, ts17-lower-cover.test.js, ts18-lower-cover.test.js, ts19-ufx-restoration.test.js; added ts20-visual-refinement.test.js.

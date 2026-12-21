@@ -1,0 +1,44 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const source=fs.readFileSync(path.resolve(__dirname,'../../fourtrack-wireframe.js'),'utf8');
+const html=fs.readFileSync(path.resolve(__dirname,'../../index.html'),'utf8');
+const helper=require('../../polyloop-sequential-capture.js');
+const stage2a=fs.readFileSync('/mnt/data/rc180bq_stage2a/fourtrack-wireframe.js','utf8');
+const {stripStage2BWriter}=require('./rc180bq-stage2b-test-utils');
+const extract=(s,start,end)=>s.slice(s.indexOf(start),s.indexOf(end,s.indexOf(start)));
+const writer=extract(source,'function writePcmFrame(rec,incoming){','function pcmRecToBuffer(rec){');
+const oldWriter=extract(stage2a,'function writePcmFrame(rec,incoming){','function pcmRecToBuffer(rec){');
+function harness({kind='new-polyloop',channels=1,capacity=12,ring=4,velocity=1,pass='CONTINUOUS',sos=false}={}){
+ const pcm=Array.from({length:channels},()=>new Float32Array(capacity));
+ const owner={kind,channels,maximumCaptureFrames:capacity,pcm};
+ if(kind==='new-polyloop')owner.sequential=helper.createBoundedSequentialCapture({channels,frameCapacity:capacity,pcm});
+ const ringPcm=Array.from({length:channels},()=>new Float32Array(ring));
+ const rec={track:0,channels,pcm:ringPcm,loopSamples:ring,loopLength:ring/10,writeSample:0,writePosSeconds:0,physicalDistance:0,onePassDistance:ring/10,samplesWritten:0,overdub:sos,captureOwnership:owner};
+ const state={transport:'RECORDING',mode:kind==='fixed-loop'?'fixed':'poly',tos:{pass,loopOn:true},tracks:[{position:0,sos}]};
+ const c={state,recordingPaused:false,recordingStopRequested:false,audioCtx:{sampleRate:10},currentTransportVelocity:()=>velocity,effectiveTapeSpeed:()=>velocity,sampleLinear:(arr,x)=>{const a=Math.max(0,Math.min(arr.length-1,x)),i=Math.floor(a),f=a-i;return (arr[i]||0)*(1-f)+(arr[Math.min(arr.length-1,i+1)]||0)*f},clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),wrapTapePosition:(pos,len)=>((pos%len)+len)%len,queueMicrotask:()=>{},refreshContinuousSosMonitor:()=>{},stopTrackRecording:()=>{throw Error('ONE PASS should not stop new capture')},SoundFactorySequentialCapture:helper,Math,Float32Array};
+ vm.createContext(c);vm.runInContext(writer,c);
+ return {c,rec,owner,append:(...blocks)=>c.writePcmFrame(rec,blocks.map(a=>Float32Array.from(a)))};
+}
+const data=(arr)=>Array.from(arr);
+for(const kind of ['fixed-loop','established-polyloop','new-polyloop'])test(`routing ${kind} ring compatibility`,()=>{
+ const h=harness({kind});h.append([1,2,3,4,5,6]);assert.deepEqual(data(h.rec.pcm[0]),[5,6,3,4]);assert.equal(h.rec.samplesWritten,6);
+ assert.equal(!!h.owner.sequential,kind==='new-polyloop');
+ if(h.owner.sequential)assert.deepEqual(data(h.owner.pcm[0]).slice(0,6),[1,2,3,4,5,6]);
+});
+test('single shared generation: normal mono and ring wrap twice',()=>{const h=harness({capacity:12});h.append([1,2,3]);h.append([4,5,6]);h.append([7,8,9]);assert.deepEqual(data(h.owner.pcm[0]).slice(0,9),[1,2,3,4,5,6,7,8,9]);assert.deepEqual(data(h.rec.pcm[0]),[9,6,7,8]);assert.equal(h.owner.sequential.acceptedFrameCount,9)});
+test('same generated stereo physical values, aligned across wrap',()=>{const h=harness({channels:2});h.append([1,2,3],[101,102,103]);h.append([4,5,6],[104,105,106]);assert.deepEqual(data(h.owner.pcm[0]).slice(0,6),[1,2,3,4,5,6]);assert.deepEqual(data(h.owner.pcm[1]).slice(0,6),[101,102,103,104,105,106]);assert.deepEqual(data(h.rec.pcm[0]),[5,6,3,4]);assert.deepEqual(data(h.rec.pcm[1]),[105,106,103,104]);assert.equal(h.owner.sequential.acceptedFrameCount,6)});
+test('exact capacity and further ring writing cannot alter temporary PCM',()=>{const h=harness({capacity:4});h.append([1,2]);h.append([3,4]);assert.equal(h.owner.sequential.capacityComplete,true);h.append([5,6,7]);assert.deepEqual(data(h.owner.pcm[0]),[1,2,3,4]);assert.equal(h.owner.sequential.acceptedFrameCount,4);assert.deepEqual(data(h.rec.pcm[0]),[1,2,3,4])});
+test('partial final block clipping and overflow',()=>{const h=harness({capacity:5});h.append([1,2,3,4]);h.append([5,6,7]);assert.deepEqual(data(h.owner.pcm[0]),[1,2,3,4,5]);assert.equal(h.owner.sequential.acceptedFrameCount,5)});
+test('physical frame count differs from input at slower speed',()=>{const h=harness({velocity:.5});h.append([1,2,3,4]);assert.equal(h.rec.samplesWritten,2);assert.equal(h.owner.sequential.acceptedFrameCount,2);assert.deepEqual(data(h.owner.pcm[0]).slice(0,2),[1,4])});
+test('physical frame count differs from input at faster speed',()=>{const h=harness({velocity:2});h.append([1,2,3,4]);assert.equal(h.rec.samplesWritten,8);assert.equal(h.owner.sequential.acceptedFrameCount,8);assert.equal(h.owner.pcm[0][0],1);assert.equal(h.owner.pcm[0][7],4)});
+test('paused capture cannot advance, resume appends contiguously',()=>{const h=harness();h.append([1,2]);h.c.recordingPaused=true;h.append([90,91]);h.c.recordingPaused=false;h.append([3,4]);assert.deepEqual(data(h.owner.pcm[0]).slice(0,4),[1,2,3,4]);assert.equal(h.owner.sequential.acceptedFrameCount,4)});
+test('new tape ONE PASS cannot end at compatibility ring',()=>{const h=harness({pass:'ONE PASS'});h.append([1,2,3,4,5,6,7,8]);assert.equal(h.owner.sequential.acceptedFrameCount,8);assert.equal(h.c.recordingStopRequested,false)});
+test('empty new SOS source capture is raw generated PCM',()=>{const h=harness({sos:true});h.append([.5,.25]);assert.deepEqual(data(h.owner.pcm[0]).slice(0,2),[.5,.25]);assert.equal(h.c.state.tracks[0].sos,true)});
+test('compatibility SOS remains ring policy',()=>{const h=harness({kind:'established-polyloop',sos:true});h.append([.5]);assert.equal(h.rec.pcm[0][0],.42500001192092896);assert.equal(h.owner.sequential,undefined)});
+test('no temporary publication or loop mutation',()=>{const h=harness();h.append([1,2]);assert.equal(h.c.state.tracks[0].loopLength,undefined);assert.equal(h.c.state.tracks[0].waveform,undefined);assert.equal(h.c.trackAudioBuffers,undefined)});
+test('direct browser load precedes production writer',()=>assert.match(html,/<script src="polyloop-sequential-capture\.js"><\/script><script src="polyloop-freeze\.js"><\/script><script src="source-stretch\.js"><\/script><script src="fourtrack-wireframe\.js"><\/script>/));
+test('browser and Node export same helper implementation',()=>{const code=fs.readFileSync(path.resolve(__dirname,'../../polyloop-sequential-capture.js'),'utf8');const c={window:{},Float32Array,Number,Array,RangeError,TypeError,Error};vm.createContext(c);vm.runInContext(code,c);const o=c.window.SoundFactorySequentialCapture.createBoundedSequentialCapture({channels:1,frameCapacity:2});assert.equal(o.appendPhysicalFrames([new Float32Array([1,2])]).acceptedFrameCount,2)});
+test('only authorised Stage 2B writer delta',()=>assert.equal(stripStage2BWriter(writer),oldWriter));
+test('STOP retains circular compatibility publication',()=>{assert.match(source,/const b=pcmRecToBuffer\(rec\)/);assert.match(source,/trackAudioBuffers\[i\]=b/);assert.match(source,/state\.tracks\[i\]\.loopLength=newCandidate\?b\.duration:rec\.loopLength/)});
+test('legacy callback retains original PCM acceptance',()=>assert.match(source,/if\(!rec\.recordToken\)\{if\(!rec\.captureCutoff\)writePcmFrame\(rec,m\.channels\|\|\[\]\)/));
+test('no second resampler, no publication in sequential helper',()=>{const s=fs.readFileSync(path.resolve(__dirname,'../../polyloop-sequential-capture.js'),'utf8');assert.doesNotMatch(s,/sampleLinear|trackAudioBuffers|stopTrackRecording|loopLength|frameTime|resampl|currentTransportVelocity/)});

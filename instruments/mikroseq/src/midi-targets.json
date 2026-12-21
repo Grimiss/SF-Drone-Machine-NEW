@@ -1,0 +1,1805 @@
+[
+  {
+    "id": "voiceMode",
+    "label": "Voice mode",
+    "category": "Performance",
+    "type": "select",
+    "min": 0,
+    "max": 2,
+    "default": "poly",
+    "options": [
+      {
+        "value": "poly",
+        "label": "POLY"
+      },
+      {
+        "value": "mono",
+        "label": "MONO"
+      },
+      {
+        "value": "unison",
+        "label": "UNISON"
+      }
+    ]
+  },
+  {
+    "id": "drift",
+    "label": "Analogue drift",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 18,
+    "step": 1
+  },
+  {
+    "id": "vib",
+    "label": "Vibrato",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 7,
+    "step": 1
+  },
+  {
+    "id": "ring",
+    "label": "Ring modulation",
+    "category": "Oscillators",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 0,
+    "step": 1
+  },
+  {
+    "id": "wave1",
+    "label": "OSC1 waveform",
+    "category": "Oscillators",
+    "type": "select",
+    "min": 0,
+    "max": 6,
+    "default": "saw",
+    "options": [
+      {
+        "value": "saw",
+        "label": "SAW"
+      },
+      {
+        "value": "pulse",
+        "label": "PULSE"
+      },
+      {
+        "value": "triangle",
+        "label": "TRIANGLE"
+      },
+      {
+        "value": "sine",
+        "label": "SINE"
+      },
+      {
+        "value": "dwgs1",
+        "label": "DIGITAL GLASS"
+      },
+      {
+        "value": "dwgs2",
+        "label": "DIGITAL VOX"
+      },
+      {
+        "value": "dwgs3",
+        "label": "DIGITAL BELL"
+      }
+    ]
+  },
+  {
+    "id": "pw",
+    "label": "OSC1 Reshape",
+    "category": "Oscillators",
+    "type": "range",
+    "min": 10,
+    "max": 90,
+    "default": 50,
+    "step": 1
+  },
+  {
+    "id": "pwm",
+    "label": "OSC1 PWM depth",
+    "category": "Oscillators",
+    "type": "range",
+    "min": 0,
+    "max": 45,
+    "default": 0,
+    "step": 1
+  },
+  {
+    "id": "wave2",
+    "label": "OSC2 waveform",
+    "category": "Oscillators",
+    "type": "select",
+    "min": 0,
+    "max": 2,
+    "default": "saw",
+    "options": [
+      {
+        "value": "saw",
+        "label": "SAW"
+      },
+      {
+        "value": "pulse",
+        "label": "PULSE"
+      },
+      {
+        "value": "triangle",
+        "label": "TRIANGLE"
+      }
+    ]
+  },
+  {
+    "id": "oct2",
+    "label": "OSC2 octave",
+    "category": "Oscillators",
+    "type": "select",
+    "min": 0,
+    "max": 2,
+    "default": "0",
+    "options": [
+      {
+        "value": "0",
+        "label": "0"
+      },
+      {
+        "value": "-1",
+        "label": "−1"
+      },
+      {
+        "value": "1",
+        "label": "+1"
+      }
+    ]
+  },
+  {
+    "id": "sync",
+    "label": "sync",
+    "category": "Oscillators",
+    "type": "select",
+    "min": 0,
+    "max": 1,
+    "default": "off",
+    "options": [
+      {
+        "value": "off",
+        "label": "OFF"
+      },
+      {
+        "value": "on",
+        "label": "ON"
+      }
+    ]
+  },
+  {
+    "id": "semi2",
+    "label": "OSC2 semitones",
+    "category": "Oscillators",
+    "type": "range",
+    "min": -24,
+    "max": 24,
+    "default": 0,
+    "step": 1
+  },
+  {
+    "id": "detune",
+    "label": "OSC2 detune",
+    "category": "Oscillators",
+    "type": "range",
+    "min": -30,
+    "max": 30,
+    "default": 7,
+    "step": 1
+  },
+  {
+    "id": "wave3",
+    "label": "OSC3 wavetable family",
+    "category": "Oscillators",
+    "type": "select",
+    "min": 0,
+    "max": 7,
+    "default": "ANALOG",
+    "options": [
+      {
+        "value": "ANALOG",
+        "label": "ANALOG"
+      },
+      {
+        "value": "GLASS",
+        "label": "GLASS"
+      },
+      {
+        "value": "METAL",
+        "label": "METAL"
+      },
+      {
+        "value": "VOCAL",
+        "label": "VOCAL"
+      },
+      {
+        "value": "DIGITAL",
+        "label": "DIGITAL"
+      },
+      {
+        "value": "TEXTURE",
+        "label": "TEXTURE"
+      },
+      {
+        "value": "HOLLOW",
+        "label": "HOLLOW"
+      },
+      {
+        "value": "SPECTRAL",
+        "label": "SPECTRAL"
+      }
+    ]
+  },
+  {
+    "id": "shape3",
+    "label": "OSC3 shape",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 50,
+    "step": 1
+  },
+  {
+    "id": "semi3",
+    "label": "OSC3 semitone",
+    "category": "Oscillators",
+    "type": "range",
+    "min": -24,
+    "max": 24,
+    "default": 0,
+    "step": 1
+  },
+  {
+    "id": "tune3",
+    "label": "OSC3 fine tune",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": -50,
+    "max": 50,
+    "default": 0,
+    "step": 1
+  },
+  {
+    "id": "level1",
+    "label": "OSC1 level",
+    "category": "Oscillators",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 85,
+    "step": 1
+  },
+  {
+    "id": "level2",
+    "label": "OSC2 level",
+    "category": "Oscillators",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 65,
+    "step": 1
+  },
+  {
+    "id": "level3",
+    "label": "OSC3 level",
+    "category": "Oscillators",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 35,
+    "step": 1
+  },
+  {
+    "id": "noise",
+    "label": "Noise level",
+    "category": "Oscillators",
+    "type": "range",
+    "min": 0,
+    "max": 50,
+    "default": 0,
+    "step": 1
+  },
+  {
+    "id": "osc1On",
+    "label": "osc1 On",
+    "category": "Filter / Modulation",
+    "type": "checkbox",
+    "min": 0,
+    "max": 1,
+    "default": true
+  },
+  {
+    "id": "osc2On",
+    "label": "osc2 On",
+    "category": "Filter / Modulation",
+    "type": "checkbox",
+    "min": 0,
+    "max": 1,
+    "default": true
+  },
+  {
+    "id": "noiseOn",
+    "label": "noise On",
+    "category": "Oscillators",
+    "type": "checkbox",
+    "min": 0,
+    "max": 1,
+    "default": true
+  },
+  {
+    "id": "osc3On",
+    "label": "OSC3 enable",
+    "category": "Filter / Modulation",
+    "type": "checkbox",
+    "min": 0,
+    "max": 1,
+    "default": false
+  },
+  {
+    "id": "lfo1Wave",
+    "label": "lfo1 Wave",
+    "category": "Filter / Modulation",
+    "type": "select",
+    "min": 0,
+    "max": 4,
+    "default": "sine",
+    "options": [
+      {
+        "value": "sine",
+        "label": "SINE"
+      },
+      {
+        "value": "triangle",
+        "label": "TRI"
+      },
+      {
+        "value": "saw",
+        "label": "SAW"
+      },
+      {
+        "value": "square",
+        "label": "SQUARE"
+      },
+      {
+        "value": "sh",
+        "label": "S&H"
+      }
+    ]
+  },
+  {
+    "id": "lfo",
+    "label": "LFO1 rate",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 25,
+    "step": 1
+  },
+  {
+    "id": "lfo1Depth",
+    "label": "LFO1 depth",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 100,
+    "step": 1
+  },
+  {
+    "id": "motion",
+    "label": "Filter motion",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 15,
+    "step": 1
+  },
+  {
+    "id": "lfo2Wave",
+    "label": "lfo2 Wave",
+    "category": "Filter / Modulation",
+    "type": "select",
+    "min": 0,
+    "max": 4,
+    "default": "triangle",
+    "options": [
+      {
+        "value": "triangle",
+        "label": "TRI"
+      },
+      {
+        "value": "sine",
+        "label": "SINE"
+      },
+      {
+        "value": "saw",
+        "label": "SAW"
+      },
+      {
+        "value": "square",
+        "label": "SQUARE"
+      },
+      {
+        "value": "sh",
+        "label": "S&H"
+      }
+    ]
+  },
+  {
+    "id": "lfo2Rate",
+    "label": "LFO2 rate",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 20,
+    "step": 1
+  },
+  {
+    "id": "lfo2Depth",
+    "label": "LFO2 depth",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 100,
+    "step": 1
+  },
+  {
+    "id": "cross",
+    "label": "Cross modulation",
+    "category": "Oscillators",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 0,
+    "step": 1
+  },
+  {
+    "id": "fa",
+    "label": "Filter attack",
+    "category": "Envelopes",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 8,
+    "step": 1
+  },
+  {
+    "id": "fd",
+    "label": "Filter decay",
+    "category": "Envelopes",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 40,
+    "step": 1
+  },
+  {
+    "id": "fs",
+    "label": "Filter sustain",
+    "category": "Envelopes",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 45,
+    "step": 1
+  },
+  {
+    "id": "fr",
+    "label": "Filter release",
+    "category": "Envelopes",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 50,
+    "step": 1
+  },
+  {
+    "id": "aa",
+    "label": "Amp attack",
+    "category": "Envelopes",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 28,
+    "step": 1
+  },
+  {
+    "id": "ad",
+    "label": "Amp decay",
+    "category": "Envelopes",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 40,
+    "step": 1
+  },
+  {
+    "id": "as",
+    "label": "Amp sustain",
+    "category": "Envelopes",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 80,
+    "step": 1
+  },
+  {
+    "id": "ar",
+    "label": "Amp release",
+    "category": "Envelopes",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 50,
+    "step": 1
+  },
+  {
+    "id": "filter",
+    "label": "filter",
+    "category": "Filter / Modulation",
+    "type": "select",
+    "min": 0,
+    "max": 4,
+    "default": "lp",
+    "options": [
+      {
+        "value": "lp",
+        "label": "LPF12"
+      },
+      {
+        "value": "lp24",
+        "label": "LPF24"
+      },
+      {
+        "value": "bite",
+        "label": "BITE"
+      },
+      {
+        "value": "bp",
+        "label": "BPF12"
+      },
+      {
+        "value": "hp",
+        "label": "HPF12"
+      }
+    ]
+  },
+  {
+    "id": "cutoff",
+    "label": "Filter cutoff",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 65,
+    "step": 1
+  },
+  {
+    "id": "res",
+    "label": "Filter resonance",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 90,
+    "default": 18,
+    "step": 1
+  },
+  {
+    "id": "envAmt",
+    "label": "Filter envelope intensity",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": -100,
+    "max": 100,
+    "default": 35,
+    "step": 1
+  },
+  {
+    "id": "keyTrack",
+    "label": "Filter key tracking",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": -100,
+    "max": 100,
+    "default": 0,
+    "step": 1
+  },
+  {
+    "id": "eqLow",
+    "label": "LOW GAIN",
+    "category": "Effects",
+    "type": "range",
+    "min": -12,
+    "max": 12,
+    "default": 0,
+    "step": 0.1
+  },
+  {
+    "id": "eqMid",
+    "label": "MID",
+    "category": "Effects",
+    "type": "range",
+    "min": -12,
+    "max": 12,
+    "default": 0,
+    "step": 0.1
+  },
+  {
+    "id": "eqLowFreq",
+    "label": "LOW FREQ",
+    "category": "Effects",
+    "type": "range",
+    "min": 80,
+    "max": 1000,
+    "default": 200,
+    "step": 1
+  },
+  {
+    "id": "eqHigh",
+    "label": "HIGH GAIN",
+    "category": "Effects",
+    "type": "range",
+    "min": -12,
+    "max": 12,
+    "default": 0,
+    "step": 0.1
+  },
+  {
+    "id": "eqHighFreq",
+    "label": "HIGH FREQ",
+    "category": "Effects",
+    "type": "range",
+    "min": 1000,
+    "max": 12000,
+    "default": 5000,
+    "step": 1
+  },
+  {
+    "id": "master",
+    "label": "Master level",
+    "category": "Performance",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 65,
+    "step": 1
+  },
+  {
+    "id": "drive",
+    "label": "Filter drive",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 15,
+    "step": 1
+  },
+  {
+    "id": "outputTone",
+    "label": "TONE",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": -100,
+    "max": 100,
+    "default": 0,
+    "step": 1
+  },
+  {
+    "id": "pan",
+    "label": "Output pan",
+    "category": "Performance",
+    "type": "range",
+    "min": -1,
+    "max": 1,
+    "default": 0,
+    "step": 0.01
+  },
+  {
+    "id": "fxModOn",
+    "label": "fx Mod On",
+    "category": "Effects",
+    "type": "checkbox",
+    "min": 0,
+    "max": 1,
+    "default": false
+  },
+  {
+    "id": "fxModType",
+    "label": "fx Mod Type",
+    "category": "Effects",
+    "type": "select",
+    "min": 0,
+    "max": 2,
+    "default": "chorus",
+    "options": [
+      {
+        "value": "chorus",
+        "label": "CHORUS / FLANGER"
+      },
+      {
+        "value": "ensemble",
+        "label": "ENSEMBLE"
+      },
+      {
+        "value": "phaser",
+        "label": "PHASER"
+      }
+    ]
+  },
+  {
+    "id": "fxModRate",
+    "label": "RATE",
+    "category": "Effects",
+    "type": "range",
+    "min": 0.05,
+    "max": 8,
+    "default": 0.25,
+    "step": 0.01
+  },
+  {
+    "id": "fxModDepth",
+    "label": "DEPTH",
+    "category": "Effects",
+    "type": "range",
+    "min": 0,
+    "max": 1,
+    "default": 0.35,
+    "step": 0.01
+  },
+  {
+    "id": "fxModFeedback",
+    "label": "FEEDBACK",
+    "category": "Effects",
+    "type": "range",
+    "min": 0,
+    "max": 0.85,
+    "default": 0.15,
+    "step": 0.01
+  },
+  {
+    "id": "fxModMix",
+    "label": "MIX",
+    "category": "Effects",
+    "type": "range",
+    "min": 0,
+    "max": 1,
+    "default": 0.25,
+    "step": 0.01
+  },
+  {
+    "id": "route0Enabled",
+    "label": "route0 Enabled",
+    "category": "Filter / Modulation",
+    "type": "checkbox",
+    "min": 0,
+    "max": 1,
+    "default": false
+  },
+  {
+    "id": "route0Source",
+    "label": "route0 Source",
+    "category": "Filter / Modulation",
+    "type": "select",
+    "min": 0,
+    "max": 7,
+    "default": "lfo2",
+    "options": [
+      {
+        "value": "lfo2",
+        "label": "LFO 2"
+      },
+      {
+        "value": "lfo1",
+        "label": "LFO 1"
+      },
+      {
+        "value": "filterEnv",
+        "label": "FILTER EG"
+      },
+      {
+        "value": "ampEnv",
+        "label": "AMP EG"
+      },
+      {
+        "value": "velocity",
+        "label": "VELOCITY"
+      },
+      {
+        "value": "keyTrack",
+        "label": "KBD TRACK"
+      },
+      {
+        "value": "bend",
+        "label": "PITCH BEND"
+      },
+      {
+        "value": "wheel",
+        "label": "MOD WHEEL"
+      }
+    ]
+  },
+  {
+    "id": "route0Destination",
+    "label": "route0 Destination",
+    "category": "Filter / Modulation",
+    "type": "select",
+    "min": 0,
+    "max": 5,
+    "default": "cutoff",
+    "options": [
+      {
+        "value": "cutoff",
+        "label": "CUTOFF"
+      },
+      {
+        "value": "pitch",
+        "label": "PITCH"
+      },
+      {
+        "value": "osc2",
+        "label": "OSC 2 TUNE"
+      },
+      {
+        "value": "pw",
+        "label": "OSC 1 CTRL"
+      },
+      {
+        "value": "amp",
+        "label": "AMP"
+      },
+      {
+        "value": "noise",
+        "label": "NOISE LEVEL"
+      }
+    ]
+  },
+  {
+    "id": "route0Amount",
+    "label": "INTENSITY",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": -100,
+    "max": 100,
+    "default": 0,
+    "step": 1
+  },
+  {
+    "id": "route1Enabled",
+    "label": "route1 Enabled",
+    "category": "Filter / Modulation",
+    "type": "checkbox",
+    "min": 0,
+    "max": 1,
+    "default": false
+  },
+  {
+    "id": "route1Source",
+    "label": "route1 Source",
+    "category": "Filter / Modulation",
+    "type": "select",
+    "min": 0,
+    "max": 7,
+    "default": "lfo2",
+    "options": [
+      {
+        "value": "lfo2",
+        "label": "LFO 2"
+      },
+      {
+        "value": "lfo1",
+        "label": "LFO 1"
+      },
+      {
+        "value": "filterEnv",
+        "label": "FILTER EG"
+      },
+      {
+        "value": "ampEnv",
+        "label": "AMP EG"
+      },
+      {
+        "value": "velocity",
+        "label": "VELOCITY"
+      },
+      {
+        "value": "keyTrack",
+        "label": "KBD TRACK"
+      },
+      {
+        "value": "bend",
+        "label": "PITCH BEND"
+      },
+      {
+        "value": "wheel",
+        "label": "MOD WHEEL"
+      }
+    ]
+  },
+  {
+    "id": "route1Destination",
+    "label": "route1 Destination",
+    "category": "Filter / Modulation",
+    "type": "select",
+    "min": 0,
+    "max": 5,
+    "default": "cutoff",
+    "options": [
+      {
+        "value": "cutoff",
+        "label": "CUTOFF"
+      },
+      {
+        "value": "pitch",
+        "label": "PITCH"
+      },
+      {
+        "value": "osc2",
+        "label": "OSC 2 TUNE"
+      },
+      {
+        "value": "pw",
+        "label": "OSC 1 CTRL"
+      },
+      {
+        "value": "amp",
+        "label": "AMP"
+      },
+      {
+        "value": "noise",
+        "label": "NOISE LEVEL"
+      }
+    ]
+  },
+  {
+    "id": "route1Amount",
+    "label": "INTENSITY",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": -100,
+    "max": 100,
+    "default": 0,
+    "step": 1
+  },
+  {
+    "id": "route2Enabled",
+    "label": "route2 Enabled",
+    "category": "Filter / Modulation",
+    "type": "checkbox",
+    "min": 0,
+    "max": 1,
+    "default": false
+  },
+  {
+    "id": "route2Source",
+    "label": "route2 Source",
+    "category": "Filter / Modulation",
+    "type": "select",
+    "min": 0,
+    "max": 7,
+    "default": "lfo2",
+    "options": [
+      {
+        "value": "lfo2",
+        "label": "LFO 2"
+      },
+      {
+        "value": "lfo1",
+        "label": "LFO 1"
+      },
+      {
+        "value": "filterEnv",
+        "label": "FILTER EG"
+      },
+      {
+        "value": "ampEnv",
+        "label": "AMP EG"
+      },
+      {
+        "value": "velocity",
+        "label": "VELOCITY"
+      },
+      {
+        "value": "keyTrack",
+        "label": "KBD TRACK"
+      },
+      {
+        "value": "bend",
+        "label": "PITCH BEND"
+      },
+      {
+        "value": "wheel",
+        "label": "MOD WHEEL"
+      }
+    ]
+  },
+  {
+    "id": "route2Destination",
+    "label": "route2 Destination",
+    "category": "Filter / Modulation",
+    "type": "select",
+    "min": 0,
+    "max": 5,
+    "default": "cutoff",
+    "options": [
+      {
+        "value": "cutoff",
+        "label": "CUTOFF"
+      },
+      {
+        "value": "pitch",
+        "label": "PITCH"
+      },
+      {
+        "value": "osc2",
+        "label": "OSC 2 TUNE"
+      },
+      {
+        "value": "pw",
+        "label": "OSC 1 CTRL"
+      },
+      {
+        "value": "amp",
+        "label": "AMP"
+      },
+      {
+        "value": "noise",
+        "label": "NOISE LEVEL"
+      }
+    ]
+  },
+  {
+    "id": "route2Amount",
+    "label": "INTENSITY",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": -100,
+    "max": 100,
+    "default": 0,
+    "step": 1
+  },
+  {
+    "id": "route3Enabled",
+    "label": "route3 Enabled",
+    "category": "Filter / Modulation",
+    "type": "checkbox",
+    "min": 0,
+    "max": 1,
+    "default": false
+  },
+  {
+    "id": "route3Source",
+    "label": "route3 Source",
+    "category": "Filter / Modulation",
+    "type": "select",
+    "min": 0,
+    "max": 7,
+    "default": "lfo2",
+    "options": [
+      {
+        "value": "lfo2",
+        "label": "LFO 2"
+      },
+      {
+        "value": "lfo1",
+        "label": "LFO 1"
+      },
+      {
+        "value": "filterEnv",
+        "label": "FILTER EG"
+      },
+      {
+        "value": "ampEnv",
+        "label": "AMP EG"
+      },
+      {
+        "value": "velocity",
+        "label": "VELOCITY"
+      },
+      {
+        "value": "keyTrack",
+        "label": "KBD TRACK"
+      },
+      {
+        "value": "bend",
+        "label": "PITCH BEND"
+      },
+      {
+        "value": "wheel",
+        "label": "MOD WHEEL"
+      }
+    ]
+  },
+  {
+    "id": "route3Destination",
+    "label": "route3 Destination",
+    "category": "Filter / Modulation",
+    "type": "select",
+    "min": 0,
+    "max": 5,
+    "default": "cutoff",
+    "options": [
+      {
+        "value": "cutoff",
+        "label": "CUTOFF"
+      },
+      {
+        "value": "pitch",
+        "label": "PITCH"
+      },
+      {
+        "value": "osc2",
+        "label": "OSC 2 TUNE"
+      },
+      {
+        "value": "pw",
+        "label": "OSC 1 CTRL"
+      },
+      {
+        "value": "amp",
+        "label": "AMP"
+      },
+      {
+        "value": "noise",
+        "label": "NOISE LEVEL"
+      }
+    ]
+  },
+  {
+    "id": "route3Amount",
+    "label": "INTENSITY",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": -100,
+    "max": 100,
+    "default": 0,
+    "step": 1
+  },
+  {
+    "id": "fxDelayOn",
+    "label": "fx Delay On",
+    "category": "Effects",
+    "type": "checkbox",
+    "min": 0,
+    "max": 1,
+    "default": false
+  },
+  {
+    "id": "fxDelayType",
+    "label": "fx Delay Type",
+    "category": "Effects",
+    "type": "select",
+    "min": 0,
+    "max": 2,
+    "default": "stereo",
+    "options": [
+      {
+        "value": "stereo",
+        "label": "STEREO"
+      },
+      {
+        "value": "cross",
+        "label": "CROSS"
+      },
+      {
+        "value": "lr",
+        "label": "L/R"
+      }
+    ]
+  },
+  {
+    "id": "fxDelayTime",
+    "label": "TIME",
+    "category": "Effects",
+    "type": "range",
+    "min": 0.025,
+    "max": 4,
+    "default": 0.45,
+    "step": 0.005
+  },
+  {
+    "id": "fxDelayFeedback",
+    "label": "FEEDBACK",
+    "category": "Effects",
+    "type": "range",
+    "min": 0,
+    "max": 0.92,
+    "default": 0.35,
+    "step": 0.01
+  },
+  {
+    "id": "fxDelayMix",
+    "label": "MIX",
+    "category": "Effects",
+    "type": "range",
+    "min": 0,
+    "max": 1,
+    "default": 0.25,
+    "step": 0.01
+  },
+  {
+    "id": "fxDelaySync",
+    "label": "fx Delay Sync",
+    "category": "Effects",
+    "type": "checkbox",
+    "min": 0,
+    "max": 1,
+    "default": false
+  },
+  {
+    "id": "fxDelayDivision",
+    "label": "fx Delay Division",
+    "category": "Effects",
+    "type": "select",
+    "min": 0,
+    "max": 5,
+    "default": ".5",
+    "options": [
+      {
+        "value": ".5",
+        "label": "1/8"
+      },
+      {
+        "value": "1",
+        "label": "1/4"
+      },
+      {
+        "value": ".75",
+        "label": "1/8 ·"
+      },
+      {
+        "value": "0.3333333333",
+        "label": "1/8 T"
+      },
+      {
+        "value": "2",
+        "label": "1/2"
+      },
+      {
+        "value": "4",
+        "label": "1/1"
+      }
+    ]
+  },
+  {
+    "id": "tempo",
+    "label": "TEMPO",
+    "category": "Effects",
+    "type": "range",
+    "min": 40,
+    "max": 240,
+    "default": 100,
+    "step": 1
+  },
+  {
+    "id": "fxDelayWidth",
+    "label": "WIDTH",
+    "category": "Effects",
+    "type": "range",
+    "min": 0,
+    "max": 1,
+    "default": 1,
+    "step": 0.01
+  },
+  {
+    "id": "arpOn",
+    "label": "Arpeggiator enable",
+    "category": "Arpeggiator",
+    "type": "checkbox",
+    "min": 0,
+    "max": 1,
+    "default": false
+  },
+  {
+    "id": "arpPattern",
+    "label": "Arpeggiator pattern",
+    "category": "Arpeggiator",
+    "type": "select",
+    "min": 0,
+    "max": 4,
+    "default": "up",
+    "options": [
+      {
+        "value": "up",
+        "label": "UP"
+      },
+      {
+        "value": "down",
+        "label": "DOWN"
+      },
+      {
+        "value": "updown",
+        "label": "UP / DOWN"
+      },
+      {
+        "value": "played",
+        "label": "AS PLAYED"
+      },
+      {
+        "value": "random",
+        "label": "RANDOM"
+      }
+    ]
+  },
+  {
+    "id": "arpDivision",
+    "label": "Arpeggiator division",
+    "category": "Arpeggiator",
+    "type": "select",
+    "min": 0,
+    "max": 4,
+    "default": "0.5",
+    "options": [
+      {
+        "value": "1",
+        "label": "1/4"
+      },
+      {
+        "value": "0.5",
+        "label": "1/8"
+      },
+      {
+        "value": "0.25",
+        "label": "1/16"
+      },
+      {
+        "value": "0.6666666666666666",
+        "label": "1/4 TRIPLET"
+      },
+      {
+        "value": "0.75",
+        "label": "1/8 DOTTED"
+      }
+    ]
+  },
+  {
+    "id": "arpOctaves",
+    "label": "Arpeggiator octaves",
+    "category": "Arpeggiator",
+    "type": "select",
+    "min": 0,
+    "max": 2,
+    "default": "1",
+    "options": [
+      {
+        "value": "1",
+        "label": "1"
+      },
+      {
+        "value": "2",
+        "label": "2"
+      },
+      {
+        "value": "3",
+        "label": "3"
+      }
+    ]
+  },
+  {
+    "id": "arpGate",
+    "label": "Arpeggiator gate",
+    "category": "Arpeggiator",
+    "type": "range",
+    "min": 5,
+    "max": 95,
+    "default": 55,
+    "step": 1
+  },
+  {
+    "id": "fxReverbOn",
+    "label": "fx Reverb On",
+    "category": "Effects",
+    "type": "checkbox",
+    "min": 0,
+    "max": 1,
+    "default": false
+  },
+  {
+    "id": "fxReverbType",
+    "label": "fx Reverb Type",
+    "category": "Effects",
+    "type": "select",
+    "min": 0,
+    "max": 1,
+    "default": "hall",
+    "options": [
+      {
+        "value": "hall",
+        "label": "MOD_HALL"
+      },
+      {
+        "value": "spring",
+        "label": "63_SPRING"
+      }
+    ]
+  },
+  {
+    "id": "fxReverbDwell",
+    "label": "DWELL",
+    "category": "Effects",
+    "type": "range",
+    "min": 0,
+    "max": 1,
+    "default": 0.35,
+    "step": 0.01
+  },
+  {
+    "id": "fxReverbTone",
+    "label": "TONE",
+    "category": "Effects",
+    "type": "range",
+    "min": 1000,
+    "max": 8000,
+    "default": 5000,
+    "step": 1
+  },
+  {
+    "id": "fxReverbDecay",
+    "label": "DECAY",
+    "category": "Effects",
+    "type": "range",
+    "min": 0.3,
+    "max": 20,
+    "default": 4,
+    "step": 0.1
+  },
+  {
+    "id": "fxReverbMod",
+    "label": "MOD",
+    "category": "Effects",
+    "type": "range",
+    "min": 0,
+    "max": 1,
+    "default": 0.35,
+    "step": 0.01
+  },
+  {
+    "id": "fxReverbMix",
+    "label": "MIX",
+    "category": "Effects",
+    "type": "range",
+    "min": 0,
+    "max": 1,
+    "default": 0.25,
+    "step": 0.01
+  },
+  {
+    "id": "modLaneOn",
+    "label": "mod Lane On",
+    "category": "Filter / Modulation",
+    "type": "checkbox",
+    "min": 0,
+    "max": 1,
+    "default": false
+  },
+  {
+    "id": "modLaneTarget",
+    "label": "Modulation lane destination",
+    "category": "Filter / Modulation",
+    "type": "select",
+    "min": 0,
+    "max": 8,
+    "default": "shape3",
+    "options": [
+      {
+        "value": "cutoff",
+        "label": "FILTER CUTOFF"
+      },
+      {
+        "value": "res",
+        "label": "RESONANCE"
+      },
+      {
+        "value": "shape3",
+        "label": "OSC 3 SHAPE"
+      },
+      {
+        "value": "level1",
+        "label": "OSC 1 LEVEL"
+      },
+      {
+        "value": "level2",
+        "label": "OSC 2 LEVEL"
+      },
+      {
+        "value": "level3",
+        "label": "OSC 3 LEVEL"
+      },
+      {
+        "value": "pw",
+        "label": "OSC 1 RESHAPE"
+      },
+      {
+        "value": "detune",
+        "label": "OSC 2 FINE TUNE"
+      },
+      {
+        "value": "semi3",
+        "label": "OSC 3 PITCH"
+      }
+    ]
+  },
+  {
+    "id": "modLaneDepth",
+    "label": "Modulation lane depth",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 50,
+    "step": 1
+  },
+  {
+    "id": "modLaneRate",
+    "label": "Modulation lane step length",
+    "category": "Filter / Modulation",
+    "type": "select",
+    "min": 0,
+    "max": 7,
+    "default": "0.5",
+    "options": [
+      {
+        "value": "0.125",
+        "label": "1/32"
+      },
+      {
+        "value": "0.25",
+        "label": "1/16"
+      },
+      {
+        "value": "0.5",
+        "label": "1/8"
+      },
+      {
+        "value": "1",
+        "label": "1/4"
+      },
+      {
+        "value": "2",
+        "label": "1/2"
+      },
+      {
+        "value": "4",
+        "label": "1 BAR"
+      },
+      {
+        "value": "8",
+        "label": "2 BARS"
+      },
+      {
+        "value": "16",
+        "label": "4 BARS"
+      }
+    ]
+  },
+  {
+    "id": "modLaneSmooth",
+    "label": "mod Lane Smooth",
+    "category": "Filter / Modulation",
+    "type": "checkbox",
+    "min": 0,
+    "max": 1,
+    "default": true
+  },
+  {
+    "id": "modLaneStep0",
+    "label": "Modulation step 1",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 50,
+    "step": 1
+  },
+  {
+    "id": "modLaneStep1",
+    "label": "Modulation step 2",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 50,
+    "step": 1
+  },
+  {
+    "id": "modLaneStep2",
+    "label": "Modulation step 3",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 50,
+    "step": 1
+  },
+  {
+    "id": "modLaneStep3",
+    "label": "Modulation step 4",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 50,
+    "step": 1
+  },
+  {
+    "id": "modLaneStep4",
+    "label": "Modulation step 5",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 50,
+    "step": 1
+  },
+  {
+    "id": "modLaneStep5",
+    "label": "Modulation step 6",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 50,
+    "step": 1
+  },
+  {
+    "id": "modLaneStep6",
+    "label": "Modulation step 7",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 50,
+    "step": 1
+  },
+  {
+    "id": "modLaneStep7",
+    "label": "Modulation step 8",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 50,
+    "step": 1
+  },
+  {
+    "id": "modLaneStep8",
+    "label": "Modulation step 9",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 50,
+    "step": 1
+  },
+  {
+    "id": "modLaneStep9",
+    "label": "Modulation step 10",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 50,
+    "step": 1
+  },
+  {
+    "id": "modLaneStep10",
+    "label": "Modulation step 11",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 50,
+    "step": 1
+  },
+  {
+    "id": "modLaneStep11",
+    "label": "Modulation step 12",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 50,
+    "step": 1
+  },
+  {
+    "id": "modLaneStep12",
+    "label": "Modulation step 13",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 50,
+    "step": 1
+  },
+  {
+    "id": "modLaneStep13",
+    "label": "Modulation step 14",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 50,
+    "step": 1
+  },
+  {
+    "id": "modLaneStep14",
+    "label": "Modulation step 15",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 50,
+    "step": 1
+  },
+  {
+    "id": "modLaneStep15",
+    "label": "Modulation step 16",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 50,
+    "step": 1
+  },
+  {
+    "id": "analogCharacter",
+    "label": "Analog Age",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 0,
+    "step": 1
+  },
+  {
+    "id": "velocitySensitivity",
+    "label": "Velocity sensitivity",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 50,
+    "step": 1
+  },
+  {
+    "id": "thickness",
+    "label": "Thickness",
+    "category": "Filter / Modulation",
+    "type": "range",
+    "min": 0,
+    "max": 100,
+    "default": 0,
+    "step": 1
+  },
+  {
+    "id": "hold",
+    "label": "HOLD latch",
+    "category": "Performance",
+    "type": "checkbox",
+    "min": 0,
+    "max": 1,
+    "default": false
+  },
+  {
+    "id": "panic",
+    "label": "All notes off / PANIC",
+    "category": "Performance",
+    "type": "checkbox",
+    "min": 0,
+    "max": 1,
+    "default": false
+  }
+]

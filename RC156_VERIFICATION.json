@@ -1,0 +1,52 @@
+{
+  "build": "RC156",
+  "scope": "main hardware simplification + expansion module",
+  "geometry_changed": false,
+  "scaling_architecture_changed": false,
+  "track_o_view": {
+    "show_controls_removed": true,
+    "lane_controls": [
+      "REV",
+      "EDIT"
+    ],
+    "focused_editor": [
+      "LOOP START",
+      "LOOP END",
+      "DONE / RETURN"
+    ]
+  },
+  "track_strip": {
+    "visible": [
+      "AUX 1",
+      "AUX 2",
+      "INPUT",
+      "ARM",
+      "MUTE",
+      "SOLO",
+      "SOS",
+      "PAN",
+      "LEVEL",
+      "METER"
+    ],
+    "removed_from_main": [
+      "REVERSE",
+      "LOOP & SIM",
+      "MIC SIM",
+      "SPEAKER SIM",
+      "advanced loop controls"
+    ]
+  },
+  "transport": {
+    "added_visible": [
+      "COUNT-IN ON/OFF",
+      "METRONOME ON/OFF"
+    ]
+  },
+  "sidebar_order": [
+    "4-TRACK",
+    "EXPANSION MODULE",
+    "CUTTING ROOM",
+    "DRONE MACHINE"
+  ],
+  "expansion_module_created": true
+}

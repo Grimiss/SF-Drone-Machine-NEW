@@ -1,0 +1,10 @@
+DM-P06R-PC04-TS07 — TRACK HEADING VISIBILITY UAT
+Baseline: DM-P06R-PC04-TS06
+Scope: Orbitron Black physical fascia TRACK 1–4 headings only.
+Root cause: electronic track-name input overlays the first 123px of the full-width fascia h3; TS06 loaded Orbitron correctly, but its text was occluded.
+Correction: 137px left padding on physical h3 only; 23px Orbitron Black 900; no control, section or electronic track-name repositioning.
+Browser check: all 4 headings computed DMTrackOrbitronBlack, 900, 23px; source nameplate right edge x=150, text starts x=161, all headings end before LEVEL x=304 in 1672px viewport.
+Unit suite: 873 pass; 9 existing historical-archive fixture failures; 0 new failures.
+Changed: index.html; visual/ts03-track-controls.js (visible version string only).
+Added: visual/ts07-heading-occlusion.css; tests/unit/ts07-heading-occlusion.test.js; this checkpoint record.
+Protected audio/recorder/DSP files unchanged.

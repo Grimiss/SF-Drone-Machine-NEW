@@ -1,0 +1,9 @@
+DM-P06R-PC04-TS41 — WINDOWS VISUAL UAT (NOT ACCEPTED)
+User-supplied Play Head PNG mapped to PLAY/RECORD; Record Head PNG mapped to ERASE.
+Pinch Roller PNG split into rubber wheel and fixed metal mounting arm.
+Transport mechanisms are behind reels, shell and label in the TS35 local cassette group.
+Machine data-transport drives engagement; existing left-reel rotation drives wheel angle.
+Lid acrylic opacity reduced by 0.15 at all three gradient stops.
+Cassette origin/scale unchanged per latest attached TS41 instructions.
+No continuous moving tape introduced.
+VISUAL WINDOWS UAT REQUIRED BEFORE ACCEPTANCE.

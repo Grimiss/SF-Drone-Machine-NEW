@@ -1,0 +1,70 @@
+/* TS22 — Noise Gate-style fascia for each existing track INPUT selector.
+   Preserve the existing 124 x 22 px input row and original SEL event target.
+   Scope to track input only; no global button or panel styling changes. */
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zInputPanRow > .inputRow {
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  width:124px!important;
+  height:22px!important;
+  padding:0 2px 0 6px!important;
+  gap:2px!important;
+  border:1px solid #60696b!important;
+  border-radius:5px!important;
+  background:linear-gradient(180deg,#252b2c,#171c1d)!important;
+  box-shadow:inset 0 1px 1px #ffffff14,inset 0 -1px 2px #0009!important;
+  overflow:hidden!important;
+}
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zInputPanRow > .inputRow > .inputModeLabel {
+  display:block!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  color:#cbd0ce!important;
+  font-size:8px!important;
+  font-weight:500!important;
+  letter-spacing:0!important;
+  line-height:18px!important;
+  text-align:left!important;
+  pointer-events:none!important;
+}
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zInputPanRow > .inputRow > .inputSelect {
+  position:relative!important;
+  inset:auto!important;
+  transform:none!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex:0 0 31px!important;
+  justify-content:center!important;
+  align-items:center!important;
+  width:31px!important;
+  min-width:31px!important;
+  max-width:31px!important;
+  height:18px!important;
+  min-height:18px!important;
+  margin:0!important;
+  padding:0!important;
+  border:1px solid #303638!important;
+  border-radius:3px!important;
+  background:linear-gradient(180deg,#313738,#222829)!important;
+  box-shadow:inset 0 1px 1px #ffffff13!important;
+  color:#d2d7d5!important;
+  font-size:9px!important;
+  font-weight:600!important;
+  letter-spacing:0!important;
+  line-height:16px!important;
+  text-align:center!important;
+  text-shadow:none!important;
+  cursor:pointer!important;
+}
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zInputPanRow > .inputRow > .inputSelect:hover:not(:disabled) {
+  background:linear-gradient(180deg,#41494a,#293132)!important;
+  color:#edf0ef!important;
+}
+#app .machine .mainLeftViewSlot .fourTrackView .rc180zInputPanRow > .inputRow > .inputSelect:disabled {
+  opacity:.48!important;
+  cursor:not-allowed!important;
+}

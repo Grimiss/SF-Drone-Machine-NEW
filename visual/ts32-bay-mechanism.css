@@ -1,0 +1,6 @@
+/* TS32: persistent EJECT/CLOSE COVER button in its existing physical location. */
+#app #droneMachine.machine.ts23RackOpen .bay-toggle {
+ visibility:visible !important;pointer-events:auto !important;
+ display:block !important;z-index:500 !important;
+}
+/* TS31 continues to own SVG mechanism visibility; TS32 only replaces its visual script. */

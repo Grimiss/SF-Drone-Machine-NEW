@@ -1,0 +1,6 @@
+/* TS15: remove cassette glow without changing its solid collision geometry. */
+#app #droneMachine.machine .scope-gesture-icon.cassette {filter:none!important;box-shadow:none!important}
+/* EFEXASCOPE shares the existing scope bezel control grid. */
+#app #droneMachine.machine [data-scope-module="fxscope"] {position:relative!important}
+#app #droneMachine.machine [data-scope-module="fxscope"] .efx-flight-inf {bottom:5px!important;left:22px!important;top:auto!important;transform:none!important}
+#app #droneMachine.machine [data-scope-module="fxscope"] .efx-flight-speed {bottom:5px!important;left:74px!important;right:7px!important;top:auto!important;transform:none!important}

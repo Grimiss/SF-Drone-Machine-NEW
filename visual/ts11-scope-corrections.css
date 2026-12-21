@@ -1,0 +1,10 @@
+/* TS11: bezel placement and non-zero minimum travel speed. */
+#app #droneMachine.machine .scope-icon-inf,
+#app #droneMachine.machine .scope-icon-speed {bottom:5px!important}
+#app #droneMachine.machine .scope-icon-inf {left:22px!important}
+#app #droneMachine.machine .scope-icon-speed {left:74px!important;right:7px!important}
+#app #droneMachine.machine .scope-icon-speed output {display:none!important}
+/* Slightly larger glowing reel; still bounded by the real canvas in JS. */
+#app #droneMachine.machine .scope-gesture-icon.reel {width:36px;height:36px;filter:drop-shadow(0 0 7px #f34a59) drop-shadow(0 0 4px #ff8b95)}
+/* Solid red cassette, no light outer border. */
+#app #droneMachine.machine .scope-gesture-icon.cassette {filter:drop-shadow(0 0 5px #d83042) drop-shadow(0 0 2px #ff7b87)}
