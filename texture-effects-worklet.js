@@ -56,4 +56,4 @@ class SFTextureProcessor extends AudioWorkletProcessor {
   }return true;
  }
 }
-registerProcessor('sf-texture-effects',SFTextureProcessor);
+registerProcessor('dm-sf-texture-effects',SFTextureProcessor);

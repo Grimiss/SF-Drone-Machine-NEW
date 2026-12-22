@@ -128,17 +128,17 @@ const vintagePhaseModules=new WeakMap();
 const chorusModules=new WeakMap();
 function loadChorusModule(ctx){
  if(!ctx.audioWorklet||typeof AudioWorkletNode==='undefined')return Promise.reject(new Error('AudioWorklet unavailable'));
- if(!chorusModules.has(ctx))chorusModules.set(ctx,ctx.audioWorklet.addModule('fxlab-ce2-chorus-worklet.js'));
+ if(!chorusModules.has(ctx))chorusModules.set(ctx,ctx.audioWorklet.addModule(new URL('fxlab-ce2-chorus-worklet.js',document.baseURI).href));
  return chorusModules.get(ctx);
 }
 function loadVintagePhaseModule(ctx){
  if(!ctx.audioWorklet||typeof AudioWorkletNode==='undefined')return Promise.reject(new Error('AudioWorklet unavailable'));
- if(!vintagePhaseModules.has(ctx))vintagePhaseModules.set(ctx,ctx.audioWorklet.addModule('fxlab-vintage-phase-flange-worklet.js'));
+ if(!vintagePhaseModules.has(ctx))vintagePhaseModules.set(ctx,ctx.audioWorklet.addModule(new URL('fxlab-vintage-phase-flange-worklet.js',document.baseURI).href));
  return vintagePhaseModules.get(ctx);
 }
 function loadDreamModule(ctx){
  if(!ctx.audioWorklet||typeof AudioWorkletNode==='undefined')return Promise.reject(new Error('AudioWorklet unavailable'));
- if(!dreamModules.has(ctx))dreamModules.set(ctx,ctx.audioWorklet.addModule('dream-dattorro-worklet.js'));
+ if(!dreamModules.has(ctx))dreamModules.set(ctx,ctx.audioWorklet.addModule(new URL('dream-dattorro-worklet.js',document.baseURI).href));
  return dreamModules.get(ctx);
 }
 function createEffects(ctx,ownerId,onlyName=null,isolated=false){
@@ -191,7 +191,7 @@ function createEffects(ctx,ownerId,onlyName=null,isolated=false){
    report('LEGACY FALLBACK','Vintage DSP loading');
    loadVintagePhaseModule(actualContext).then(()=>{
      if(disposed)return;
-     const n=createWorklet('SFVintagePhaseFlange',{
+     const n=createWorklet('dm-SFVintagePhaseFlange',{
        numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[2],channelCount:2,
        channelCountMode:'explicit',processorOptions:{ownerId}
      });
@@ -323,7 +323,7 @@ function createEffects(ctx,ownerId,onlyName=null,isolated=false){
    loadDreamModule(actualContext).then(()=>{
      if(disposed)return;
      // Replacing the wet path is independent of playback reader creation.
-     const node=createWorklet('SFDreamDattorro',{
+     const node=createWorklet('dm-SFDreamDattorro',{
        numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[2],channelCount:2,
        channelCountMode:'explicit',processorOptions:{ownerId}
      });
@@ -367,7 +367,7 @@ function createEffects(ctx,ownerId,onlyName=null,isolated=false){
    report('LEGACY CHORUS FALLBACK','CE-2 AudioWorklet loading');
    loadChorusModule(actualContext).then(()=>{
      if(disposed)return;
-     const n=createWorklet('SFCE2Chorus',{
+     const n=createWorklet('dm-SFCE2Chorus',{
        numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[2],channelCount:2,
        channelCountMode:'explicit',processorOptions:{ownerId}
      });

@@ -20,7 +20,7 @@ window.tapeHost=parent===window?null:parent.sfTape;
  for(const b of $$('nav button'))if(['SETTINGS','SESSION'].includes(b.textContent.trim()))b.hidden=true;
  const names=['','SF Poly 12','Sampler','mikroSEQ','DSM9','FX Lab return','Hi-Fi','Master mix','External','Custom mix'];
  const picker=document.createElement('dialog');picker.id='tapePicker';document.body.append(picker);
- picker.onclick=e=>{if(e.target===picker&&e.clientX<picker.getBoundingClientRect().left)picker.close()};
+ picker.onclick=e=>{const b=picker.getBoundingClientRect();if(e.target===picker&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))picker.close()};
  function paint(){
   $$('.track .inputSelect').forEach((b,i)=>{
    b.previousElementSibling?.style.setProperty("display","none","important");
@@ -47,7 +47,8 @@ window.tapeHost=parent===window?null:parent.sfTape;
   function apply(id){
    if(recordingControlLocked())return picker.close();
    if(id===9&&!r.mix.length)return alert('Select at least one instrument.');
-   host.routes[i]={...r,id};clearInputMeter(i);if(state.tracks[i].arm)ensureInputMeter(i);
+   if(id===8)parent.document.querySelector('#inputLive').click();
+   host.routes[i]={...r,id};clearInputMeter(i);if(id!==8&&state.tracks[i].arm)ensureInputMeter(i);
    paint();picker.close()
   }
   for(const id of [1,2,3,4,6,8,5,7,9]){
@@ -62,7 +63,7 @@ window.tapeHost=parent===window?null:parent.sfTape;
    c.onchange=()=>r.mix=c.checked?[...r.mix,id]:r.mix.filter(x=>x!==id);l.append(c,names[id]);mix.append(l)
   }
   button('Use custom mix',()=>apply(9),mix);
-  picker.querySelector('footer').append('Set FX and fader before selecting a source. Master and FX capture mute the Drone return. Choose the sound card in Studio Live.');
+  picker.querySelector('footer').append('Set FX and fader before selecting a source. Hi-Fi, master and FX capture mute the Drone return. Choose the sound card in Studio Live.');
   button('Cancel',()=>picker.close());picker.showModal()
  }
  window.addEventListener('load',paint);paint();

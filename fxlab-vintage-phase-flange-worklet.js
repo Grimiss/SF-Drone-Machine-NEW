@@ -97,4 +97,4 @@ class SFVintagePhaseFlange extends AudioWorkletProcessor {
     return true;
   }
 }
-registerProcessor('SFVintagePhaseFlange',SFVintagePhaseFlange);
+registerProcessor('dm-SFVintagePhaseFlange',SFVintagePhaseFlange);

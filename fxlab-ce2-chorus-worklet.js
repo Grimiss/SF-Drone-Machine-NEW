@@ -51,4 +51,4 @@ class SFCE2Chorus extends AudioWorkletProcessor {
    return true;
  }
 }
-registerProcessor('SFCE2Chorus',SFCE2Chorus);
+registerProcessor('dm-SFCE2Chorus',SFCE2Chorus);

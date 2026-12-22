@@ -225,4 +225,4 @@ class SFMikroseqFX extends AudioWorkletProcessor {
  constructor(options){super();this.fx=createMambEffects(options.processorOptions||{},sampleRate);this.zero=new Float32Array(128);this.alive=true;this.port.onmessage=e=>{if(e.data?.type==='dispose'){this.alive=false;return;}this.fx.setParameters(e.data||{});};}
  process(inputs,outputs){if(!this.alive)return false;const out=outputs[0];if(!out?.[0])return true;const n=out[0].length;if(this.zero.length!==n)this.zero=new Float32Array(n);const l=inputs[0]?.[0]||this.zero,r=inputs[0]?.[1]||l;this.fx.process(l,r,out[0],out[1]||out[0]);return true;}
 }
-registerProcessor('sf-mikroseq-fx',SFMikroseqFX);
+registerProcessor('dm-sf-mikroseq-fx',SFMikroseqFX);

@@ -78,4 +78,4 @@ class SFDreamDattorro extends AudioWorkletProcessor {
   return true;
  }
 }
-registerProcessor('SFDreamDattorro',SFDreamDattorro);
+registerProcessor('dm-SFDreamDattorro',SFDreamDattorro);

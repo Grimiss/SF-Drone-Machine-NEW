@@ -3387,7 +3387,7 @@ if(saveTapeButton){saveTapeButton.title='Save a .dmtape file (Shift-click: legac
 // UAT-only convenience: restore the existing last-saved IndexedDB tape on startup.
 // Reuses the manual LOAD TAPE path, leaves PLAY stopped, and does not write a tape.
 // Missing/invalid browser-local saves must not interrupt startup.
-window.addEventListener('load',()=>{tapeStartupAutoload=true;
+window.addEventListener('load',()=>{if(window.tapeHost)return;tapeStartupAutoload=true;
   void loadTapeFromLibrary().finally(()=>{tapeStartupAutoload=false});
 },{once:true});
 
