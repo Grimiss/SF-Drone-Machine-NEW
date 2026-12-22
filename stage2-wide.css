@@ -35,3 +35,38 @@
 #app #droneMachine.machine .sfClockGlass{background:linear-gradient(155deg,#38141488,transparent 55%),#170708;border:2px solid #090909;border-bottom-color:#535353;border-radius:3px;padding:10px 7px;display:grid;gap:8px;font:11px Readout,monospace;color:#e95d54;box-shadow:inset 1px 3px 4px #000b}
 #app #droneMachine.machine .sfClockGlass hr{width:100%;margin:1px 0;border:0;border-top:1px solid #56211f}
 #app #droneMachine.machine .sfClockPending{font:9px Pass06Technical,Arial,sans-serif;color:#999;text-align:center;margin-top:12px}
+
+/* Flat 2D controls. Layered important rules take precedence over the
+   unlayered hardware themes, including track-specific pointer colours. */
+@layer flatDroneKnobs {
+  #app :is(.knob, .sfi-knob-face) {
+    background: #000 !important;
+    border-color: #000 !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+    filter: none !important;
+  }
+  .restored-knob-art, .restored-knob-art svg {
+    filter: none !important;
+    box-shadow: none !important;
+  }
+  .restored-knob-art svg circle {
+    fill: #000 !important;
+    stroke: none !important;
+  }
+  .restored-knob-art svg path:not(.restored-knob-pointer) {
+    display: none !important;
+  }
+  .restored-knob-art svg .restored-knob-pointer {
+    stroke: #fff !important;
+    stroke-width: 3.2 !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+  #app .knob:not(:has(.restored-knob-art))::after {
+    display: block !important;
+    content: "" !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+}
