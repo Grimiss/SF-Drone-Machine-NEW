@@ -237,122 +237,11 @@ window.DroneV14SharedFx=Object.freeze({
  getAudio:()=>sharedFxLabAudio,
 });
 // RC194: four permanently assigned instruments, never hardware inputs.
-const SF_INST=window.SFInstruments, SF_ROUTE=window.SFTrackRouting, MIKROSEQ_INDEX=SF_INST.index, MIKROSEQ_RECORD_SOURCE=SF_INST.recordSource;
-const mixerFactory=SF_INST.mixerDefaults;
-state.instrumentArchitecture=SF_INST.architectureVersion;
-state.v14Mixer=SF_INST.normalizeMixer(state.v14Mixer);
-// RC195: four fixed instruments plus the dedicated stereo external-input channel.
-const v14MixerAudio=Array(LOWER_COUNT).fill(null);
-function v14SoloExists(){return state.tracks.some(t=>t.solo)||state.v14Mixer.some(t=>t.solo);}
-function v14Audible(i){const t=state.v14Mixer[i];return (i!==LIVE_INDEX||t.monitor)&&!t.mute&&(!v14SoloExists()||t.solo);}
-function applyV14MixerAudio(){if(!audioCtx)return;
- const now=audioCtx.currentTime;
- for(let i=0;i<LOWER_COUNT;i++){
-  const n=v14MixerAudio[i],t=state.v14Mixer[i];if(!n)continue;
-  smoothParam(n.main.gain,t.level/100*(v14Audible(i)?1:0),now,.025);
-
-  smoothParam(n.pan.pan,t.pan/100,now,.02);
-  applyTrackTiltEq(n,t.eq);
-  if(n.filter){const f=clamp(Number(t.filter)||0,-100,100);n.filter.type=f<0?'highpass':'lowpass';smoothParam(n.filter.frequency,f<0?20*Math.pow(500,Math.abs(f)/100):20000/Math.pow(500,Math.abs(f)/100),now,.02);}
-  smoothParam(n.aux1.gain,t.aux1/100,now,.025);
-  smoothParam(n.aux2.gain,t.aux2/100,now,.025);
-  // AUX 3 is controlled by the existing shared parallel matrix's per-source send.
-  if(sharedFxLabAudio){state.sharedFx.aux3[i+4]=t.aux3;
-   smoothParam(sharedFxLabAudio.sends[i+4].gain,t.aux3/100,now,.025);}
- }
- // Tape-track AUX3 is post-fader/post-pan and subject to existing reader's mute/solo gating.
- for(let i=0;i<4;i++)if(sharedFxLabAudio){const t=state.tracks[i];
-  const audible=!t.mute&&(!v14SoloExists()||t.solo);
-  const reader=playbackNodes[i];
-  if(reader?.gain?.gain)smoothParam(reader.gain.gain,audible?t.level/100:0,now,.025);
-  smoothParam(sharedFxLabAudio.sends[i].gain,audible?state.sharedFx.aux3[i]/100:0,now,.025);
- }
-}
-async function ensureV14Mixer(){
- if(!audioCtx)await ensureAudioContext();const rack=await ensureGlobalRack();
- ensureSharedFxLab(rack);
- for(let i=0;i<LOWER_COUNT;i++)if(!v14MixerAudio[i]){
-  const main=audioCtx.createGain(),pan=audioCtx.createStereoPanner(),input=audioCtx.createGain(),aux1=audioCtx.createGain(),aux2=audioCtx.createGain();
-  main.gain.value=0;aux1.gain.value=0;aux2.gain.value=0;
-  const nodes={main,pan,input,aux1,aux2,sourceLinks:[],connectedSource:'NONE'};
-  if(i===LIVE_INDEX){input.channelCount=2;input.channelCountMode='explicit';input.channelInterpretation='speakers';}
-  const post=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=20000;filter.Q.value=.707;
-  nodes.filter=filter;const insert=ensureInsertRack(i+4);const low=audioCtx.createBiquadFilter(),high=audioCtx.createBiquadFilter();low.type="lowshelf";high.type="highshelf";low.frequency.value=650;high.frequency.value=1450;nodes.trackEqLow=low;nodes.trackEqHigh=high;
-  input.connect(low).connect(high).connect(filter).connect(insert.input);nodes.recordTap=audioCtx.createGain();if(i===LIVE_INDEX){nodes.recordTap.channelCount=2;nodes.recordTap.channelCountMode='explicit';nodes.recordTap.channelInterpretation='speakers';}insert.output.connect(nodes.recordTap);nodes.recordTap.connect(pan).connect(main).connect(post);
-  post.connect(rack);
-  rackNodes.aux1SendGains[i+4].gain.value=1;
-  rackNodes.aux2SendGains[i+4].gain.value=1;
-  post.connect(aux1).connect(rackNodes.aux1SendGains[i+4]);
-  post.connect(aux2).connect(rackNodes.aux2SendGains[i+4]);
-  post.connect(sharedFxLabAudio.inputs[i+4]);
-  // Peak measurement is via an analyser branch that does not affect audio.
-  const analyser=audioCtx.createAnalyser(),sink=audioCtx.createGain();analyser.fftSize=256;sink.gain.value=0;
-  post.connect(analyser).connect(sink).connect(audioCtx.destination);
-  nodes.analyser=analyser;nodes.meterBuffer=new Float32Array(256);
-  v14MixerAudio[i]=nodes;
- }
- applyV14MixerAudio();return v14MixerAudio;
-}
-const liveRouteJobs=Array.from({length:4},()=>Promise.resolve());
-function disconnectLiveRoute(i){const n=v14MixerAudio[i];if(i===LIVE_INDEX){live9Generation++;if(n){n.liveConnection?.dispose();n.liveConnection=null;} }if(!n)return;n.connectedSource='NONE';if(i===MIKROSEQ_INDEX)SFMikroseq.disable();}
-let live9Generation=0,live9Job=Promise.resolve();
-function track9Needed(){return !!state.v14Mixer[LIVE_INDEX].monitor||state.tracks.some(t=>t.arm&&normalizeInputMode(t.input)===LIVE_RECORD_SOURCE)||[...activeRecorders.values()].some(r=>r.inputMode===LIVE_RECORD_SOURCE);}
-function releaseTrack9IfIdle(){if(!track9Needed())disconnectLiveRoute(LIVE_INDEX);}
-function ensureTrack9Input(){
- const token=live9Generation;
- const run=async()=>{await ensureInputStream();await ensureV14Mixer();if(token!==live9Generation)return false;const n=v14MixerAudio[LIVE_INDEX],t=state.v14Mixer[LIVE_INDEX],mode=SF_ROUTE.hardwareMode(t.input);assertConfiguredHardware(mode);SF_ROUTE.assertExposed(mode,availableInputChannels());
-  if(n.liveConnection&&n.connectedSource===mode.key)return true;
-  n.liveConnection?.dispose();n.liveConnection=null;n.connectedSource='NONE';n.liveConnection=SF_ROUTE.connectStereo(audioCtx,inputSplitter,n.input,mode,availableInputChannels());n.connectedSource=mode.key;applyV14MixerAudio();return true;};
- const job=live9Job.catch(()=>{}).then(run);live9Job=job;return job;
-}
-async function selectTrack9Input(value){
- if([...activeRecorders.values()].some(r=>r.inputMode===LIVE_RECORD_SOURCE)||recordingControlLocked())throw Error('Select the live input before recording.');
- const mode=SF_ROUTE.hardwareMode(value);if(!mode)throw Error('Choose a hardware audio input.');
- const t=state.v14Mixer[LIVE_INDEX];assertConfiguredHardware(mode);if(inputStream?.active)SF_ROUTE.assertExposed(mode,availableInputChannels());
- t.input=mode.key;disconnectLiveRoute(LIVE_INDEX);if(track9Needed())try{await ensureTrack9Input();}catch(err){t.monitor=false;applyV14MixerAudio();save();window.dispatchEvent(new Event('drone-v14-state-restored'));throw err;}
- for(let i=0;i<4;i++)if(state.tracks[i].arm&&normalizeInputMode(state.tracks[i].input)===LIVE_RECORD_SOURCE)ensureInputMeter(i);save();window.dispatchEvent(new Event('drone-v14-state-restored'));
-}
-async function setTrack9Monitor(enabled){const t=state.v14Mixer[LIVE_INDEX];if(!enabled){t.monitor=false;applyV14MixerAudio();releaseTrack9IfIdle();save();window.dispatchEvent(new Event('drone-v14-state-restored'));return;}
- t.monitor=true;try{if(!await ensureTrack9Input()&&!v14MixerAudio[LIVE_INDEX]?.liveConnection)throw Error('Input changed before monitoring was enabled.');}catch(err){t.monitor=false;releaseTrack9IfIdle();throw err;}finally{applyV14MixerAudio();save();window.dispatchEvent(new Event('drone-v14-state-restored'));}
-}
-async function prepareInternalRecording(mode){if(!mode.available)throw Error(mode.label+' is not installed yet.');if(mode.internalIndex===LIVE_INDEX){await ensureTrack9Input();if(!v14MixerAudio[LIVE_INDEX]?.liveConnection)throw Error('Track 9 input is not ready.');}else{const def=SF_INST.instruments[mode.internalIndex];await selectLiveSource(mode.internalIndex,def.source);}return v14MixerAudio[mode.internalIndex].recordTap;}
-
-function liveSourceReady(i){return !!SF_INST.instruments[i]?.installed&&v14MixerAudio[i]?.connectedSource===SF_INST.instruments[i].source;}
-function selectLiveSource(i,value){
- const def=SF_INST.instruments[i];
- if(!Number.isInteger(i)||!def||value!==def.source)return Promise.reject(Error('Instrument tracks have permanent sources. External audio will be available on Track 9.'));
- if(!def.installed)return Promise.reject(Error(def.name+' is reserved for later integration.'));
- const run=async()=>{
-  if(liveSourceReady(i))return;
-  await ensureV14Mixer();const n=v14MixerAudio[i];
-  await SFMikroseq.prepare(audioCtx,n.input);
-  try{await SFMikroseq.enable();n.connectedSource=def.source;}catch(e){SFMikroseq.disable();n.connectedSource='NONE';throw e;}
-  window.dispatchEvent(new Event('drone-v14-state-restored'));
- };
- const job=liveRouteJobs[i].catch(()=>{}).then(run);liveRouteJobs[i]=job;return job;
-}
-window.DroneV14MixerAPI=Object.freeze({
- read:()=>state.v14Mixer.map(t=>({...t})),
- update:(i,patch)=>{if(!Number.isInteger(i)||i<0||i>=LOWER_COUNT)return;
-  const t=state.v14Mixer[i];
-  for(const [key,value] of Object.entries(patch))if(key in t){
-   if(key==='source'||key==='instrument'||key==='testOn'||key==='input'||key==='monitor')continue;
-   t[key]=key==='name'?String(value??'').slice(0,18):['mute','solo'].includes(key)?!!value:
-    ['level','aux1','aux2','aux3'].includes(key)?clamp(value,0,100):['pan','filter','eq'].includes(key)?clamp(value,-100,100):value;
-  }
-  applyV14MixerAudio();save();
- },
- start:ensureV14Mixer, selectSource:selectLiveSource, hardwareChoices:configuredHardwareModes, hardwareCount:()=>inputStream?.active?availableInputChannels():null, selectTrack9Input,setTrack9Monitor, track9InputLocked:()=>recordingControlLocked(), sourceReady:liveSourceReady, openInstrument:async(i=MIKROSEQ_INDEX)=>{const def=SF_INST.instruments[i];if(!def?.installed)return;await selectLiveSource(i,def.source);SFMikroseq.open();},openMidi:async(i=MIKROSEQ_INDEX)=>{const def=SF_INST.instruments[i];if(!def)return;await selectLiveSource(MIKROSEQ_INDEX,SF_INST.mikroseq.source);SFMikroseq.openMidi(def.track);},
- readPeak:i=>{const n=v14MixerAudio[i];if(!n)return 0;
-  n.analyser.getFloatTimeDomainData(n.meterBuffer);let peak=0;
-  for(let k=0;k<n.meterBuffer.length;k++)peak=Math.max(peak,Math.abs(n.meterBuffer[k])||0);
-  return peak;
- }
-});
+const SF_INST=window.SFInstruments, SF_ROUTE=window.SFTrackRouting;
 // AUX editors share the same mixer state and send gain paths as the track knobs.
 window.SoundFactoryAuxSends=Object.freeze({
- read(bus){if(bus!==1&&bus!==2)return [];const key=bus===1?'osc':'modo',lower='aux'+bus;return [...state.tracks.map(t=>clamp(Number(t[key])||0,0,100)),...state.v14Mixer.map(t=>clamp(Number(t[lower])||0,0,100))];},
- write(bus,i,value){if((bus!==1&&bus!==2)||!Number.isInteger(i)||i<0||i>=TRACK_COUNT)return;const v=clamp(Number(value)||0,0,100),key=bus===1?'osc':'modo';if(i<4){if(gameAuxCoordinator?.reserved(key))return;state.tracks[i][key]=v;setKnobValue($(`.track[data-track="${i}"] .knob[data-control="${key}"]`),v,false);if(bus===1)updateAux1SendGain(i);else updateAux2SendGain(i);rc178Manual(i,key,v);save();}else{window.DroneV14MixerAPI.update(i-4,{['aux'+bus]:v});document.querySelector(`.v14Channel[data-channel="${i-4}"] .v14Knob[aria-label="Track ${i+1} AUX ${bus}"]`)?._sync?.(v);}}
+ read(bus){return state.tracks.map(t=>Number(t[bus===1?'osc':'modo'])||0)},
+ write(bus,i,value){if((bus!==1&&bus!==2)||!Number.isInteger(i)||i<0||i>=TRACK_COUNT)return;const v=clamp(Number(value)||0,0,100),key=bus===1?'osc':'modo';if(i<4){if(gameAuxCoordinator?.reserved(key))return;state.tracks[i][key]=v;setKnobValue($(`.track[data-track="${i}"] .knob[data-control="${key}"]`),v,false);if(bus===1)updateAux1SendGain(i);else updateAux2SendGain(i);rc178Manual(i,key,v);save();}}
 });
 let activeRecorders=new Map(),trackAudioBuffers=Array(4).fill(null),playbackNodes=Array(4).fill(null),recordWavePreviews=Array(4).fill(null);
 let recorderWorkletReady=false,recordingPaused=false,recordingStopRequested=false;
@@ -424,7 +313,7 @@ async function loadRackAssets(){
 }
 function frsRate(){return state.frs==='SLEEP'?.5:state.frs==='RELAX'?.75:1}
 function speedModFactor(){return 1+clamp(Number(state.speedOverride)||0,-12.5,12.5)/100}
-function effectiveTapeSpeed(){return clamp(frsRate()*speedModFactor(),.10,2.25)}
+function effectiveTapeSpeed(){return clamp(frsRate()*speedModFactor()*(window.tapeHost?.ratio()||1),.10,2.25)}
 function transportRate(){return effectiveTapeSpeed()} // compatibility name used by CP1 transport/recording code
 function conditionSignalPeak(){if(!rackNodes.condAnalyser)return 0;const a=new Uint8Array(rackNodes.condAnalyser.fftSize);rackNodes.condAnalyser.getByteTimeDomainData(a);let pk=0;for(const v of a)pk=Math.max(pk,Math.abs(v-128)/128);return pk}
 function conditionEngineTick(){
@@ -463,7 +352,7 @@ function updateAux1SendGain(i,immediate=false){
   if(!audioCtx||!rackNodes.aux1SendGains?.[i])return;
   smoothParam(rackNodes.aux1SendGains[i].gain,aux1SendValue(i),audioCtx.currentTime,.018,immediate);
 }
-function updateAllAux1SendGains(immediate=false){for(let i=0;i<4;i++)updateAux1SendGain(i,immediate);applyV14MixerAudio();}
+function updateAllAux1SendGains(immediate=false){for(let i=0;i<4;i++)updateAux1SendGain(i,immediate);}
 function oscFilterCurve(drive=1.5,asym=0){const n=2048,a=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/(n-1)-1,biased=x+asym*x*x*Math.sign(x);a[i]=Math.tanh(biased*drive)/Math.tanh(drive)}return a}
 function oscMakeShaper(drive=1.5,asym=0,context=audioCtx){const sh=context.createWaveShaper();sh.curve=oscFilterCurve(drive,asym);sh.oversample='4x';return sh}
 function makeOscFilterBranch(model,input,output,context=audioCtx){
@@ -888,15 +777,15 @@ async function ensureGlobalRack(){
   const phDry=audioCtx.createGain(),phWet=audioCtx.createGain(),phSum=audioCtx.createGain(),phSplit=audioCtx.createChannelSplitter(2),phMerge=audioCtx.createChannelMerger(2),phInL=audioCtx.createGain(),phInR=audioCtx.createGain(),phStagesL=Array.from({length:4},()=>audioCtx.createBiquadFilter()),phStagesR=Array.from({length:4},()=>audioCtx.createBiquadFilter()),phOscL=audioCtx.createOscillator(),phOscR=audioCtx.createOscillator(),phDepthL=audioCtx.createGain(),phDepthR=audioCtx.createGain(),phFbDelayL=audioCtx.createDelay(.05),phFbDelayR=audioCtx.createDelay(.05),phFbL=audioCtx.createGain(),phFbR=audioCtx.createGain();const baseL=[245,405,675,1110],baseR=[258,426,704,1160];phStagesL.forEach((f,i)=>{f.type='allpass';f.Q.value=.62;f.frequency.value=baseL[i]});phStagesR.forEach((f,i)=>{f.type='allpass';f.Q.value=.65;f.frequency.value=baseR[i]});phFbDelayL.delayTime.value=phFbDelayR.delayTime.value=.0035;phFbL.gain.value=phFbR.gain.value=0;revSum.connect(phDry).connect(phSum);revSum.connect(phSplit);phSplit.connect(phInL,0);phSplit.connect(phInR,1);phInL.connect(phStagesL[0]);phInR.connect(phStagesR[0]);for(let i=0;i<3;i++){phStagesL[i].connect(phStagesL[i+1]);phStagesR[i].connect(phStagesR[i+1])}phStagesL[3].connect(phMerge,0,0);phStagesR[3].connect(phMerge,0,1);phStagesL[3].connect(phFbDelayL).connect(phFbL).connect(phInL);phStagesR[3].connect(phFbDelayR).connect(phFbR).connect(phInR);phMerge.connect(phWet).connect(phSum);phOscL.type=phOscR.type='sine';phDepthL.gain.value=198;phDepthR.gain.value=186;phOscL.connect(phDepthL);phOscR.connect(phDepthR);phStagesL.forEach((f,i)=>{const g=audioCtx.createGain();g.gain.value=[.72,.9,1.08,1.28][i];phDepthL.connect(g).connect(f.frequency)});phStagesR.forEach((f,i)=>{const g=audioCtx.createGain();g.gain.value=[.74,.92,1.05,1.25][i];phDepthR.connect(g).connect(f.frequency)});phOscL.start();phOscR.start();
   // Width — RC173 restores slow stereo modulation rather than leaving a static Haas/pan spread.
   const widthDry=audioCtx.createGain(),widthWet=audioCtx.createGain(),widthSum=audioCtx.createGain(),wdL=audioCtx.createDelay(.1),wdR=audioCtx.createDelay(.1),wpL=audioCtx.createStereoPanner(),wpR=audioCtx.createStereoPanner(),widthOscL=audioCtx.createOscillator(),widthOscR=audioCtx.createOscillator(),widthDepthL=audioCtx.createGain(),widthDepthR=audioCtx.createGain();phSum.connect(widthDry).connect(widthSum);phSum.connect(wdL).connect(wpL).connect(widthWet);phSum.connect(wdR).connect(wpR).connect(widthWet);widthWet.connect(widthSum);widthOscL.type=widthOscR.type='sine';widthOscL.connect(widthDepthL).connect(wdL.delayTime);widthOscR.connect(widthDepthR).connect(wdR.delayTime);widthOscL.start();widthOscR.start();widthDepthL.gain.value=widthDepthR.gain.value=0;
-  const masterTone=audioCtx.createBiquadFilter(),master=audioCtx.createGain(),masterSplit=audioCtx.createChannelSplitter(2),masterMeterL=audioCtx.createAnalyser(),masterMeterR=audioCtx.createAnalyser(),masterMeterSilent=audioCtx.createGain();masterTone.type='highshelf';masterTone.frequency.value=2500;masterMeterL.fftSize=256;masterMeterR.fftSize=256;masterMeterL.smoothingTimeConstant=.58;masterMeterR.smoothingTimeConstant=.58;masterMeterSilent.gain.value=0;widthSum.connect(masterTone).connect(master);master.connect(audioCtx.destination);master.connect(masterSplit);masterSplit.connect(masterMeterL,0);masterSplit.connect(masterMeterR,1);masterMeterL.connect(masterMeterSilent);masterMeterR.connect(masterMeterSilent);masterMeterSilent.connect(audioCtx.destination);
-  rackNodes={...machineMic,...machineSpeaker,machineMic,machineSpeaker,input,aux1Return,aux1ReturnTrim,aux1Comp,aux1SendGains,oscLanes,deloReturn,deloReturnTrim,deloComp,deloLanes,aux2SendGains,typeLow,typeHigh,tapeDry,tapeWet,tapeInput,tapeComp,tapeSat,tapeMakeup,tapeAnalyser,condDry,condWet,condTrim,condHp,condLp,condDrive,condDropL,condDropR,condPan,condAnalyser,condNoiseFilter,condNoiseGain,condPrintDelay,condPrintGain,conditionDriftSource,conditionDriftGain,conditionWowOsc,conditionWowDepth,conditionFlutterOsc,conditionFlutterDepth,ageLow,ageMid,ageHigh,charGain,ageNoiseGain,hissGain,ageNoiseSource,hissSource,wfOscillators,wfDepths,wfBase,tremL,tremR,tremOscL,tremOscR,tremDepthL,tremDepthR,tremDriftOscL,tremDriftOscR,tremDriftL,tremDriftR,delayDry,delayWet,delayL,delayR,fbL,fbR,dfL,dfR,delayDriftOscL,delayDriftOscR,delayDriftL,delayDriftR,revDry,revWet,revHigh,phDry,phWet,phOscL,phOscR,phDepthL,phDepthR,phFbL,phFbR,widthDry,widthWet,wdL,wdR,wpL,wpR,widthOscL,widthOscR,widthDepthL,widthDepthR,masterTone,master,masterSplit,masterMeterL,masterMeterR,masterMeterSilent,masterMeterDataL:new Float32Array(masterMeterL.fftSize),masterMeterDataR:new Float32Array(masterMeterR.fftSize)};
+  const master=widthSum;master.connect(window.tapeHost?.output()||audioCtx.destination);
+  rackNodes={...machineMic,...machineSpeaker,machineMic,machineSpeaker,input,aux1Return,aux1ReturnTrim,aux1Comp,aux1SendGains,oscLanes,deloReturn,deloReturnTrim,deloComp,deloLanes,aux2SendGains,typeLow,typeHigh,tapeDry,tapeWet,tapeInput,tapeComp,tapeSat,tapeMakeup,tapeAnalyser,condDry,condWet,condTrim,condHp,condLp,condDrive,condDropL,condDropR,condPan,condAnalyser,condNoiseFilter,condNoiseGain,condPrintDelay,condPrintGain,conditionDriftSource,conditionDriftGain,conditionWowOsc,conditionWowDepth,conditionFlutterOsc,conditionFlutterDepth,ageLow,ageMid,ageHigh,charGain,ageNoiseGain,hissGain,ageNoiseSource,hissSource,wfOscillators,wfDepths,wfBase,tremL,tremR,tremOscL,tremOscR,tremDepthL,tremDepthR,tremDriftOscL,tremDriftOscR,tremDriftL,tremDriftR,delayDry,delayWet,delayL,delayR,fbL,fbR,dfL,dfR,delayDriftOscL,delayDriftOscR,delayDriftL,delayDriftR,revDry,revWet,revHigh,phDry,phWet,phOscL,phOscR,phDepthL,phDepthR,phFbL,phFbR,widthDry,widthWet,wdL,wdR,wpL,wpR,widthOscL,widthOscR,widthDepthL,widthDepthR,master};
   applyOscillifilterParams(true);updateAllAux1SendGains(true);applyDelometerParams(true);updateAllAux2SendGains(true);applyRackParams();ensureConditionTimer();return input;
 }
 function connectTransportModulation(source){if(!source?.playbackRate)return;for(const g of rackNodes.wfDepths||[]){try{g.connect(source.playbackRate)}catch{}}for(const g of [rackNodes.conditionDriftGain,rackNodes.conditionWowDepth,rackNodes.conditionFlutterDepth]){try{g?.connect(source.playbackRate)}catch{}}}
 function applyRackParams(){if(!audioCtx||!rackNodes.master)return;const n=rackNodes,now=audioCtx.currentTime;
   const mc=state.machineCharacter;TrackCharacterDSP.applyProcessor(n,'mic',mc.micSim,mc.micSimOn,now,shaperCurve);TrackCharacterDSP.applyProcessor(n,'speaker',mc.speakerSim,mc.speakerSimOn,now,shaperCurve);
   // Master.
-  n.master.gain.setTargetAtTime(state.master.mute?0:state.master.volume/100,now,.015);n.masterTone.gain.setTargetAtTime((state.master.tone-50)/50*9,now,.02);
+
   // Tape formulation + drive. RC172 uses the mature Loopbox hierarchy while preserving this graph/UI.
   const tv=state.tapeType,typeOn=state.tapeTypeEnabled!==false,drive=state.character.enabled?clamp(state.character.gain/100,0,1):0,tp=window.TapeDSP?TapeDSP.formulation(tv,state.character.enabled?state.character.gain:0,typeOn):null;
   if(tp){n.typeLow.gain.setTargetAtTime(tp.lowGain,now,.04);n.typeHigh.frequency.setTargetAtTime(tp.cutoff,now,.04);n.tapeDry.gain.setTargetAtTime(tp.dry,now,.012);n.tapeWet.gain.setTargetAtTime(tp.wet,now,.012);n.tapeInput.gain.setTargetAtTime(tp.inputGain,now,.02);n.tapeComp.threshold.setTargetAtTime(tp.threshold,now,.02);n.tapeComp.ratio.setTargetAtTime(tp.ratio,now,.02);n.tapeComp.knee.setTargetAtTime(tp.knee,now,.02);n.tapeComp.attack.setTargetAtTime(tp.attack,now,.02);n.tapeComp.release.setTargetAtTime(tp.release,now,.02);n.tapeSat.curve=shaperCurve(tp.satAmount);n.tapeMakeup.gain.setTargetAtTime(tp.makeupGain,now,.02)}
@@ -927,7 +816,7 @@ function applyRackParams(){if(!audioCtx||!rackNodes.master)return;const n=rackNo
 }
 
 async function ensureAudioContext(){
-  if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(!audioCtx)audioCtx=window.tapeHost?.context()||new (window.AudioContext||window.webkitAudioContext)();
   if(audioCtx.state==='suspended')await audioCtx.resume();
   return audioCtx;
 }
@@ -940,7 +829,6 @@ async function ensureInputStream(){
   inputStreamRequest=(async()=>{const stream=await navigator.mediaDevices.getUserMedia(SFHardwareCore.constraints(SFHardware.read().audioDevice,SFHardware.profile().count));
     inputStream=stream;inputSource=audioCtx.createMediaStreamSource(stream);inputSplitter=audioCtx.createChannelSplitter(availableInputChannels());inputSource.connect(inputSplitter);
     // RC194: hardware stream lifecycle is independent of fixed instrument channels.
-    for(const track of stream.getAudioTracks())track.addEventListener('ended',()=>{if(inputStream!==stream)return;disconnectLiveRoute(LIVE_INDEX);state.v14Mixer[LIVE_INDEX].monitor=false;applyV14MixerAudio();window.dispatchEvent(new Event('drone-v14-state-restored'));},{once:true});
     window.dispatchEvent(new Event('drone-v14-state-restored'));for(let i=0;i<4;i++)syncTrack(i);
     return stream;})();
   try{return await inputStreamRequest;}finally{inputStreamRequest=null;}
@@ -953,10 +841,8 @@ function availableInputChannels(){
 function configuredHardwareCount(){return Math.min(SFHardware.profile().count,inputStream?.active?availableInputChannels():32);}
 function configuredHardwareModes(){return SF_ROUTE.hardwareModes(configuredHardwareCount(),SFHardware.profile().pairs);}
 function assertConfiguredHardware(mode){if(!configuredHardwareModes().some(m=>m.key===mode?.key))throw Error((mode?.label||"Selected input")+" is not in the current available audio sources. Choose a configured input.");return mode;}
-function inputChoices(){return SF_ROUTE.choices(configuredHardwareCount(),SF_INST,SFHardware.profile().pairs);}
-function hardwareSettingsLocked(){return !!inputStreamRequest||recordingControlLocked()||state.tracks.some(t=>t.arm)||!!state.v14Mixer[LIVE_INDEX].monitor;}
-window.SFHardwareHost=Object.freeze({locked:hardwareSettingsLocked,exposed:id=>id===SFHardware.read().audioDevice&&inputStream?.active?availableInputChannels():null,async apply(draft){const old=SFHardware.read(),next=SFHardwareCore.normalize(draft);const before=SFHardware.profile(),after=SFHardwareCore.profile(next.profiles[next.audioDevice]);const changed=old.audioDevice!==next.audioDevice||JSON.stringify(before)!==JSON.stringify(after);if(changed&&hardwareSettingsLocked())throw Error('Disarm tape tracks and turn off live monitoring before changing audio inputs.');SFHardware.save(next);if(changed){disconnectLiveRoute(LIVE_INDEX);try{inputSource?.disconnect();inputSplitter?.disconnect()}catch{}const previous=inputStream;inputStream=inputSource=inputSplitter=null;previous?.getTracks().forEach(t=>t.stop());for(let i=0;i<4;i++)syncTrack(i);save();window.dispatchEvent(new Event('drone-v14-state-restored'));}if(old.midiDevice!==next.midiDevice)SFMikroseq.hardwareMidiChanged?.(old.midiDevice,next.midiDevice);}});
-function inputMode(value){return SF_ROUTE.inputMode(value,SF_INST);}
+function inputChoices(){return SF_ROUTE.choices(configuredHardwareCount(),SF_INST,SFHardware.profile().pairs).filter(m=>m.internalIndex===undefined);}
+function inputMode(value){const m=SF_ROUTE.inputMode(value,SF_INST);return m.internalIndex===undefined?m:SF_ROUTE.inputMode('M1',SF_INST)}
 function normalizeInputMode(value){return inputMode(value).key;}
 function updateRecordReady(){
   const armed=state.tracks.some(t=>t.arm);
@@ -984,11 +870,11 @@ function clearInputMeter(i){
   try{m.source?.disconnect?.(m.recordGain)}catch{};try{inputSplitter?.disconnect?.(m.recordGain,m.outputIndex||0,0)}catch{}
   for(const n of m.routeNodes||[]){try{inputSplitter?.disconnect?.(n)}catch{};try{n.disconnect()}catch{}}
   try{m.analyser?.disconnect()}catch{};try{m.silent?.disconnect()}catch{}
-  inputMeterNodes[i]=null;releaseTrack9IfIdle();
+  inputMeterNodes[i]=null;
 }
 async function ensureInputMeter(i){
   const tr=state.tracks[i];if(!tr?.arm){clearInputMeter(i);return null}
-  const requested=tr.input,requestedMode=inputMode(requested);let internalTap=null;try{if(requestedMode.internalIndex!==undefined)internalTap=await prepareInternalRecording(requestedMode);else{await ensureInputStream();assertConfiguredHardware(requestedMode);SF_ROUTE.assertExposed(requestedMode,availableInputChannels());}}catch{return null}
+  const requested=tr.input,requestedMode=inputMode(requested);let internalTap=null;try{if(window.tapeHost){await ensureAudioContext();internalTap=await tapeHost.tap(i)}else {await ensureInputStream();assertConfiguredHardware(requestedMode);SF_ROUTE.assertExposed(requestedMode,availableInputChannels());}}catch{return null}
   if(!tr.arm||tr.input!==requested)return null;clearInputMeter(i);
   const mode=inputMode(tr.input),selected=mode.channels;
   const analyser=audioCtx.createAnalyser(),silent=audioCtx.createGain(),recordGain=audioCtx.createGain();analyser.fftSize=256;analyser.smoothingTimeConstant=.42;silent.gain.value=0;recordGain.gain.value=clamp(Number(tr.recordLevel??75)/100,0,1);const routeNodes=[recordGain];
@@ -1531,7 +1417,7 @@ async function startPlaybackTrack(i,offset=playbackOffsetForTrack(i),options={})
   // AUX3 is post-track LEVEL/PAN and must not feed the tape recorder.
   trackOut.connect(rotationGain);rotationGain.connect(gain).connect(pan.input);
   connectTapeInsert(i,pan.output,rackInput,nodes);
-  applyV14MixerAudio();
+  
   const factor=tr.halfSpeed?.5:1,targetRate=Math.max(.001,Math.abs(options.targetRate??transportRate())*factor),startRate=Math.max(.001,Math.abs(options.startRate??transportRate())*factor),rampSec=Math.max(0,Number(options.rampSec)||0);
   source.playbackRate.setValueAtTime(startRate,now);if(rampSec)source.playbackRate.linearRampToValueAtTime(targetRate,now+rampSec);connectTransportModulation(source);
   source.start(0,wrapTapePosition(offset*effectiveTrackSpeed(i),source.buffer.duration));playbackNodes[i]=nodes;
@@ -1836,7 +1722,7 @@ async function monitorExistingTracksDuringRecord(armed){
   }
 }
 function stopMetronome(){if(metroTimer){clearInterval(metroTimer);metroTimer=null}}
-function metroBeep(accent=false,force=false){if(!audioCtx||(!force&&!state.tos.metronome))return;const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime;o.frequency.value=accent?880:660;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime((state.tos.vol/100)*.11,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.055);o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+.06)}
+function metroBeep(accent=false,force=false){if(!audioCtx||(!force&&!state.tos.metronome))return;const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime;o.frequency.value=accent?880:660;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime((state.tos.vol/100)*.11,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.055);o.connect(g).connect(window.tapeHost?.output()||audioCtx.destination);o.start(t);o.stop(t+.06)}
 function startMetronome(skipImmediate=false){stopMetronome();if(!state.tos.metronome)return;let beat=skipImmediate?1:0;if(!skipImmediate)metroBeep(true);metroTimer=setInterval(()=>{metroBeep(beat++%(state.tos.countMeter||4)===0)},60000/Math.max(30,state.tos.bpm||80))}
 async function runCountIn(){
   if(!state.tos.countIn)return true;
@@ -2014,7 +1900,7 @@ async function startTrackRecording(options={}){
   if(recordingPaused&&activeRecorders.size)return resumeTrackRecording();
   if(!(await requestTrackArmForRecording()))return;
   const armed=state.tracks.map((t,i)=>t.arm?i:-1).filter(i=>i>=0);
-  try{await ensureAudioContext();for(const i of armed){const mode=inputMode(state.tracks[i].input);if(mode.internalIndex!==undefined)await prepareInternalRecording(mode);else{await ensureInputStream();assertConfiguredHardware(mode);SF_ROUTE.assertExposed(mode,availableInputChannels());}}await ensureRecorderWorklet()}catch(err){alert('Could not open the deterministic PCM recorder. Allow microphone/audio-interface access, then try REC again.\n\n'+err.message);return}
+  try{await ensureAudioContext();if(window.tapeHost)await tapeHost.prepare(armed);else for(const i of armed){const mode=inputMode(state.tracks[i].input);{await ensureInputStream();assertConfiguredHardware(mode);SF_ROUTE.assertExposed(mode,availableInputChannels());}}await ensureRecorderWorklet()}catch(err){alert('Could not open the deterministic PCM recorder. Allow microphone/audio-interface access, then try REC again.\n\n'+err.message);return}
   if(!(await runCountIn()))return;
   // Preflight all temporary allocations before creating recorder nodes. An OOM
   // must not leave a partially-started recording or publish temporary PCM.
@@ -2022,7 +1908,7 @@ async function startTrackRecording(options={}){
   try{
     for(const i of armed){
       const mode=inputMode(state.tracks[i].input);
-      const channels=mode.channels.length;
+      const channels=window.tapeHost?2:mode.channels.length;
       const existing=trackAudioBuffers[i];
       captureOwnership.set(i,createPolyloopCaptureOwnership({
         mode:state.mode,track:i,existing,channels:Math.max(channels,existing?.numberOfChannels||0,1),
@@ -2036,8 +1922,8 @@ async function startTrackRecording(options={}){
   await monitorExistingTracksDuringRecord(armed);activeRecorders.clear();recordingPaused=false;recordingStopRequested=false;
   for(const i of armed){
     const tr=state.tracks[i],mode=inputMode(tr.input),selected=mode.channels,routeNodes=[],recordGain=audioCtx.createGain();recordGain.gain.value=clamp(Number(tr.recordLevel??75)/100,0,1);routeNodes.push(recordGain);
-    const internalTap=mode.internalIndex!==undefined?v14MixerAudio[mode.internalIndex].recordTap:null;let sourceNode=recordGain;if(internalTap){internalTap.connect(recordGain);}else if(selected.length===2){const merger=audioCtx.createChannelMerger(2);routeNodes.push(merger);inputSplitter.connect(merger,selected[0],0);inputSplitter.connect(merger,selected[1],1);merger.connect(recordGain)}else inputSplitter.connect(recordGain,selected[0],0);
-    const preview=makeRecordingPreview(i,sourceNode,0),ch=mode.internalIndex!==undefined?2:selected.length,recordToken=captureOwnership.get(i)?.kind==='new-polyloop'?`poly-${++polyloopRecordingSerial}-${i}`:null,loopLength=Math.max(.05,state.mode==='poly'?(tr.loopLength||effectiveLoop()):effectiveLoop()),loopSamples=Math.max(1,Math.round(loopLength*audioCtx.sampleRate)),startPos=wrapTapePosition(state.mode==='poly'?(tr.position||0):state.position,loopLength),processor=new AudioWorkletNode(audioCtx,'sf-4track-recorder',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[ch],channelCount:ch,channelCountMode:'explicit',processorOptions:{newPolyloop:!!recordToken}}),silent=audioCtx.createGain();silent.gain.value=0;sourceNode.connect(processor);processor.connect(silent).connect(audioCtx.destination);routeNodes.push(processor,silent);
+    const internalTap=window.tapeHost?tapeHost.capture(i):null;let sourceNode=recordGain;if(internalTap){internalTap.connect(recordGain);}else if(selected.length===2){const merger=audioCtx.createChannelMerger(2);routeNodes.push(merger);inputSplitter.connect(merger,selected[0],0);inputSplitter.connect(merger,selected[1],1);merger.connect(recordGain)}else inputSplitter.connect(recordGain,selected[0],0);
+    const preview=makeRecordingPreview(i,sourceNode,0),ch=window.tapeHost||mode.internalIndex!==undefined?2:selected.length,recordToken=captureOwnership.get(i)?.kind==='new-polyloop'?`poly-${++polyloopRecordingSerial}-${i}`:null,loopLength=Math.max(.05,state.mode==='poly'?(tr.loopLength||effectiveLoop()):effectiveLoop()),loopSamples=Math.max(1,Math.round(loopLength*audioCtx.sampleRate)),startPos=wrapTapePosition(state.mode==='poly'?(tr.position||0):state.position,loopLength),processor=new AudioWorkletNode(audioCtx,'sf-4track-recorder',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[ch],channelCount:ch,channelCountMode:'explicit',processorOptions:{newPolyloop:!!recordToken}}),silent=audioCtx.createGain();silent.gain.value=0;sourceNode.connect(processor);processor.connect(silent).connect(audioCtx.destination);routeNodes.push(processor,silent);
     const existing=trackAudioBuffers[i],channels=Math.max(ch,existing?.numberOfChannels||0,1),pcm=Array.from({length:channels},()=>new Float32Array(loopSamples)),dir=(currentTransportVelocity()||effectiveTapeSpeed())<0?-1:1;
     const rec={track:i,processor,silent,routeNodes,recordGain,internalTap,preview,inputMode:mode.key,inputLabel:mode.label,channels,pcm,loopLength,loopSamples,startPosition:startPos,writePosSeconds:startPos,writeSample:Math.floor(startPos*audioCtx.sampleRate),physicalDistance:0,onePassDistance:dir<0?startPos:(loopLength-startPos),samplesWritten:0,overdub:!!tr.sos,captureOwnership:captureOwnership.get(i),recordToken,recordReady:!recordToken,stopAck:false,stopPending:false,stopResolve:null,stopReject:null};copyExistingIntoPcm(rec);
     if(rec.captureOwnership?.kind==='new-polyloop'){
@@ -2139,7 +2025,7 @@ async function finishTrackRecording(next='PLAYING'){
     }
     return buffer;
   };
-  const commitStoppedRecorder=(i,rec)=>{const unrecordedEdit=rec.samplesWritten===0?tapeEditSnapshot(i):null;const newCandidate=newPolyloopCandidates.get(i);const b=newCandidate||pcmRecToBuffer(rec);if(b){trackAudioBuffers[i]=b;const latest=newCandidate?null:latestRecordingPassFromRecorder(rec);if(latest)state.tracks[i].latestRecordingPass=latest;if(!rec.overdub){state.tracks[i].sourceGainDb=0;state.tracks[i].fadeInSeconds=0;state.tracks[i].fadeOutSeconds=0;state.tracks[i].fadeInCurve=0;state.tracks[i].fadeOutCurve=0;}state.tracks[i].stretchPercent=100;state.tracks[i].physicalWindowStart=null;state.tracks[i].sourceStart=0;state.tracks[i].sourceEnd=null;state.tracks[i].audioRegionDuration=null;state.tracks[i].loopLength=newCandidate?b.duration:rec.loopLength;if(newCandidate){state.tracks[i].position=0;state.tracks[i].loopStart=0;}state.tracks[i].name=`TRACK ${i+1} · RECORDED ${b.duration.toFixed(1)}s`;tapeEditRecordingAccepted(i,rec);committed.push(i)}else state.tracks[i].name=`TRACK ${i+1} · EMPTY`;try{rec.processor.port.onmessage=null;rec.processor.disconnect()}catch{};for(const node of rec.routeNodes||[]){try{inputSplitter?.disconnect?.(node)}catch{};try{rec.internalTap?.disconnect(node)}catch{};try{node.disconnect?.()}catch{}}if(unrecordedEdit)tapeEditSet(i,unrecordedEdit);clearRecordingPreview(i);syncTrack(i);drawTrackWave(i) };
+  const commitStoppedRecorder=(i,rec)=>{const unrecordedEdit=rec.samplesWritten===0?tapeEditSnapshot(i):null;const newCandidate=newPolyloopCandidates.get(i);const b=newCandidate||pcmRecToBuffer(rec);if(b){trackAudioBuffers[i]=b;const latest=newCandidate?null:latestRecordingPassFromRecorder(rec);if(latest)state.tracks[i].latestRecordingPass=latest;if(!rec.overdub){state.tracks[i].sourceGainDb=0;state.tracks[i].fadeInSeconds=0;state.tracks[i].fadeOutSeconds=0;state.tracks[i].fadeInCurve=0;state.tracks[i].fadeOutCurve=0;}state.tracks[i].stretchPercent=100;state.tracks[i].physicalWindowStart=null;state.tracks[i].sourceStart=0;state.tracks[i].sourceEnd=null;state.tracks[i].audioRegionDuration=null;state.tracks[i].loopLength=newCandidate?b.duration:rec.loopLength;if(newCandidate){state.tracks[i].position=0;state.tracks[i].loopStart=0;}state.tracks[i].name=`TRACK ${i+1} · RECORDED ${b.duration.toFixed(1)}s`;tapeEditRecordingAccepted(i,rec);committed.push(i)}else state.tracks[i].name=`TRACK ${i+1} · EMPTY`;try{rec.processor.port.onmessage=null;rec.processor.disconnect()}catch{};window.tapeHost?.release(i);for(const node of rec.routeNodes||[]){try{inputSplitter?.disconnect?.(node)}catch{};try{rec.internalTap?.disconnect(node)}catch{};try{node.disconnect?.()}catch{}}if(unrecordedEdit)tapeEditSet(i,unrecordedEdit);clearRecordingPreview(i);syncTrack(i);drawTrackWave(i) };
   // Established owners are committed at their original logical STOP endpoint.
   for(const [i,rec] of activeRecorders)if(!rec.recordToken)commitStoppedRecorder(i,rec);
   if(newOwners.length){
@@ -2147,7 +2033,7 @@ async function finishTrackRecording(next='PLAYING'){
       for(const rec of activeRecorders.values()){
         rec.captureCutoff=true;
         try{rec.processor.port.onmessage=null;rec.processor.disconnect()}catch{}
-        for(const node of rec.routeNodes||[]){try{inputSplitter?.disconnect?.(node)}catch{};try{rec.internalTap?.disconnect(node)}catch{};try{node.disconnect?.()}catch{}}
+        window.tapeHost?.release(i);for(const node of rec.routeNodes||[]){try{inputSplitter?.disconnect?.(node)}catch{};try{rec.internalTap?.disconnect(node)}catch{};try{node.disconnect?.()}catch{}}
         clearRecordingPreview(rec.track);
       }
       activeRecorders.clear();recordingStopRequested=false;recordingPaused=false;
@@ -2169,7 +2055,7 @@ async function finishTrackRecording(next='PLAYING'){
   for(const [i,rec] of activeRecorders)if(rec.recordToken){
     sfPolyloopDiag('DRAIN_COMPLETE',rec);commitStoppedRecorder(i,rec)
   }
-  activeRecorders.clear();releaseTrack9IfIdle();recordingStopRequested=false;stopPlaybackAudio();
+  activeRecorders.clear();recordingStopRequested=false;stopPlaybackAudio();
   if(next==='PLAYING'){await startPlaybackAudio();beginTransportMotion(effectiveTapeSpeed(),effectiveTapeSpeed(),0,{kind:'steady'});setTransport('PLAYING');startMetronome()}else setTransport(next);
   updateRecordReady();save();return committed;
 }
@@ -2382,7 +2268,7 @@ function animateMeters(off=false){
     const prev=meterDisplay[i]||0;const shown=raw>prev?raw:(prev*.82+raw*.18);meterDisplay[i]=shown<.4?0:shown;bar.style.setProperty('--meter-level',Math.max(0,Math.min(100,meterDisplay[i]))+'%');
     if(!inputModeActive)masterPeak=Math.max(masterPeak,meterDisplay[i]);
   });
-  const masterLevels=(rackNodes.masterMeterL&&rackNodes.masterMeterR)?[analyserLevel(rackNodes.masterMeterL,rackNodes.masterMeterDataL),analyserLevel(rackNodes.masterMeterR,rackNodes.masterMeterDataR)]:[0,0];$$('.masterMeter i').forEach((m,idx)=>m.style.setProperty('--meter-level',clamp(masterLevels[idx]||0,0,100)+'%'));
+
 }
 // RC178e: status indicators are observers only; never touch automation targets.
 function refreshAutomatronStatuses(t=performance.now()){
@@ -2479,7 +2365,7 @@ function setupBipolarKnob(el,onChange){
  el.addEventListener('wheel',e=>{e.preventDefault();value=clamp(value-Math.sign(e.deltaY)*2,-100,100);change()},{passive:false});paint();
 }
 function setKnobValue(el,v,notify=true){if(el?._setValue)el._setValue(v);if(notify)el?.dispatchEvent(new CustomEvent('knobchange',{detail:v}))}
-$$('.track').forEach((el,i)=>{const tr=state.tracks[i];$$('.knob:not([data-control=filter]):not([data-control=eq]):not([data-control=fxlab])',el).forEach(k=>setupKnob(k,v=>{if(['osc','modo'].includes(k.dataset.control)&&gameAuxCoordinator?.reserved(k.dataset.control)){setKnobValue(k,tr[k.dataset.control],false);return}tr[k.dataset.control]=v;if(k.dataset.control==='osc')updateAux1SendGain(i);if(k.dataset.control==='modo')updateAux2SendGain(i);if(['osc','modo'].includes(k.dataset.control))rc178Manual(i,k.dataset.control,v);save()}));const filterKnob=$('.knob[data-control=filter]',el);if(filterKnob)setupBipolarKnob(filterKnob,v=>{tr.filter=v;rc178Manual(i,'filter',v);updateLegacyTrackFilter(i);save()});const eqKnob=$('.knob[data-control=eq]',el);if(eqKnob)setupBipolarKnob(eqKnob,v=>{tr.eq=v;updateTrackTiltEq(i);save()});const pan=$('.pan',el),level=$('.level',el);pan.oninput=e=>{tr.pan=Number(e.target.value);rc178Manual(i,'pan',tr.pan);if(playbackNodes[i])playbackNodes[i].pan.pan.value=tr.pan/100;save()};pan.ondblclick=e=>{e.preventDefault();tr.pan=0;rc178Manual(i,'pan',0);pan.value=0;if(playbackNodes[i])playbackNodes[i].pan.pan.value=0;save()};level.oninput=e=>{const v=Number(e.target.value);if(tr.arm){tr.recordLevel=v;if(inputMeterNodes[i]?.recordGain)inputMeterNodes[i].recordGain.gain.value=v/100;if(activeRecorders.get(i)?.recordGain)activeRecorders.get(i).recordGain.gain.value=v/100}else{tr.level=v;rc178Manual(i,'level',v);if(playbackNodes[i])playbackNodes[i].gain.gain.value=v/100;applyV14MixerAudio();const a=$(`.autoTrack[data-track="${i}"] .autoLevel`);if(a)a.value=v}save()};level.ondblclick=e=>{e.preventDefault();if(tr.arm){tr.recordLevel=50;level.value=50;if(inputMeterNodes[i]?.recordGain)inputMeterNodes[i].recordGain.gain.value=.5;if(activeRecorders.get(i)?.recordGain)activeRecorders.get(i).recordGain.gain.value=.5}else{tr.level=50;rc178Manual(i,'level',50);level.value=50;if(playbackNodes[i])playbackNodes[i].gain.gain.value=.5;applyV14MixerAudio();const a=$(`.autoTrack[data-track="${i}"] .autoLevel`);if(a)a.value=50}save()};$('.inputSelect',el).onclick=()=>{if(recordingControlLocked())return;const choices=inputChoices(),current=normalizeInputMode(tr.input),idx=choices.findIndex(m=>m.key===current);tr.input=choices[(idx+1)%choices.length].key;releaseTrack9IfIdle();syncTrack(i);if(tr.arm)ensureInputMeter(i);save()};$('.muteBtn',el).onclick=async()=>{tr.mute=!tr.mute;syncTrack(i);updateAllAux1SendGains();updateAllAux2SendGains();if(playbackNodes[i]?.gain?.gain&&audioCtx){const g=playbackNodes[i].gain.gain,now=audioCtx.currentTime;g.cancelScheduledValues(now);g.setTargetAtTime(tr.mute?0:tr.level/100,now,.008)}else if(!tr.mute&&['PLAYING','RECORDING'].includes(state.transport)){const active=state.transport==='RECORDING'&&activeRecorders.has(i);if(!active||tr.sos)await startPlaybackTrack(i,playbackOffsetForTrack(i))}save()};$('.soloBtn',el).onclick=async()=>{tr.solo=!tr.solo;syncTrack(i);updateAllAux1SendGains();updateAllAux2SendGains();if(['PLAYING','RECORDING'].includes(state.transport)){stopPlaybackAudio();if(state.transport==='RECORDING')await monitorExistingTracksDuringRecord([...activeRecorders.keys()]);else await startPlaybackAudio()}save()};$('.armBtn',el).onclick=async()=>{if(recordingControlLocked())return;tr.arm=!tr.arm;if(tr.arm){tr.name=trackAudioBuffers[i]?`TRACK ${i+1} · ARMED FOR REPLACE`:`TRACK ${i+1} · ARMED`;await ensureInputMeter(i)}else{clearInputMeter(i);if(tr.name.includes('ARMED'))tr.name=trackAudioBuffers[i]?`TRACK ${i+1} · RECORDED`:`TRACK ${i+1} · EMPTY`}syncTrack(i);updateRecordReady();save()};$('.sosBtn',el).onclick=()=>{if(recordingControlLocked())return;tr.sos=!tr.sos;syncTrack(i);save()};});
+$$('.track').forEach((el,i)=>{const tr=state.tracks[i];$$('.knob:not([data-control=filter]):not([data-control=eq]):not([data-control=fxlab])',el).forEach(k=>setupKnob(k,v=>{if(['osc','modo'].includes(k.dataset.control)&&gameAuxCoordinator?.reserved(k.dataset.control)){setKnobValue(k,tr[k.dataset.control],false);return}tr[k.dataset.control]=v;if(k.dataset.control==='osc')updateAux1SendGain(i);if(k.dataset.control==='modo')updateAux2SendGain(i);if(['osc','modo'].includes(k.dataset.control))rc178Manual(i,k.dataset.control,v);save()}));const filterKnob=$('.knob[data-control=filter]',el);if(filterKnob)setupBipolarKnob(filterKnob,v=>{tr.filter=v;rc178Manual(i,'filter',v);updateLegacyTrackFilter(i);save()});const eqKnob=$('.knob[data-control=eq]',el);if(eqKnob)setupBipolarKnob(eqKnob,v=>{tr.eq=v;updateTrackTiltEq(i);save()});const pan=$('.pan',el),level=$('.level',el);pan.oninput=e=>{tr.pan=Number(e.target.value);rc178Manual(i,'pan',tr.pan);if(playbackNodes[i])playbackNodes[i].pan.pan.value=tr.pan/100;save()};pan.ondblclick=e=>{e.preventDefault();tr.pan=0;rc178Manual(i,'pan',0);pan.value=0;if(playbackNodes[i])playbackNodes[i].pan.pan.value=0;save()};level.oninput=e=>{const v=Number(e.target.value);if(tr.arm){tr.recordLevel=v;if(inputMeterNodes[i]?.recordGain)inputMeterNodes[i].recordGain.gain.value=v/100;if(activeRecorders.get(i)?.recordGain)activeRecorders.get(i).recordGain.gain.value=v/100}else{tr.level=v;rc178Manual(i,'level',v);if(playbackNodes[i])playbackNodes[i].gain.gain.value=v/100;const a=$(`.autoTrack[data-track="${i}"] .autoLevel`);if(a)a.value=v}save()};level.ondblclick=e=>{e.preventDefault();if(tr.arm){tr.recordLevel=50;level.value=50;if(inputMeterNodes[i]?.recordGain)inputMeterNodes[i].recordGain.gain.value=.5;if(activeRecorders.get(i)?.recordGain)activeRecorders.get(i).recordGain.gain.value=.5}else{tr.level=50;rc178Manual(i,'level',50);level.value=50;if(playbackNodes[i])playbackNodes[i].gain.gain.value=.5;const a=$(`.autoTrack[data-track="${i}"] .autoLevel`);if(a)a.value=50}save()};$('.inputSelect',el).onclick=()=>{if(recordingControlLocked())return;const choices=inputChoices(),current=normalizeInputMode(tr.input),idx=choices.findIndex(m=>m.key===current);tr.input=choices[(idx+1)%choices.length].key;syncTrack(i);if(tr.arm)ensureInputMeter(i);save()};$('.muteBtn',el).onclick=async()=>{tr.mute=!tr.mute;syncTrack(i);updateAllAux1SendGains();updateAllAux2SendGains();if(playbackNodes[i]?.gain?.gain&&audioCtx){const g=playbackNodes[i].gain.gain,now=audioCtx.currentTime;g.cancelScheduledValues(now);g.setTargetAtTime(tr.mute?0:tr.level/100,now,.008)}else if(!tr.mute&&['PLAYING','RECORDING'].includes(state.transport)){const active=state.transport==='RECORDING'&&activeRecorders.has(i);if(!active||tr.sos)await startPlaybackTrack(i,playbackOffsetForTrack(i))}save()};$('.soloBtn',el).onclick=async()=>{tr.solo=!tr.solo;syncTrack(i);updateAllAux1SendGains();updateAllAux2SendGains();if(['PLAYING','RECORDING'].includes(state.transport)){stopPlaybackAudio();if(state.transport==='RECORDING')await monitorExistingTracksDuringRecord([...activeRecorders.keys()]);else await startPlaybackAudio()}save()};$('.armBtn',el).onclick=async()=>{if(recordingControlLocked())return;tr.arm=!tr.arm;if(tr.arm){tr.name=trackAudioBuffers[i]?`TRACK ${i+1} · ARMED FOR REPLACE`:`TRACK ${i+1} · ARMED`;await ensureInputMeter(i)}else{clearInputMeter(i);if(tr.name.includes('ARMED'))tr.name=trackAudioBuffers[i]?`TRACK ${i+1} · RECORDED`:`TRACK ${i+1} · EMPTY`}syncTrack(i);updateRecordReady();save()};$('.sosBtn',el).onclick=()=>{if(recordingControlLocked())return;tr.sos=!tr.sos;syncTrack(i);save()};});
 $$('.autoLevel').forEach(inp=>inp.oninput=e=>{const i=Number(e.target.closest('.autoTrack').dataset.track);state.tracks[i].level=Number(e.target.value);$(`.track[data-track="${i}"] .level`).value=e.target.value;save()});
 // RC180at: ARM/SOS are selected before REC and remain latched through a paused recording pass.
 function recordingControlLocked(){return state.transport==='RECORDING'||recordingPaused}
@@ -2508,7 +2394,7 @@ function refreshMachineCharacterUI(){
 refreshMachineCharacterUI();
 $$('.globalEffects .fxToggle').forEach((b,i)=>b.onclick=()=>{state.effects.on[i]=!state.effects.on[i];syncEffects();applyRackParams();save()});$$('.globalEffects .fxFader').forEach((f,i)=>f.oninput=()=>{state.effects.items[i]=Number(f.value);applyRackParams();save()});$$('.globalEffects .fxKnob').forEach((k,i)=>setupBipolarKnob(k,v=>{if(!Array.isArray(state.effects.knobs))state.effects.knobs=[0,0,0,0,0];state.effects.knobs[i]=v;if(i===4)state.effects.widthSpread=v;applyRackParams();save()}));$('#globalFxIntensity').oninput=e=>{state.effects.intensity=Number(e.target.value);e.target.nextElementSibling.textContent=e.target.value+'%';applyRackParams();save()};$('#globalFxSpeed').oninput=e=>{state.effects.speed=Number(e.target.value);e.target.nextElementSibling.textContent=(Number(e.target.value)>0?'+':'')+e.target.value+'%';applyRackParams();save()};
 // Only the TONE knob belongs to Master. SCRUB and SCRUB SENS have their own transport handlers above.
-$$('.masterToneControl .knob').forEach(k=>setupKnob(k,v=>{state.master.tone=v;applyRackParams();save()}));$('#masterVolumeFader').oninput=e=>{state.master.volume=Number(e.target.value);applyRackParams();save()};$('#masterMute').onclick=()=>{state.master.mute=!state.master.mute;sync();applyRackParams();save()};
+
 function syncEffects(){const names=['TREM','DELAY','REVERB','PHASER','WIDTH'];$$('.globalEffects .fxToggle').forEach((b,i)=>{b.classList.toggle('active',state.effects.on[i]);b.textContent=names[i]+' '+(state.effects.on[i]?'ON':'OFF')});$$('.globalEffects .fxFader').forEach((f,i)=>f.value=state.effects.items[i]??0);$$('.globalEffects .fxKnob').forEach((k,i)=>setKnobValue(k,state.effects.knobs?.[i]??0,false));$('.globalEffects .sectionToggle').classList.toggle('active',state.effects.enabled);$('.globalEffects .sectionToggle').textContent=state.effects.enabled?'ON':'OFF'}
 // Auto Mix operates real faders and character state
 $('#autoMixOn').onclick=()=>{state.auto.enabled=!state.auto.enabled;syncAuto();save()};$('#channelAuto').onclick=()=>{state.auto.channel=!state.auto.channel;syncAuto();save()};$$('.autoMixRate').forEach(b=>b.onclick=()=>{state.auto.rate=b.dataset.rate;syncAuto();save()});function syncAuto(){refreshAutomatronStatuses();$('#autoMixOn').classList.toggle('active',state.auto.enabled);$('#autoMixOn').textContent=state.auto.enabled?'AUTO MIX ON':'AUTO MIX OFF';$('#channelAuto').classList.toggle('active',state.auto.channel);$$('.autoMixRate').forEach(b=>b.classList.toggle('active',b.dataset.rate===state.auto.rate))}
@@ -3313,9 +3199,6 @@ function tapeStateSnapshot(){
     insertFx:state.insertFx?structuredClone(state.insertFx):null,
     instrumentArchitecture:SF_INST.architectureVersion,
     legacyLowerChannels:state.legacyLowerChannels||null,
-    midiDocuments:SFMikroseq.snapshotMidi(),
-    v14Mixer:state.v14Mixer.map(t=>({...t})),
-    mikroseq:typeof SFMikroseq==='undefined'?null:SFMikroseq.snapshot(),
     tracks:state.tracks.map((tr,i)=>({
       internalSource:inputMode(tr.input).internalIndex!==undefined?normalizeInputMode(tr.input):false,
       occupied:!!trackAudioBuffers[i],
@@ -3384,19 +3267,12 @@ async function loadTapeFromLibrary(){
     sharedFxLabAudio?.set(state.sharedFx);
     window.DroneFXTapEditor?.syncTrack?.(0,state.sharedFx);
     window.DroneFXEvolution?.sync?.();
-    for(let j=0;j<LOWER_COUNT;j++)disconnectLiveRoute(j);
-    state.v14Mixer=SF_INST.normalizeMixer(saved.v14Mixer);
-    state.legacyLowerChannels=saved.legacyLowerChannels||null;
-    await SFMikroseq.restore(saved.mikroseq||null,saved.midiDocuments);
-    applyV14MixerAudio();
-    window.dispatchEvent(new Event('drone-v14-state-restored'));
     const restoredBuffers=[];
     for(let i=0;i<4;i++){
       const src=saved.tracks?.[i]||{},tr=state.tracks[i];
       restoredBuffers[i]=preparedBuffers[i]||null;
       // Restore tape-specific track state only. Mixer/input/AUX/SIM controls remain current.
       if(src.loopLength!=null)tr.loopLength=src.loopLength;
-      if(src.internalSource===true)tr.input=MIKROSEQ_RECORD_SOURCE;else if(SF_ROUTE.internalMode(src.internalSource,SF_INST))tr.input=src.internalSource;else if(inputMode(tr.input).internalIndex!==undefined)tr.input='M1';
       tr.position=Number(src.position)||0;
       tr.label=String(src.label||'').slice(0,16);
       tr.reverse=!!src.reverse;
@@ -3637,8 +3513,8 @@ function tickGameFx(t){if(!gameFxActive()||gamesView.runtime.isPaused())return;
  }}
 function gamesAutoFxDisplayStatus(){if(typeof gamesView==='undefined'||!gamesView.visible())return null;return gamesView.mode==='game'&&!!gamesView.runtime.game?.running?'GAME OVERRIDE':'ACTIVE'}
 function syncGameModeStatus(){const status=gamesAutoFxDisplayStatus();if(!status)return;const el=document.querySelector('#autoFxMainStatus');if(el){el.textContent=status;el.dataset.status=status}document.querySelectorAll('#autoFxStatus,[data-auto-fx-status]').forEach(e=>e.textContent=status)}
-const gamesView=new SoundFactoryDroneGames.DroneGamesView({surface:gamesSurface,content:$('#droneGamesContent'),readState:()=>state,saveState:save,autoMix:()=>window.SoundFactoryAutoMixRuntime,efexascope:()=>window.SoundFactoryEfexascopeRuntime,onModeChange:()=>syncGameFxOwnership(),onColourHit:gameColourFx,onMixPlay:()=>commandPlay(),onMixPause:()=>commandPause(),onAuxHit:game=>{const opened=gameAuxCoordinator.hit(game);gameMagenta(game,opened)},onGameRestart:game=>{gameScopeCoordinator?.cancel();gameAuxCoordinator.restart(game)}});
-function selectDroneView(view){
+const gamesView={visible:()=>false,leave(){}};
+function selectDroneView(view){if(view==='games')return;
  const leavingGames=view!=='games';
  if(view==='games'&&!gamesAutoRestore){gamesAutoRestore={fx:state.autoFx.enabled,mix:state.auto.enabled};state.autoFx.enabled=true;state.auto.enabled=true;window.SoundFactoryAutoFxRuntime?.setEnabled(true);syncAuto();window.__syncAutoFxUi?.()}
  if(leavingGames){gamesView.leave();if(gamesAutoRestore){state.autoFx.enabled=gamesAutoRestore.fx;state.auto.enabled=gamesAutoRestore.mix;window.SoundFactoryAutoFxRuntime?.setEnabled(state.autoFx.enabled);gamesAutoRestore=null;gameFxUntil={};syncAuto();window.__syncAutoFxUi?.()}}
@@ -3687,7 +3563,7 @@ document.addEventListener('keydown',e=>{
 // Keyboard/button interaction helpers
 document.addEventListener('pointerdown',e=>{const k=e.target.closest('.key');if(k)k.classList.add('active')});document.addEventListener('pointerup',()=>$$('.key.active').forEach(k=>k.classList.remove('active')));
 // RC169 CP4: RC168 live Scrub retained; Scrub Performance is a non-destructive control layer over the same tape clock.
-function sync(){ refreshMachineCharacterUI(); $$('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.mode));const fixedLoopActive=state.mode==='fixed';const lengthGroup=$('.headerLoopLength');if(lengthGroup){lengthGroup.classList.toggle('polyInactive',!fixedLoopActive);lengthGroup.setAttribute('aria-disabled',String(!fixedLoopActive));}$$('.loopLen').forEach(b=>{b.disabled=!fixedLoopActive;b.classList.toggle('active',fixedLoopActive&&String(b.dataset.seconds)===String(state.loopLength));});$$('.tapeType').forEach(b=>b.classList.toggle('active',b.dataset.tape===state.tapeType));const tt=$('.tapeTypeSection .sectionToggle');if(tt){tt.classList.toggle('active',state.tapeTypeEnabled!==false);tt.textContent=state.tapeTypeEnabled!==false?'ON':'OFF'}syncFrsControls();$$('.conditionBtns button.choice').forEach(b=>b.classList.toggle('active',b.textContent.trim()===state.condition));$('.condition .sectionToggle').classList.toggle('active',state.conditionEnabled);$('.condition .sectionToggle').textContent=state.conditionEnabled?'ON':'OFF';$('.character .sectionToggle').classList.toggle('active',state.character.enabled);$('.character .sectionToggle').textContent=state.character.enabled?'ON':'OFF';$$('.character .knob').forEach(k=>{const m={'AGE':'age','HISS':'hiss','W&F':'wf','GAIN':'gain'};setKnobValue(k,state.character[m[k.dataset.label]],false)});updateTapeActivityLeds();const scrubKnobs=$$('.scrubSection .knob');if(scrubKnobs[0])setKnobValue(scrubKnobs[0],state.scrub,false);if(scrubKnobs[1])setKnobValue(scrubKnobs[1],state.scrubSens,false);syncEffects();$('#globalFxIntensity').value=state.effects.intensity;$('#globalFxIntensity').nextElementSibling.textContent=state.effects.intensity+'%';$('#globalFxSpeed').value=state.effects.speed;$('#globalFxSpeed').nextElementSibling.textContent=(state.effects.speed>0?'+':'')+state.effects.speed+'%';$$('.master .knob').forEach(k=>setKnobValue(k,state.master.tone,false));$('#masterVolumeFader').value=state.master.volume;$('#masterMute').classList.toggle('active',state.master.mute);setTosControlsVisible(state.tosControls);syncTos();syncAuto();syncExpansion();state.tracks.forEach((_,i)=>syncTrack(i));updateTime();setTransport(['PLAYING','RECORDING','PAUSED'].includes(state.transport)?state.transport:'STOPPED');applyRackParams();window.dispatchEvent(new Event('drone-tape-state-sync'))}
+function sync(){ refreshMachineCharacterUI(); $$('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.mode));const fixedLoopActive=state.mode==='fixed';const lengthGroup=$('.headerLoopLength');if(lengthGroup){lengthGroup.classList.toggle('polyInactive',!fixedLoopActive);lengthGroup.setAttribute('aria-disabled',String(!fixedLoopActive));}$$('.loopLen').forEach(b=>{b.disabled=!fixedLoopActive;b.classList.toggle('active',fixedLoopActive&&String(b.dataset.seconds)===String(state.loopLength));});$$('.tapeType').forEach(b=>b.classList.toggle('active',b.dataset.tape===state.tapeType));const tt=$('.tapeTypeSection .sectionToggle');if(tt){tt.classList.toggle('active',state.tapeTypeEnabled!==false);tt.textContent=state.tapeTypeEnabled!==false?'ON':'OFF'}syncFrsControls();$$('.conditionBtns button.choice').forEach(b=>b.classList.toggle('active',b.textContent.trim()===state.condition));$('.condition .sectionToggle').classList.toggle('active',state.conditionEnabled);$('.condition .sectionToggle').textContent=state.conditionEnabled?'ON':'OFF';$('.character .sectionToggle').classList.toggle('active',state.character.enabled);$('.character .sectionToggle').textContent=state.character.enabled?'ON':'OFF';$$('.character .knob').forEach(k=>{const m={'AGE':'age','HISS':'hiss','W&F':'wf','GAIN':'gain'};setKnobValue(k,state.character[m[k.dataset.label]],false)});updateTapeActivityLeds();const scrubKnobs=$$('.scrubSection .knob');if(scrubKnobs[0])setKnobValue(scrubKnobs[0],state.scrub,false);if(scrubKnobs[1])setKnobValue(scrubKnobs[1],state.scrubSens,false);syncEffects();$('#globalFxIntensity').value=state.effects.intensity;$('#globalFxIntensity').nextElementSibling.textContent=state.effects.intensity+'%';$('#globalFxSpeed').value=state.effects.speed;$('#globalFxSpeed').nextElementSibling.textContent=(state.effects.speed>0?'+':'')+state.effects.speed+'%';setTosControlsVisible(state.tosControls);syncTos();syncAuto();syncExpansion();state.tracks.forEach((_,i)=>syncTrack(i));updateTime();setTransport(['PLAYING','RECORDING','PAUSED'].includes(state.transport)?state.transport:'STOPPED');applyRackParams();window.dispatchEvent(new Event('drone-tape-state-sync'))}
 
 function fitMasterGeometry(){
  const w=1880,h=941,app=document.getElementById('app'),scaler=document.getElementById('machineScaler'),machine=document.querySelector('.machine');
