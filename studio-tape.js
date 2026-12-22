@@ -51,7 +51,7 @@ window.tapeHost=parent===window?null:parent.sfTape;
   function apply(id){
    if(recordingControlLocked())return picker.close();
    if(id===9&&!r.mix.length)return alert('Select at least one instrument.');
-   
+
    host.routes[i]={...r,id};clearInputMeter(i);if(state.tracks[i].arm)ensureInputMeter(i);
    paint();picker.close()
   }
@@ -111,6 +111,14 @@ window.addEventListener('load',()=>{
  const lid=document.querySelector('.cover-toggle');
  if(lid?.getAttribute('aria-expanded')==='true')lid.click();
  if(lid)lid.textContent='OPEN COVER';
+ if(window.tapeHost){
+  const panel=document.querySelector('.upper>.scrubPanel');
+  const clock=document.createElement('button');
+  clock.type='button';clock.textContent='MC-01';clock.title='Studio synchronisation centre';
+  clock.style.cssText='position:absolute!important;top:36px!important;left:50%!important;transform:translateX(-50%);width:92px!important;height:30px!important;z-index:3;font:700 12px system-ui;letter-spacing:1px;color:#ffab87;background:linear-gradient(#3a3937,#171717);border:1px solid #625a54;border-radius:4px;box-shadow:0 2px 3px #000';
+  clock.onclick=()=>window.tapeHost.openClock();
+  panel?.append(clock)
+ }
  if(window.tapeHost)document.querySelector('.frsSection').style.setProperty('display','none','important');
  const fx=document.querySelector('.upper>.globalEffects'),scope=document.querySelector('[data-scope-module=fxscope]');
  if(fx&&scope){
